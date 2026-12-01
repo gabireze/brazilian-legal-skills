@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "node scripts/validate-skills.mjs",
-    "package": "python scripts/package-skills.py"
+    "package": "python scripts/package-skills.py",
+    "check:links": "node scripts/check-official-links.mjs"
   },
   "devDependencies": {
     "markdown-it": "^15.0.3",

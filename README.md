@@ -134,9 +134,10 @@ A pesquisa parte da legislação do Planalto, de atos e guias de órgãos como A
 npm ci
 npm test
 npm run package
+npm run check:links
 ```
 
-Use Node.js 22+ para o validador e Python 3.10+ para gerar os ZIPs. O CI valida metadados, sincronia de versão, limites de descrição, ausência de arquivos órfãos, links relativos, âncoras internas, quebras de linha `LF` e os dois formatos determinísticos de pacote. Cada skill funciona isoladamente, sem dependência das pastas irmãs. [Matriz de compatibilidade](COMPATIBILITY.md) · [30 cenários de avaliação](evals/casos-teste.md) · [Protocolo dos testes](evals/agent-readiness-validation.md)
+Use Node.js 22+ para o validador e o monitor de links oficiais, e Python 3.10+ para gerar os ZIPs. O CI valida metadados, sincronia de versão, limites de descrição, ausência de arquivos órfãos, links relativos, âncoras internas, quebras de linha `LF` e os dois formatos determinísticos de pacote, além de executar um monitoramento mensal de URLs oficiais ([check-links.yml](.github/workflows/check-links.yml)). Cada skill funciona isoladamente, sem dependência das pastas irmãs. [Matriz de compatibilidade](COMPATIBILITY.md) · [30 cenários de avaliação](evals/casos-teste.md) · [Protocolo dos testes](evals/agent-readiness-validation.md)
 
 ## Manutenção e licenças
 

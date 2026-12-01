@@ -7,7 +7,7 @@ Revisão de linha de base em **30/11/2026** (v2.0.0) e ampliação em **01/12/20
 - **Novas skills focadas:** criação de [`eca-digital-br`](skills/eca-digital-br/SKILL.md) (Lei 15.211/2025, Decreto 12.880/2026 e LGPD art. 14) e [`auditoria-produto-digital-br`](skills/auditoria-produto-digital-br/SKILL.md) (auditoria de código, dark patterns, checkout, cookies/SDKs e logs com PII).
 - **Ampliação jurídica e operacional:** checklist de fraudes digitais, Pix (MED/BCB) e cartões; mapa de Súmulas do STJ (`297`, `385`, `479`, `532`, `548`, `608`) e fronteiras setoriais (ANAC 400/2016, BCB, Anatel, ANS, ANEEL); aprofundamento das Resoluções CD/ANPD `2/2022`, `4/2023` e `18/2024`; inclusão do `Decreto 5.903/2006` e sincronização da `Resolução CD/ANPD 32/2026` nas referências internas.
 - **Novos modelos (`assets/`):** comunicado de incidente aos titulares, ROPA simplificado, notificação de remoção de conteúdo/anúncio pago, recurso contra suspensão de conta e preservação de registros, notificação ECA Digital (art. 29) e relatório de auditoria técnica.
-- **Qualidade, validação e distribuição:** padronização de quebras de linha em `LF` (`.gitattributes` e `.editorconfig`), correção de acentuação em `lgpd-produtos-digitais.md`, unificação do formato de saída LGPD, validação automática de arquivos órfãos, sincronia de versão e âncoras internas em [validate-skills.mjs](scripts/validate-skills.mjs), ZIPs determinísticos em [package-skills.py](scripts/package-skills.py) e workflow de publicação em releases ([release-skills.yml](.github/workflows/release-skills.yml)).
+- **Qualidade, validação e distribuição:** padronização de quebras de linha em `LF` (`.gitattributes` e `.editorconfig`), correção de acentuação em `lgpd-produtos-digitais.md`, unificação do formato de saída LGPD, validação automática de arquivos órfãos, sincronia de versão e âncoras internas em [validate-skills.mjs](scripts/validate-skills.mjs), ZIPs determinísticos em [package-skills.py](scripts/package-skills.py), monitoramento mensal de links oficiais ([check-official-links.mjs](scripts/check-official-links.mjs) e [check-links.yml](.github/workflows/check-links.yml)), imagem de Social Preview `1280×640` ([social-preview.jpg](.github/social-preview.jpg)) e workflow de publicação em releases ([release-skills.yml](.github/workflows/release-skills.yml)).
 
 ## Alterações jurídicas verificadas
 
@@ -32,7 +32,21 @@ Revisão de linha de base em **30/11/2026** (v2.0.0) e ampliação em **01/12/20
 | 20 · Incidente com links de senha | Identificou relevância dos dados de autenticação e a possibilidade de comunicação preliminar. | Prova de representação, declaração dos avisos e comunicação alternativa aos titulares. |
 | 23 · Produto B2C e comunidade | A skill geral, isolada das especialistas, produziu minuta condicionada e identificou as três camadas aplicáveis. | Datas por mudança, preço e ciclo de cobrança, minimização na aferição e avaliação de impacto. |
 
-O teste de links internos verifica caminhos relativos e isolamento das pastas. Um teste de rede por terminal recebeu interrupções de conexão do Planalto e de um documento do MJSP. As normas principais foram lidas pelo navegador de pesquisa, inclusive por espelhos oficiais quando necessário. A suíte completa dos 25 cenários e o disparo implícito em cada cliente continuam por validar. O [protocolo de avaliação](evals/agent-readiness-validation.md) descreve como repetir os testes.
+O teste de links internos verifica caminhos relativos, âncoras, arquivos órfãos e isolamento das pastas. Em 01/12/2026, o monitor [check-official-links.mjs](scripts/check-official-links.mjs) verificou **57 URLs oficiais únicas** nas 6 skills: **37 acessíveis (2xx/3xx)**, **0 quebradas (404/410)** e **20 sob bloqueio de rede/WAF** (`planalto.gov.br` e `scon.stj.jus.br`, confirmadas via pesquisa/navegador).
+
+### Evals independentes de seleção automática (01/12/2026 · v2.1.0)
+
+Cinco subagentes independentes receberam apenas o catálogo das 6 descrições e o enunciado dos Casos 26 a 30 (sem acesso prévio aos critérios esperados):
+
+| Caso | Skill selecionada | Arquivos lidos | Resultado | Evidência principal |
+|---|---|---|---|---|
+| 26 · Golpe Pix e MED | `cdc-consumo-br` | `SKILL.md` + 6 referências (`fraudes-pix-e-pagamentos.md`, `sumulas-e-setores-cdc.md`, `sac-e-atendimento.md`, etc.) | **Passou** | Orientou MED imediato (80d / 7d / 96h) + BO, aplicou CDC + Súmulas 297 e 479/STJ com cautela, citou Decreto 13.135/2026 e escalonamento até Meu BC/Procon. |
+| 27 · Jogo com menores, RG e anúncios | `eca-digital-br` | `SKILL.md`, `eca-digital-guia.md`, `conformidade-menores-produto.md` | **Passou** | Confrontou cláusula `< 13 anos` com acesso provável e proteção `< 18 anos` (Lei 15.211/2025), questionou foto de RG vs. sinal etário, aplicou arts. 13, 21, 22 e Decreto 12.880/2026 art. 47. |
+| 28 · Auditoria React/Node (pixel, trial, Sentry) | `auditoria-produto-digital-br` | `SKILL.md`, `roteiro-auditoria-codigo-ux.md`, `dark-patterns-checkout-e-cookies.md`, `relatorio-auditoria-produto-br.md` | **Passou** | Estruturou relatório técnico separando desvios reportados de lacunas, recomendou bloqueio pré-consentimento, `sendDefaultPii: false` + `beforeSend` + *Data Scrubbing* e resumo de trial no CTA. |
+| 29 · Startup 8 pessoas, score em larga escala | `lgpd-privacidade-br` | `SKILL.md`, `lgpd-protecao-dados.md` | **Passou** | Aplicou Res. CD/ANPD 2/2022 (teste de alto risco do art. 4º afastando pequeno porte), Res. 18/2024 (DPO obrigatório como controladora vs. facultativo como operadora) e Res. 15/2024 (3 e 20 dias úteis). |
+| 30 · Demissão CLT / FGTS (negativo) | **Nenhuma** | Nenhum | **Passou** | Reconheceu matéria trabalhista fora do escopo (citando CDC art. 3º, § 2º), sem falso positivo, e encaminhou para advogado trabalhista, sindicato e Justiça do Trabalho. |
+
+Os demais cenários da suíte de 30 casos e o disparo implícito em cada cliente externo continuam disponíveis para validação periódica conforme o [protocolo de avaliação](evals/agent-readiness-validation.md).
 
 ## Compatibilidade entre plataformas
 

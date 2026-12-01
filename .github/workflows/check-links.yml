@@ -1,0 +1,23 @@
+name: Verificar links oficiais
+
+on:
+  schedule:
+    - cron: '0 9 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Checar disponibilidade de URLs oficiais
+        run: node scripts/check-official-links.mjs --strict
+        continue-on-error: true
