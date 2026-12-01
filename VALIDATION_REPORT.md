@@ -1,6 +1,13 @@
 # Revisão e validação
 
-Revisão de **30/11/2026**, versão **2.0.0**. O nome de invocação `$consumidor-cdc-br` foi preservado. A implementação foi repartida em quatro pastas autônomas sob [skills/](skills/), com referências por tema e sem dependência de arquivos de outra pasta. O pacote ampliou de 17 para 25 os [cenários com critérios de resposta](evals/casos-teste.md).
+Revisão de linha de base em **30/11/2026** (v2.0.0) e ampliação em **01/12/2026** para a versão **2.1.0**. O nome de invocação `$consumidor-cdc-br` foi preservado. O pacote reúne **seis pastas autônomas** sob [skills/](skills/), com referências por tema, modelos editáveis em todas as skills e zero dependência entre pastas irmãs. Os [cenários com critérios de resposta](evals/casos-teste.md) foram ampliados para **30 casos** (incluindo cenário negativo fora de escopo).
+
+## Evolução v2.1.0 (01/12/2026)
+
+- **Novas skills focadas:** criação de [`eca-digital-br`](skills/eca-digital-br/SKILL.md) (Lei 15.211/2025, Decreto 12.880/2026 e LGPD art. 14) e [`auditoria-produto-digital-br`](skills/auditoria-produto-digital-br/SKILL.md) (auditoria de código, dark patterns, checkout, cookies/SDKs e logs com PII).
+- **Ampliação jurídica e operacional:** checklist de fraudes digitais, Pix (MED/BCB) e cartões; mapa de Súmulas do STJ (`297`, `385`, `479`, `532`, `548`, `608`) e fronteiras setoriais (ANAC 400/2016, BCB, Anatel, ANS, ANEEL); aprofundamento das Resoluções CD/ANPD `2/2022`, `4/2023` e `18/2024`; inclusão do `Decreto 5.903/2006` e sincronização da `Resolução CD/ANPD 32/2026` nas referências internas.
+- **Novos modelos (`assets/`):** comunicado de incidente aos titulares, ROPA simplificado, notificação de remoção de conteúdo/anúncio pago, recurso contra suspensão de conta e preservação de registros, notificação ECA Digital (art. 29) e relatório de auditoria técnica.
+- **Qualidade, validação e distribuição:** padronização de quebras de linha em `LF` (`.gitattributes` e `.editorconfig`), correção de acentuação em `lgpd-produtos-digitais.md`, unificação do formato de saída LGPD, validação automática de arquivos órfãos, sincronia de versão e âncoras internas em [validate-skills.mjs](scripts/validate-skills.mjs), ZIPs determinísticos em [package-skills.py](scripts/package-skills.py) e workflow de publicação em releases ([release-skills.yml](.github/workflows/release-skills.yml)).
 
 ## Alterações jurídicas verificadas
 

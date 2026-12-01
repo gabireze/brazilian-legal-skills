@@ -102,4 +102,4 @@ Ao revisar texto, entregue:
 | Logs e identificação | Marco Civil, Decreto 8.771/2016, LGPD | Tipo de registro, período, fuso, IP, porta lógica, ordem/base legal | Art. 15-A do Decreto 8.771/2016 para porta lógica quando necessária, com atenção à data do fato. |
 | Cookies/SDKs/analytics | LGPD, ANPD, Marco Civil | Inventário técnico, fornecedor, duração, finalidade e transferência | Diferenciar necessário, funcional, analytics, marketing e antifraude. |
 | Incidente de segurança | LGPD art. 48, ANPD | Linha do tempo, dados afetados, titulares, risco, medidas e comunicação | Nem todo incidente exige comunicação pública; avaliar risco/dano relevante. |
-| Transferência internacional | LGPD art. 33, Resolução CD/ANPD nº 19/2024 | Região de cloud/SaaS, operador, cláusulas e transparência | Não omitir suboperadores estrangeiros. |
+| Transferência internacional | LGPD art. 33, Resolução CD/ANPD nº 19/2024 (retif. 18/08/2025) e Resolução CD/ANPD nº 32/2026 | Região de cloud/SaaS, operador, suboperadores, cláusulas e adequação UE/EEE | Não omitir suboperadores estrangeiros nem presumir que adequação UE cubra repasses a terceiros países. |

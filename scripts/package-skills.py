@@ -1,33 +1,48 @@
-"""Build individual upload archives for Claude web and Gemini Apps."""
+"""Build deterministic individual upload archives for Claude web and Gemini Apps."""
 
 import argparse
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DETERMINISTIC_DATE_TIME = (2026, 1, 1, 0, 0, 0)
 LICENSE_FILES = {
     "LICENSE-APACHE-2.0.txt": ROOT / "LICENSE",
     "LICENSE-CC-BY-4.0.txt": ROOT / "LICENSE-docs",
 }
-LICENSE_NOTICE = """Licenças do pacote
 
-Instruções, guias e checklists usam CC BY 4.0.
-Os modelos de saída em assets/ usam Apache License 2.0.
-Consulte os textos completos de licença neste pacote.
 
-Projeto: https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill
-"""
+def license_notice(has_assets):
+    assets_line = (
+        "Os modelos de saída em assets/ usam Apache License 2.0.\n"
+        if has_assets
+        else "Os arquivos técnicos e configurações do repositório usam Apache License 2.0.\n"
+    )
+    return (
+        "Licenças do pacote\n\n"
+        "Instruções, guias e checklists usam CC BY 4.0.\n"
+        f"{assets_line}"
+        "Consulte os textos completos de licença neste pacote.\n\n"
+        "Projeto: https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill\n"
+    )
 
 
 def skill_files(skill):
     paths = [skill / "SKILL.md"]
+    has_assets = False
     for directory in ("references", "assets"):
-        paths.extend(path for path in sorted((skill / directory).rglob("*")) if path.is_file())
+        dir_path = skill / directory
+        if not dir_path.exists():
+            continue
+        found = [path for path in sorted(dir_path.rglob("*")) if path.is_file()]
+        if directory == "assets" and found:
+            has_assets = True
+        paths.extend(found)
     files = {path.relative_to(skill).as_posix(): path.read_bytes() for path in paths}
     files.update({name: path.read_bytes() for name, path in LICENSE_FILES.items()})
-    files["LICENCAS.txt"] = LICENSE_NOTICE.encode("utf-8")
+    files["LICENCAS.txt"] = license_notice(has_assets).encode("utf-8")
     return files
 
 
@@ -44,14 +59,17 @@ def check_gemini_limits(files):
 
 
 def build_zip(destination, files, prefix):
-    expected = {f"{prefix}{name}": content for name, content in files.items()}
+    expected = {f"{prefix}{name}": content for name, content in sorted(files.items())}
     with NamedTemporaryFile(dir=destination.parent, suffix=".zip", delete=False) as temp:
         temporary_path = Path(temp.name)
 
     try:
         with ZipFile(temporary_path, "w", compression=ZIP_DEFLATED) as archive:
             for name, content in expected.items():
-                archive.writestr(name, content)
+                info = ZipInfo(filename=name, date_time=DETERMINISTIC_DATE_TIME)
+                info.compress_type = ZIP_DEFLATED
+                info.external_attr = 0o644 << 16
+                archive.writestr(info, content)
 
         with ZipFile(temporary_path) as archive:
             entries = archive.namelist()

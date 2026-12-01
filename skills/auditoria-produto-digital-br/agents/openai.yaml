@@ -1,0 +1,6 @@
+interface:
+  display_name: "Auditoria Produto Digital Brasil"
+  short_description: "Revisa código, checkout, cookies e fluxos B2C"
+  default_prompt: "Use $auditoria-produto-digital-br para auditar este repositório e mapear riscos em checkout, cookies, SDKs, logs com PII, termos e cancelamento com fontes oficiais."
+policy:
+  allow_implicit_invocation: true

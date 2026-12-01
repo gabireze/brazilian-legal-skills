@@ -1,13 +1,14 @@
 {
   "name": "consumidor-cdc-lgpd-marco-civil-skills",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "test": "node scripts/validate-skills.mjs"
+    "test": "node scripts/validate-skills.mjs",
+    "package": "python scripts/package-skills.py"
   },
   "devDependencies": {
     "markdown-it": "^15.0.3",

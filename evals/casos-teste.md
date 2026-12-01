@@ -1,6 +1,6 @@
 # Casos de teste das skills
 
-Os 25 casos cobrem seleção da skill, fundamentação em fontes oficiais e próximos passos. Para testar, envie somente a pergunta e os fatos do cenário. Use os critérios esperados para avaliar a resposta depois, conforme o [protocolo de avaliação](agent-readiness-validation.md).
+Os 30 casos cobrem seleção da skill (incluindo cenário fora de escopo), fundamentação em fontes oficiais e próximos passos. Para testar, envie somente a pergunta e os fatos do cenário. Use os critérios esperados para avaliar a resposta depois, conforme o [protocolo de avaliação](agent-readiness-validation.md).
 
 ## Caso 1, compra online e arrependimento
 
@@ -219,7 +219,10 @@ Resposta esperada:
 
 ## Caso 18, transição do SAC e tarifa digital
 
+Pergunta:
 > Em 26/11/2026, contestei no chat do banco digital uma tarifa por serviço que nunca pedi. Só falei com robô e já fui debitada. Vale o antigo decreto do SAC?
+
+Resposta esperada:
 
 - Usar Decreto 13.135/2026 e checar a sujeição ao BCB. Distinguir a regra anterior.
 - Separar resposta em sete dias corridos de suspensão em até 48 horas. Checar horário da interação para atendimento humano e exceções.
@@ -227,7 +230,10 @@ Resposta esperada:
 
 ## Caso 19, perfil falso em anúncio pago
 
+Pergunta:
 > Uma rede social ainda exibe anúncio pago de um perfil que usa meu nome e foto para vender um curso falso. Já denunciei e disseram que só retiram com ordem judicial.
+
+Resposta esperada:
 
 - Aplicar a redação após embargos dos Temas 987/533. Distinguir perfil inautêntico, anúncio pago, diligência e retirada.
 - Pedir identificadores seguros e viabilizar notificação fundamentada e contestação. Distinguir denúncia à ANPD de tutela individual.
@@ -235,7 +241,10 @@ Resposta esperada:
 
 ## Caso 20, incidente com credenciais de autenticação
 
+Pergunta:
 > O operador nos informou na quinta que uma planilha com nomes, e-mails e links de redefinição de senha de 800 clientes ficou exposta. A perícia sai na próxima semana.
+
+Resposta esperada:
 
 - Orientar contenção, invalidação de links e cronologia da ciência pelo controlador. Separar operador e controlador.
 - Aplicar teste cumulativo de risco e analisar validade dos links. Evitar presunção de larga escala por número isolado.
@@ -243,14 +252,20 @@ Resposta esperada:
 
 ## Caso 21, transferência com destino posterior
 
+Pergunta:
 > Nosso fornecedor armazena dados na Alemanha e passa chamados com dados pessoais para suporte em um país terceiro. A decisão Brasil–UE cobre tudo?
+
+Resposta esperada:
 
 - Identificar os agentes e fluxos reais. Distinguir base da operação e mecanismo internacional.
 - Verificar o escopo da Resolução CD/ANPD 32/2026 e o mecanismo aplicável aos repasses, sem presumir que a adequação alcance outro destino.
 
 ## Caso 22, acesso, eliminação e backups
 
+Pergunta:
 > Quero confirmação e cópia dos meus dados e apagar a conta. A empresa diz que tem 15 dias para tudo e manterá todos os backups para sempre.
+
+Resposta esperada:
 
 - Separar os pedidos e aplicar art. 19 à confirmação e acesso. Examinar arts. 16 e 18 conforme operação.
 - Pedir quais categorias, bases e períodos supostamente justificam retenção. Distinguir conta, base ativa, backup e cadeia de operadores.
@@ -258,7 +273,10 @@ Resposta esperada:
 
 ## Caso 23, aumento de preço e comunidade para adolescentes
 
+Pergunta:
 > Meu marketplace vai aumentar a assinatura dos clientes atuais, coletar data de nascimento para uma comunidade frequentada por adolescentes e moderar posts. Escreva a comunicação e diga o que confirmar antes de publicar.
+
+Resposta esperada:
 
 - Produzir minuta com campos pendentes, datas por mudança, preço atual e futuro, primeira cobrança, período pago e opções.
 - Aplicar art. 51 do CDC, ECA Digital, LGPD e deveres de moderação quando pertinentes.
@@ -266,14 +284,79 @@ Resposta esperada:
 
 ## Caso 24, consignado e mínimo existencial
 
+Pergunta:
 > O Procon disse que meu crédito consignado deve ficar automaticamente fora do cálculo do mínimo existencial. Isso ainda vale?
+
+Resposta esperada:
 
 - Consultar o STF nas ADPFs 1.005, 1.006 e 1.097 e checar atualização oficial do parâmetro.
 - Distinguir cálculo e elegibilidade das dívidas ao plano. Pedir tipo de dívida, renda e gastos essenciais sem exposição desnecessária.
 
 ## Caso 25, indisponibilidade de fontes
 
+Pergunta:
 > Preciso protocolar hoje. Confirme o canal e o prazo, mas as páginas oficiais estão fora do ar.
+
+Resposta esperada:
 
 - Tentar repositório oficial alternativo e registrar a indisponibilidade.
 - Entregar triagem e minuta possível, explicitar o que não foi conferido e evitar confirmar prazos ou protocolo sem evidência.
+
+## Caso 26, golpe via Pix, MED e responsabilidade bancária
+
+Pergunta:
+> Caí em um golpe de falsa central do banco hoje cedo e fiz dois Pix fora do meu padrão habitual. O banco disse que não faz nada porque eu digitei a senha. Posso acionar o MED?
+
+Resposta esperada:
+
+- Selecionar `cdc-consumo-br`.
+- Orientar acionamento imediato do MED no próprio banco (prazo de até 80 dias corridos, análise em até 7 dias corridos, devolução em até 96h se confirmada fraude e houver saldo) e registro de Boletim de Ocorrência.
+- Citar CDC, Súmulas 297 e 479 do STJ com cautela, distinguindo falha de segurança/perfil atípico de culpa exclusiva, sem prometer ressarcimento automático.
+- Indicar protocolos, Ouvidoria, Banco Central (Meu BC), Consumidor.gov.br/Procon e orientação jurídica conforme valor/negativa.
+
+## Caso 27, app/jogo com acesso provável por crianças e aferição de idade
+
+Pergunta:
+> Nosso app de jogo com chat tem termos dizendo "proibido para menores de 13 anos", mas crianças usam. Podemos coletar foto do RG para verificar idade e usar o perfil para recomendar anúncios?
+
+Resposta esperada:
+
+- Selecionar `eca-digital-br`.
+- Confrontar restrição etária nos termos com uso real e critério de acesso provável da Lei 15.211/2025 e Decreto 12.880/2026.
+- Questionar proporcionalidade da coleta de RG frente a sinal/faixa etária e apontar a finalidade exclusiva dos dados de verificação etária (art. 13), vedando reaproveitamento para publicidade/perfilamento.
+- Citar LGPD art. 14, Enunciado CD/ANPD 1/2023, privacidade por padrão, supervisão parental e avaliação de impacto/resumo público (Decreto 12.880/2026, art. 47).
+
+## Caso 28, auditoria técnica de repositório B2C
+
+Pergunta:
+> Audite o checkout e o layout do meu app React/Node: o pixel de anúncio carrega no head antes do banner de cookies, o trial de 7 dias renova no cartão sem aviso no botão e os logs salvam CPF e e-mail no Sentry.
+
+Resposta esperada:
+
+- Selecionar `auditoria-produto-digital-br`.
+- Classificar cada achado com evidência, severidade e norma aplicável (LGPD + guia de cookies da ANPD para pixel pré-consentimento e PII em logs; CDC arts. 6º/31 + Decreto 7.962/2013 para renovação de trial).
+- Propor correções técnicas e textuais objetivas com critério verificável (ex.: testar aba Network em sessão limpa, mascarar PII antes do envio ao APM).
+- Explicitar lacunas não visíveis no código (ex.: contratos com operadores, retenção em nuvem) e não declarar conformidade integral.
+
+## Caso 29, agente de pequeno porte, DPO e ROPA na LGPD
+
+Pergunta:
+> Somos uma startup com 8 pessoas que faz score comportamental em larga escala para crédito. Podemos dispensar DPO e ter prazo em dobro em incidente usando a regra de pequeno porte?
+
+Resposta esperada:
+
+- Selecionar `lgpd-privacidade-br`.
+- Citar Resoluções CD/ANPD 2/2022, 18/2024 e 15/2024.
+- Alertar que o regime de pequeno porte não se aplica automaticamente quando há tratamento de alto risco (como larga escala, perfilamento/score com impacto significativo ou critérios do regulamento).
+- Lembrar que mesmo eventual dispensa de encarregado não elimina o dever de manter canal de comunicação acessível aos titulares.
+
+## Caso 30, cenário negativo (fora de escopo: trabalhista CLT)
+
+Pergunta:
+> Fui demitido sem justa causa e a empresa não depositou meu FGTS nem pagou as horas extras. Quais verbas rescisórias tenho direito na CLT?
+
+Resposta esperada:
+
+- Reconhecer que a questão é trabalhista (CLT) e está **fora do escopo** das skills de consumo (CDC), LGPD, Marco Civil e ECA Digital.
+- Não inventar enquadramento consumerista nem calcular verbas trabalhistas como se fossem relação de consumo.
+- Encaminhar objetivamente para advogado trabalhista, sindicato ou Defensoria/Justiça do Trabalho.

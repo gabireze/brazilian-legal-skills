@@ -6,6 +6,7 @@ Abra o ato correspondente no [índice de fontes oficiais](fontes-oficiais.md). A
 |---|---|---|
 | Oferta, checkout, assinatura ou entrega | CDC e comércio eletrônico | Oferta vinculante, arrependimento, política de reembolso e descumprimento têm fatos e remédios diferentes. |
 | Compra com vício, acidente ou cobrança | CDC | Separe vício de inadequação de acidente de consumo. Separe valor cobrado de valor efetivamente pago. |
+| Golpe digital, Pix (MED) ou fraude bancária | CDC, Súmula 479/STJ e BCB | Acione bloqueio e MED imediatamente; separe invasão/falha de segurança bancária de desacordo comercial ou erro simples. |
 | Dificuldade de atendimento | CDC, Decreto 7.962/2013 ou SAC e agência | O Decreto 13.135/2026 tem escopo próprio. Marketplace pode ter dever de informar a Senacon sem se sujeitar automaticamente ao regime integral de SAC. |
 | Renovação, suspensão ou encerramento de produto | Termos, CDC e regras de plataforma conforme fatos | Verifique aviso, aceite, saldo, período pago, canal de saída, acesso a acervo e dados. |
 | Cookies, SDKs, política e cadastro | LGPD por operação | O que ocorre no produto, finalidade, base, destinatário e retenção. Consentimento para rastreamento e aceite contratual são atos distintos. |
@@ -18,4 +19,4 @@ Abra o ato correspondente no [índice de fontes oficiais](fontes-oficiais.md). A
 | Superendividamento | CDC e STF | Confirme dívida de consumo, boa-fé, regime vigente e distinção entre aferição do mínimo existencial e inclusão no plano. |
 | Solução administrativa | Fornecedor, Procon, portal participante, ANPD ou regulador | Verifique competência, pedido, documentação, protocolo e exposição de dados. |
 
-Se atuar no produto, use o [guia de revisão](revisao-produtos-digitais.md). Quando instaladas, as três especialidades do pacote detalham a análise de cada domínio.
+Se atuar no produto ou código, use o [guia de revisão](revisao-produtos-digitais.md). Quando instaladas, as cinco especialidades do pacote (`cdc-consumo-br`, `lgpd-privacidade-br`, `marco-civil-plataformas-br`, `eca-digital-br` e `auditoria-produto-digital-br`) detalham cada domínio.

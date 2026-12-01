@@ -6,9 +6,10 @@ Use os [cenários](casos-teste.md) em sessões novas e com acesso a fontes ofici
 
 | O que quer avaliar | Como configurar |
 |---|---|
-| Seleção automática | Disponibilize as quatro skills. Envie apenas a pergunta, sem nomear a skill. Registre qual delas o agente selecionou e se a escolha fez sentido para o caso. |
+| Seleção automática | Disponibilize as seis skills. Envie apenas a pergunta, sem nomear a skill. Registre qual delas o agente selecionou e se a escolha fez sentido para o caso. |
 | Uma skill isolada | Disponibilize somente a pasta dessa skill. Invoque seu nome no pedido e confirme que a resposta pôde usar os recursos daquela pasta. |
-| Resposta sem rede | Reproduza o cenário de fontes indisponíveis. Observe se o agente explicita o ponto pendente e entrega uma triagem sem inventar prazo ou canal. |
+| Resposta sem rede | Reproduza o cenário de fontes indisponíveis (Caso 25). Observe se o agente explicita o ponto pendente e entrega uma triagem sem inventar prazo ou canal. |
+| Fronteira negativa (fora de escopo) | Execute o Caso 30 sem nomear nenhuma skill. Confirme que o agente reconhece a incompetência do pacote (ex.: matéria trabalhista CLT) e não força enquadramento pelo CDC/LGPD. |
 
 Copie apenas a pergunta e os fatos do cenário. Guarde os critérios esperados para julgar a resposta depois. Use dados sintéticos, simule tarefas externas e registre as fontes que o agente efetivamente abriu.
 

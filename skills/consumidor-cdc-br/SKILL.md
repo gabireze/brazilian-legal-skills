@@ -1,14 +1,24 @@
 ---
 name: consumidor-cdc-br
-description: "Analisa casos brasileiros que cruzam consumo, privacidade e plataformas digitais. Use para triagem jurídica e revisão de apps B2C, termos, checkouts e comunicados."
+description: "Triagem jurídica e revisão B2C no Brasil para casos mistos que cruzam CDC, LGPD, Marco Civil e ECA Digital. Encaminha ou atua sozinha em termos, checkouts e comunicados."
 license: "Apache-2.0 AND CC-BY-4.0"
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Consumo, privacidade e plataformas no Brasil
 
-Use como entrada para problemas mistos e revisões de produto B2C. Em pedido de um só domínio, prefira a skill `cdc-consumo-br`, `lgpd-privacidade-br` ou `marco-civil-plataformas-br` quando disponível. Esta skill também funciona sozinha com as referências e fontes abaixo.
+Use como porta de entrada para casos multidisciplinares e revisão documental B2C. Quando o pedido pertencer a um único foco e a especialidade estiver instalada, prefira a skill correspondente:
+
+| Foco do pedido | Skill especialista |
+|---|---|
+| Compra online, oferta, garantia, cobrança, golpe/Pix (MED), assinatura, SAC, superendividamento, Procon/Consumidor.gov.br | `cdc-consumo-br` |
+| Dados pessoais, bases legais, direitos do titular, cookies, incidentes, ROPA, DPO e transferências (LGPD/ANPD) | `lgpd-privacidade-br` |
+| Moderação, remoção de conteúdo, anúncio pago, conta suspensa, registros, IP, porta lógica e neutralidade (Marco Civil) | `marco-civil-plataformas-br` |
+| Crianças e adolescentes em apps, jogos e redes, aferição etária, supervisão parental e denúncias (ECA Digital) | `eca-digital-br` |
+| Auditoria técnica de repositório, código, SDKs, logs com PII, dark patterns, checkout e fluxo de cancelamento | `auditoria-produto-digital-br` |
+
+Esta skill também funciona sozinha com as referências e fontes abaixo.
 
 1. Identifique quem pede, o resultado desejado, o serviço e sua finalidade, os atores envolvidos, o local quando relevante e as datas do fato, da contratação, da descoberta e dos contatos. Peça documentos ou trechos decisivos com dados pessoais mascarados.
 2. Use a [matriz de temas](references/matriz-temas-e-fontes.md) para distinguir oferta/contrato e reparação B2C, operação de tratamento ou direitos LGPD, registros/moderação e regimes próprios do setor. Quando houver menores, cheque a incidência do ECA Digital e da LGPD.

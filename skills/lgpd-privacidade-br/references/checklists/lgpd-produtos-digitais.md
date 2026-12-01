@@ -1,98 +1,79 @@
 # Checklist: LGPD para produtos digitais
 
-Use para revisar app, SaaS, marketplace, e-commerce, landing page, checkout, politica de privacidade, cookies, termos, fluxo de cadastro, suporte, CRM, analytics e incidentes.
+Use para revisar app, SaaS, marketplace, e-commerce, landing page, checkout, política de privacidade, cookies, termos, fluxo de cadastro, suporte, CRM, analytics e incidentes. Para o formato completo de entrega com evidências, use o [roteiro de revisão LGPD](../revisao-lgpd.md).
 
-## Classificacao inicial
+## Classificação inicial
 
 - [ ] O fluxo coleta dado pessoal comum?
-- [ ] O fluxo coleta dado sensivel?
-- [ ] Ha dado de crianca/adolescente?
-- [ ] Ha identificadores online: IP, cookie, device ID, advertising ID, user agent, fingerprint?
-- [ ] Ha dados financeiros, score, antifraude ou pagamento?
-- [ ] Ha foto, biometria, geolocalizacao ou documento oficial?
-- [ ] Ha texto livre que possa conter dado pessoal/sensivel?
+- [ ] O fluxo coleta dado sensível (art. 5º, II)?
+- [ ] Há dado de criança ou adolescente (art. 14 e ECA Digital)?
+- [ ] Há identificadores online: IP, cookie, device ID, advertising ID, user agent ou fingerprint?
+- [ ] Há dados financeiros, score, antifraude ou pagamento?
+- [ ] Há foto, biometria, geolocalização ou documento oficial?
+- [ ] Há campo de texto livre que possa conter dado pessoal ou sensível?
 
-## Operacoes de tratamento
+## Operações de tratamento
 
 - [ ] Coleta
 - [ ] Uso interno
 - [ ] Armazenamento
 - [ ] Compartilhamento com operador
 - [ ] Compartilhamento com controlador terceiro
-- [ ] Transferencia internacional
-- [ ] Uso para marketing, perfilamento ou recomendacao
-- [ ] Logs, auditoria, seguranca e antifraude
-- [ ] Eliminacao, anonimização ou bloqueio
+- [ ] Transferência internacional
+- [ ] Uso para marketing, perfilamento, recomendação ou decisão automatizada
+- [ ] Logs, auditoria, segurança e antifraude
+- [ ] Eliminação, anonimização ou bloqueio
 
-## Evidencias minimas
+## Evidências mínimas
 
-- [ ] Politica de privacidade vigente e historico de versoes.
+- [ ] Política de privacidade vigente e histórico de versões.
 - [ ] Termos de uso e tela de aceite.
-- [ ] Formulario, checkout, app screens, cookie banner e central de preferencias.
-- [ ] Inventario de cookies, SDKs, tags, analytics e pixels.
-- [ ] Lista de operadores, subprocessadores e terceiros.
-- [ ] Retencao por dado/finalidade.
-- [ ] Canal de direitos do titular.
-- [ ] Contratos com operadores.
-- [ ] Plano ou registro de incidente, se houver.
+- [ ] Formulário, checkout, telas do app, banner de cookies e central de preferências.
+- [ ] Inventário de cookies, SDKs, tags, analytics e pixels.
+- [ ] Lista de operadores, suboperadores e terceiros.
+- [ ] Tabela de retenção por dado e finalidade.
+- [ ] Canal de direitos do titular e identificação/contato do encarregado (ou dispensa fundamentada, Resoluções CD/ANPD 18/2024 e 2/2022).
+- [ ] Contratos com operadores e cláusulas de transferência internacional, quando cabíveis.
+- [ ] Plano ou registro de incidente de segurança, se houver.
 
-## Base legal por operacao
+## Base legal por operação
 
-| Operacao | Pergunta | Cautela |
+| Operação | Pergunta | Cautela |
 |---|---|---|
-| Cadastro/conta | O dado e necessario para criar ou manter a conta? | Execucao de contrato nao cobre dado opcional. |
-| Pagamento | O dado e necessario para cobrar, emitir nota ou prevenir fraude? | Separar pagamento, fiscal, antifraude e suporte. |
-| Marketing | O titular espera esse uso? Ha opt-out/consentimento quando necessario? | Consentimento generico ou pre-marcado e arriscado. |
-| Analytics | Identifica pessoa ou e agregado? | Cookie/SDK pode envolver transferencia internacional. |
-| Suporte | O dado e necessario para resolver o ticket? | Texto livre pode conter sensivel. |
-| Segurança/logs | Qual evento e registrado, por quanto tempo e quem acessa? | Minimizar logs e mascarar PII. |
-| Compartilhamento | O terceiro e operador ou controlador independente? | Cada finalidade precisa de base e contrato. |
-| Transferencia internacional | Dados saem do Brasil ou sao acessados fora? | Ver Resolução CD/ANPD nº 19/2024. |
+| Cadastro e conta | O dado é necessário para criar ou manter a conta? | Execução de contrato não cobre dado opcional. |
+| Pagamento | O dado é necessário para cobrar, emitir nota ou prevenir fraude? | Separar pagamento, obrigação fiscal, antifraude e suporte. |
+| Marketing | O titular espera esse uso? Há opt-out ou consentimento quando necessário? | Consentimento genérico ou pré-marcado é arriscado. |
+| Analytics | Identifica pessoa ou é agregado? | Cookie ou SDK pode envolver transferência internacional. |
+| Suporte | O dado é necessário para resolver o chamado? | Texto livre pode conter dado sensível. |
+| Segurança e logs | Qual evento é registrado, por quanto tempo e quem acessa? | Minimizar logs e mascarar PII, credenciais e tokens. |
+| Compartilhamento | O terceiro é operador ou controlador independente? | Cada finalidade precisa de base legal e contrato adequado. |
+| Transferência internacional | Dados saem do Brasil ou são acessados do exterior? | Ver art. 33, Resolução CD/ANPD 19/2024 (retif. 18/08/2025) e Resolução CD/ANPD 32/2026 (UE/EEE). |
 
 ## Direitos do titular
 
-- [ ] Confirmacao de tratamento.
+- [ ] Confirmação de tratamento.
 - [ ] Acesso aos dados.
-- [ ] Correcao.
-- [ ] Anonimizacao, bloqueio ou eliminacao quando cabivel.
-- [ ] Portabilidade quando regulamentada/aplicavel.
-- [ ] Informacao sobre compartilhamento.
-- [ ] Revogacao de consentimento.
-- [ ] Informacao sobre consequencias da negativa.
-- [ ] Revisao de decisoes automatizadas quando aplicavel.
+- [ ] Correção de dados incompletos, inexatos ou desatualizados.
+- [ ] Anonimização, bloqueio ou eliminação quando cabível.
+- [ ] Portabilidade quando regulamentada e aplicável.
+- [ ] Informação sobre compartilhamento.
+- [ ] Revogação de consentimento.
+- [ ] Informação sobre consequências da negativa de consentimento.
+- [ ] Revisão de decisões unicamente automatizadas (art. 20), quando aplicável.
 
 ## Red flags
 
-- Politica sem controlador ou canal claro.
-- Uso de "legitimo interesse" sem teste de balanceamento.
-- Base legal unica para todas as finalidades.
-- Consentimento agrupado em termos de uso.
-- Dados sensiveis tratados como dados comuns.
-- Dados de criancas/adolescentes sem melhor interesse e cautelas proprias.
-- Retencao "por tempo indeterminado".
-- Logs com CPF, token, senha, documento, cartao ou dado sensivel.
-- Operadores sem contrato ou sem instrucao documentada.
-- Transferencia internacional omitida.
-- Incidente tratado sem avaliar comunicacao a ANPD/titulares.
+- Política sem identificação do controlador ou canal claro de atendimento ao titular.
+- Uso de legítimo interesse sem teste de balanceamento (LIA) ou aplicado a dados sensíveis.
+- Base legal única listada em bloco para todas as finalidades.
+- Consentimento agrupado dentro do aceite dos termos de uso.
+- Dados sensíveis ou de crianças/adolescentes tratados sem cautelas próprias.
+- Retenção "por tempo indeterminado" sem critério ou gatilho de encerramento.
+- Logs com CPF, token, senha, documento integral, cartão ou dado sensível.
+- Operadores sem contrato ou sem instrução documentada.
+- Transferência internacional ou suboperadores estrangeiros omitidos.
+- Incidente tratado sem avaliar risco cumulativo e comunicação à ANPD/titulares (Resolução CD/ANPD 15/2024).
 
-## Saida sugerida
+## Formato de entrega
 
-```md
-## Diagnostico LGPD
-[Resumo do fluxo e principal risco.]
-
-## Classificacao
-| Dado/fonte | Categoria | Finalidade | Base legal provavel | Retencao | Risco |
-|---|---|---|---|---|---|
-
-## Ajustes recomendados
-1. [ajuste]
-2. [ajuste]
-
-## Texto sugerido
-[Trecho de politica, aviso, banner ou comunicacao.]
-
-## Cautelas
-- Confirmar fontes oficiais e regulamentacoes da ANPD.
-- Revisao juridica/especialista recomendada se houver dado sensivel, crianca/adolescente, alto risco, incidente ou transferencia internacional relevante.
-```
+Para auditorias completas de fluxo, código, política ou contrato, entregue a análise nas tabelas do [roteiro de revisão LGPD](../revisao-lgpd.md) (classificação, bases por operação, ciclo de vida e julgamento do escopo), acompanhada de texto sugerido quando pedido e das fontes oficiais do [guia LGPD](../lgpd-protecao-dados.md).

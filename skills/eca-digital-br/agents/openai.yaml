@@ -1,0 +1,6 @@
+interface:
+  display_name: "ECA Digital e Menores Brasil"
+  short_description: "Proteção infantojuvenil, idade e apps no Brasil"
+  default_prompt: "Use $eca-digital-br para avaliar este app com acesso provável por menores e verificar aferição etária, privacidade e avaliação de impacto com fontes oficiais."
+policy:
+  allow_implicit_invocation: true
