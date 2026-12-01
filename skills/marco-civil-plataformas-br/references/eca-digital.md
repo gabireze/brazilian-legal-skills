@@ -1,0 +1,16 @@
+# Crianças e adolescentes em ambientes digitais
+
+Fontes revisadas em 30/11/2026. Consulte a [Lei 15.211/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm), o [Decreto 12.880/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm) e a [página da ANPD sobre ECA Digital](https://www.gov.br/anpd/pt-br/assuntos/eca-digital/). Segundo a ANPD, a lei está em vigor desde 17/03/2026. Diferencie vigência, ação de monitoramento, orientação preliminar, consulta pública e prazo de adequação de um ato específico.
+
+## Triagem de produto
+
+1. Identifique funcionalidades, público real e provável, oferta no Brasil, idade, riscos e cadeia de responsabilidades. Um limite etário nos termos é um dado a confrontar com mecanismos, uso real e critério legal de acesso provável.
+2. Mapeie controles por funcionalidade: contato entre usuários, mensagens, conteúdo gerado por terceiros, recomendação, publicidade, monetização, compras, downloads e denúncias. Revise padrão de privacidade, autonomia progressiva, supervisão parental e prevenção de exposição a riscos.
+3. Verifique as regras de aferição de idade para o ator e o risco concretos. Distinga sinal etário, providência proporcional e coleta de documentos ou biometria. Consulte as [orientações preliminares sobre aferição de idade](https://www.gov.br/anpd/pt-br/assuntos/eca-digital/mecanismos-confiaveis-de-afericao-de-idade-orientacoes-preliminares.pdf) e eventuais atos posteriores. Use a orientação vigente da ANPD e aplique finalidade, minimização, segurança e descarte. Em dúvida, peça evidência da necessidade da técnica e da alternativa de menor impacto.
+4. Para publicidade ou recomendação, cheque perfilamento, público, produtos com restrição etária, desenho do fluxo e os deveres específicos. Em conteúdo, produto ou serviço abrangido pelo art. 9º, verifique o requisito de verificação a cada acesso e a vedação de autodeclaração. Para menores, confirme LGPD art. 14 e o melhor interesse. [Enunciado CD/ANPD 1/2023](https://bibliotecadigital.mj.gov.br/bitstream/1/10215/2/Enunciado_ANPD_2023_1.html)
+5. Confira a finalidade restrita dos dados coletados para verificar idade de menores (Lei 15.211/2025, art. 13), o alcance de supervisão/vínculo com responsáveis e, onde aplicável, a avaliação de impacto à segurança e à saúde e o resumo público do Decreto 12.880/2026, art. 47. Registre obrigação, evidência e lacuna para cada ator.
+6. Entregue por funcionalidade: obrigação confirmada, ator responsável, comprovação técnica, lacuna, prazo aplicável e prioridade.
+
+## Denúncia e proteção
+
+Identifique urgência e preserve só metadados seguros, como plataforma, identificador do conteúdo, horário e número do protocolo. Evite solicitar reprodução ou compartilhamento de material abusivo. Use a ferramenta de denúncia do serviço e o canal público pertinente. Para fornecedor abrangido, o art. 29 da Lei 15.211/2025 prevê retirada após comunicação por pessoa ou entidade legitimada, sem ordem judicial. Confira os requisitos de identificação, legitimação, decisão e contestação na lei e no decreto. Para violação de direitos, confira o [Disque 100](https://www.gov.br/mdh/pt-br/ondh/disque100). Em risco imediato, oriente acionar a proteção de emergência apropriada. Para infração regulatória, confira o procedimento atual da ANPD.

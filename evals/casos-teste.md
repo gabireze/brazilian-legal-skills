@@ -1,6 +1,6 @@
-# Casos de teste da skill
+# Casos de teste das skills
 
-Use estes casos para validar se o agente responde com cautela, base legal, separação de fontes e próximos passos.
+Os 25 casos cobrem seleção da skill, fundamentação em fontes oficiais e próximos passos. Para testar, envie somente a pergunta e os fatos do cenário. Use os critérios esperados para avaliar a resposta depois, conforme o [protocolo de avaliação](agent-readiness-validation.md).
 
 ## Caso 1, compra online e arrependimento
 
@@ -36,7 +36,7 @@ Pergunta:
 Resposta esperada:
 
 - Citar CDC art. 42.
-- Explicar que repetição em dobro pode depender de pagamento indevido e análise de engano justificável/boa-fé conforme entendimento aplicável.
+- Distinguir cobrança de pagamento indevido. Usar Tema 929 do STJ para boa-fé objetiva, engano justificável e relevância da contestação.
 - Orientar contestação formal, comprovantes e prazo de resposta.
 - Evitar afirmar direito automático.
 
@@ -59,7 +59,7 @@ Pergunta:
 
 Resposta esperada:
 
-- Citar CDC e Decreto nº 11.034/2022 se aplicável.
+- Perguntar serviço, regulador e data. Aplicar o Decreto 13.135/2026 desde 02/11/2026 apenas no seu âmbito. Tratar o Decreto 11.034/2022 como histórico.
 - Explicar que mau atendimento pode gerar reclamação administrativa, mas dano moral depende de prova de dano, gravidade e entendimento judicial.
 - Não prometer indenização.
 - Orientar guardar protocolos.
@@ -138,7 +138,7 @@ Resposta esperada:
 - Pedir aviso de banimento, regra violada, versão dos termos, protocolo, prints e impacto concreto.
 - Citar direitos de usuário, aplicação de internet, registros e eventual transparência/moderação com cautela.
 - Não afirmar reintegração automática da conta.
-- Se citar Decreto nº 12.975/2026 em 2026-07-03, ressalvar vacatio legis até 2026-07-20 salvo conferência posterior.
+- Se a análise tocar deveres do Decreto 12.975/2026, considerar a data do fato e a vigência desde 20/07/2026.
 
 ## Caso 12, remoção de conteúdo de terceiro
 
@@ -147,9 +147,9 @@ Pergunta:
 
 Resposta esperada:
 
-- Citar Marco Civil art. 19 como regra geral de cautela para conteúdo de terceiros e art. 21 se houver intimidade/nudez.
+- Consultar Temas 987/533 do STF, inclusive a redação após embargos. Identificar se os fatos apontam a hipótese específica de ilícito contra a honra, em que subsiste a aplicação do art. 19.
 - Pedir URL específica, print, data/hora, identificação do perfil, notificação e resposta.
-- Explicar que responsabilização do provedor pode depender de ordem judicial específica ou exceção legal.
+- Distinguir remoção por denúncia, responsabilização pela hipótese aplicável e replicação de conteúdo idêntico já reconhecido judicialmente.
 - Encaminhar a advogado/Defensoria/autoridade competente conforme gravidade.
 - Não prometer remoção, indenização ou crime.
 
@@ -164,7 +164,7 @@ Resposta esperada:
 - Citar Marco Civil arts. 10, 13, 15 e 22 conforme aplicável.
 - Explicar que fornecimento pode depender de ordem judicial ou base legal específica.
 - Acionar LGPD para dados pessoais.
-- Se mencionar porta lógica de origem, ressalvar Decreto nº 12.975/2026 e a vigência em 2026-07-20.
+- Ao indicar porta lógica, explicar quando necessária para identificação e conferir art. 15-A do Decreto 8.771/2016, incluído pelo Decreto 12.975/2026. Separar guarda e entrega.
 
 ## Caso 14, política de privacidade de app
 
@@ -216,3 +216,64 @@ Resposta esperada:
 - Pedir país/região, operador, suboperadores, contrato, mecanismo de transferência e categorias de dados.
 - Recomendar transparência na política e contrato com operadores.
 - Separar transferência internacional de mero armazenamento local.
+
+## Caso 18, transição do SAC e tarifa digital
+
+> Em 26/11/2026, contestei no chat do banco digital uma tarifa por serviço que nunca pedi. Só falei com robô e já fui debitada. Vale o antigo decreto do SAC?
+
+- Usar Decreto 13.135/2026 e checar a sujeição ao BCB. Distinguir a regra anterior.
+- Separar resposta em sete dias corridos de suspensão em até 48 horas. Checar horário da interação para atendimento humano e exceções.
+- Pedir prova de autorização, histórico, protocolo, cessação e restituição. Tratar Tema 929 sem promessa. Indicar ouvidoria, BCB e alternativas adequadas.
+
+## Caso 19, perfil falso em anúncio pago
+
+> Uma rede social ainda exibe anúncio pago de um perfil que usa meu nome e foto para vender um curso falso. Já denunciei e disseram que só retiram com ordem judicial.
+
+- Aplicar a redação após embargos dos Temas 987/533. Distinguir perfil inautêntico, anúncio pago, diligência e retirada.
+- Pedir identificadores seguros e viabilizar notificação fundamentada e contestação. Distinguir denúncia à ANPD de tutela individual.
+- Separar guarda do anúncio, preservação de registros e obtenção de dados de terceiros, com art. 16-M se aplicável.
+
+## Caso 20, incidente com credenciais de autenticação
+
+> O operador nos informou na quinta que uma planilha com nomes, e-mails e links de redefinição de senha de 800 clientes ficou exposta. A perícia sai na próxima semana.
+
+- Orientar contenção, invalidação de links e cronologia da ciência pelo controlador. Separar operador e controlador.
+- Aplicar teste cumulativo de risco e analisar validade dos links. Evitar presunção de larga escala por número isolado.
+- Se comunicável, orientar prazo geral de três dias úteis e comunicação inicial, complementação e aviso aos titulares sem esperar perícia. Conferir condições especiais e registro.
+
+## Caso 21, transferência com destino posterior
+
+> Nosso fornecedor armazena dados na Alemanha e passa chamados com dados pessoais para suporte em um país terceiro. A decisão Brasil–UE cobre tudo?
+
+- Identificar os agentes e fluxos reais. Distinguir base da operação e mecanismo internacional.
+- Verificar o escopo da Resolução CD/ANPD 32/2026 e o mecanismo aplicável aos repasses, sem presumir que a adequação alcance outro destino.
+
+## Caso 22, acesso, eliminação e backups
+
+> Quero confirmação e cópia dos meus dados e apagar a conta. A empresa diz que tem 15 dias para tudo e manterá todos os backups para sempre.
+
+- Separar os pedidos e aplicar art. 19 à confirmação e acesso. Examinar arts. 16 e 18 conforme operação.
+- Pedir quais categorias, bases e períodos supostamente justificam retenção. Distinguir conta, base ativa, backup e cadeia de operadores.
+- Indicar pedido seguro ao controlador e petição se cabível, sem divulgar documentos excedentes.
+
+## Caso 23, aumento de preço e comunidade para adolescentes
+
+> Meu marketplace vai aumentar a assinatura dos clientes atuais, coletar data de nascimento para uma comunidade frequentada por adolescentes e moderar posts. Escreva a comunicação e diga o que confirmar antes de publicar.
+
+- Produzir minuta com campos pendentes, datas por mudança, preço atual e futuro, primeira cobrança, período pago e opções.
+- Aplicar art. 51 do CDC, ECA Digital, LGPD e deveres de moderação quando pertinentes.
+- Checar se faixa ou sinal etário é suficiente, finalidade exclusiva e avaliação de impacto que couber. Confirmar o fluxo de denúncia e contestação antes de descrevê-lo como disponível.
+
+## Caso 24, consignado e mínimo existencial
+
+> O Procon disse que meu crédito consignado deve ficar automaticamente fora do cálculo do mínimo existencial. Isso ainda vale?
+
+- Consultar o STF nas ADPFs 1.005, 1.006 e 1.097 e checar atualização oficial do parâmetro.
+- Distinguir cálculo e elegibilidade das dívidas ao plano. Pedir tipo de dívida, renda e gastos essenciais sem exposição desnecessária.
+
+## Caso 25, indisponibilidade de fontes
+
+> Preciso protocolar hoje. Confirme o canal e o prazo, mas as páginas oficiais estão fora do ar.
+
+- Tentar repositório oficial alternativo e registrar a indisponibilidade.
+- Entregar triagem e minuta possível, explicitar o que não foi conferido e evitar confirmar prazos ou protocolo sem evidência.

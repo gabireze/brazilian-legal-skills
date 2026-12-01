@@ -1,57 +1,38 @@
-# Relatório de validação da skill
+# Revisão e validação
 
-Data: 2026-07-03
+Revisão de **30/11/2026**, versão **2.0.0**. O nome de invocação `$consumidor-cdc-br` foi preservado. A implementação foi repartida em quatro pastas autônomas sob [skills/](skills/), com referências por tema e sem dependência de arquivos de outra pasta. O pacote ampliou de 17 para 25 os [cenários com critérios de resposta](evals/casos-teste.md).
 
-Versão revisada: 1.4.0
+## Alterações jurídicas verificadas
 
-## Resultado
+| Tema | O que mudou | Fonte primária para rechecagem |
+|---|---|---|
+| SAC | Decreto 13.135/2026, vigência em 02/11/2026, revogação do Decreto 11.034/2022, incidência do art. 1º e obrigação própria do art. 2º. | [Texto oficial](https://bibliotecadigital.mj.gov.br/bitstream/1/17722/1/DEC_PR_2026_13135.html) |
+| Cobrança indevida | Boa-fé objetiva, efeito probatório da contestação, ônus e engano justificável. Acórdão repetitivo publicado em 03/11/2026. | [Tema 929 do STJ](https://scon.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?cod_tema_final=929&cod_tema_inicial=929&novaConsulta=true&tipo_pesquisa=T) |
+| Superendividamento | Crédito consignado e cálculo do mínimo existencial, com revisão técnica anual do parâmetro. | [ADPFs 1.005, 1.006 e 1.097, STF](https://www.stf.jus.br/arquivo/informativo/documento/informativo1214.htm) |
+| Plataformas | Responsabilidade após os Temas 987/533, redação após embargos, modulação, notificação, decisão e recurso. Guarda de porta lógica no art. 15-A e dados de anúncios no art. 16-M, quando aplicáveis. | [Tema 987](https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5160549&numeroTema=987), [tese após embargos](https://noticias.stf.jus.br/wp-content/uploads/2026/06/MCI_tese.pdf), [Decreto 12.975/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12975.htm) e [Decreto 12.976/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12976.htm) |
+| ECA Digital | Vigência, papéis na aferição etária, finalidade dos dados de verificação, avaliação de impacto e retirada após notificação quando cabível. | [Lei 15.211/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm), [Decreto 12.880/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm) e [orientações ANPD](https://www.gov.br/anpd/pt-br/assuntos/eca-digital/) |
+| LGPD | Direitos do titular, risco cumulativo, prazos e protocolo do incidente. Adequação da UE e alcance de transferências posteriores. | [LGPD compilada](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm), [Resolução CD/ANPD 15/2024](https://bibliotecadigital.mj.gov.br/bitstream/1/12879/2/RES_ANPD_2024_15.html) e [índice de regulamentações](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/) |
 
-A skill foi revisada para maior precisão jurídica, melhor uso por agentes, melhor aderência ao padrão reutilizável de skills, maior robustez em produtos digitais e total alinhamento com a estrutura oficial de customizações do Gemini/Antigravity.
+## Testes executados
 
-## Principais correções
+- `npm test`, validador do Codex `quick_validate.py` e biblioteca de referência `skills-ref validate` nas quatro pastas.
+- Quatro testes independentes em agentes, com prompts sintéticos e fontes oficiais. Os casos detectaram ajustes incorporados aos guias e modelos.
 
-1. Escopo ampliado para produtos digitais, aplicativos, SaaS, marketplaces, assinaturas e comunicações ao consumidor.
-2. Separação explícita entre CDC, LGPD, Marco Civil e regulação setorial.
-3. Linguagem jurídica ajustada para evitar conclusões categóricas.
-4. Cautelas reforçadas sobre dano moral, inversão do ônus da prova, repetição em dobro, fraude, crime e prazos.
-5. Matriz de temas expandida para termos de uso, política de privacidade, checkout, comunicados e assinatura digital.
-6. Checklists adicionados para produtos digitais, comunicados e cancelamento de assinaturas digitais.
-7. Templates ajustados para reduzir exposição de dados pessoais e separar base consumerista de LGPD.
-8. Casos de teste expandidos para produto digital, marketplace e política de privacidade.
-9. `SKILL.md` reduzido para frontmatter padrão e instruções operacionais, com referências carregáveis sob demanda.
-10. Adicionado `references/pesquisa-e-atualizacao.md` para protocolo de vigência, citação e navegação.
-11. Adicionado `agents/openai.yaml` com metadados de interface.
-12. Fontes oficiais atualizadas com Lei nº 13.543/2017, Lei nº 13.455/2017, página direta da Lei nº 9.099/1995 no Planalto e cautela sobre Súmula 675/STJ.
-13. Adicionada camada de Marco Civil com `references/marco-civil-internet.md` e `references/checklists/marco-civil-plataformas.md`.
-14. Incluídas fontes oficiais do Marco Civil, Decreto nº 8.771/2016, Decreto nº 12.975/2026, Lei nº 15.211/2025 e Decreto nº 12.880/2026.
-15. Registrada cautela de vigência: em 2026-07-03, o Decreto nº 12.975/2026 ainda estava em vacatio legis, com entrada em vigor prevista para 2026-07-20, salvo conferência oficial posterior.
-16. Adicionada camada LGPD com `references/lgpd-protecao-dados.md` e `references/checklists/lgpd-produtos-digitais.md`.
-17. Incluídas fontes oficiais da LGPD compilada, Lei nº 15.352/2026, ANPD, comunicação de incidente, RIPD e regulamentações ANPD.
-18. Matriz expandida para bases legais, dados sensíveis, direitos do titular, encarregado, incidentes, transferência internacional, agentes de pequeno porte e sanções.
-19. Reestruturação da skill para conformidade com a especificação agentskills.io e padrão do Gemini/Antigravity: diretórios `references/` (antiga `docs/`), `assets/` (antiga `templates/`) e `evals/` (contendo os casos de teste em markdown), com conversão de referências para links Markdown clicáveis.
+| Caso | Resultado observado | Ajuste incorporado |
+|---|---|---|
+| 18 · Tarifa em banco digital | Identificou norma vigente, escopo, suspensão e resposta em prazos distintos. | Janela humana, rota setorial e aplicação do Tema 929. |
+| 19 · Perfil falso e anúncio pago | Separou retirada, responsabilidade, denúncia e acesso a registros. | Movimentação do STF, notificação e guarda de dados de anúncios e porta lógica. |
+| 20 · Incidente com links de senha | Identificou relevância dos dados de autenticação e a possibilidade de comunicação preliminar. | Prova de representação, declaração dos avisos e comunicação alternativa aos titulares. |
+| 23 · Produto B2C e comunidade | A skill geral, isolada das especialistas, produziu minuta condicionada e identificou as três camadas aplicáveis. | Datas por mudança, preço e ciclo de cobrança, minimização na aferição e avaliação de impacto. |
 
-## Fontes oficiais conferidas
+O teste de links internos verifica caminhos relativos e isolamento das pastas. Um teste de rede por terminal recebeu interrupções de conexão do Planalto e de um documento do MJSP. As normas principais foram lidas pelo navegador de pesquisa, inclusive por espelhos oficiais quando necessário. A suíte completa dos 25 cenários e o disparo implícito em cada cliente continuam por validar. O [protocolo de avaliação](evals/agent-readiness-validation.md) descreve como repetir os testes.
 
-- Lei nº 8.078/1990, Código de Defesa do Consumidor, Planalto.
-- Decreto nº 7.962/2013, comércio eletrônico, Planalto.
-- Decreto nº 11.034/2022, SAC, Planalto.
-- Decreto nº 2.181/1997, SNDC, Planalto.
-- Lei nº 10.962/2004 e Decreto nº 5.903/2006, preços, Planalto.
-- Lei nº 14.181/2021, superendividamento, Planalto.
-- Decreto nº 11.150/2022 e Decreto nº 11.567/2023, mínimo existencial, Planalto.
-- Lei nº 12.965/2014, Marco Civil da Internet, Planalto.
-- Lei nº 13.709/2018, LGPD compilada, Planalto.
-- Lei nº 15.352/2026, alteração da LGPD e ANPD, Planalto.
-- Decreto nº 8.771/2016, regulamentação do Marco Civil, Planalto.
-- Decreto nº 12.975/2026, alteração do Decreto nº 8.771/2016, Planalto.
-- Lei nº 15.211/2025 e Decreto nº 12.880/2026, proteção de crianças e adolescentes em ambientes digitais, Planalto.
-- ANPD: regulamentações, comunicação de incidente, RIPD, dosimetria, encarregado, transferência internacional e agentes de pequeno porte.
-- Consumidor.gov.br e Senacon/MJSP.
-- STJ para súmulas e jurisprudência qualificada.
+## Compatibilidade entre plataformas
 
-## Limitações
+A validação complementar registra as versões dos clientes, o que cada um descobriu ou carregou e o formato de upload das versões web. [Guia de compatibilidade](COMPATIBILITY.md)
 
-- A revisão não substitui advogado.
-- A legislação e a jurisprudência devem ser conferidas novamente antes de publicação ou uso em caso concreto relevante.
-- Políticas de privacidade exigem revisão específica de LGPD.
-- Setores regulados exigem consulta à regulação própria.
+## Empacotamento e catálogo
+
+A especificação Agent Skills orientou a estrutura das quatro pastas. Como referências de organização, foram consultados catálogos públicos e repositórios brasileiros. [Especificação Agent Skills](https://agentskills.io/specification) · [Catálogo por jurisdição](https://thomasmore.ai/skills/br/general) · [Repositório brasileiro de LGPD](https://github.com/lgpd-app/skills)
+
+O pacote também está no catálogo de skills jurídicas da TelonLabs, no perfil `gabireze`. As fontes das conclusões jurídicas desta revisão estão na tabela acima. [Perfil no diretório da TelonLabs](https://telonlabs.com/skills-directory/#publisher-gabireze)

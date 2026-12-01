@@ -1,0 +1,6 @@
+interface:
+  display_name: "Marco Civil e Plataformas"
+  short_description: "Moderação, registros e proteção de menores"
+  default_prompt: "Use $marco-civil-plataformas-br para enquadrar este pedido de remoção e indicar o canal aplicável com fontes oficiais."
+policy:
+  allow_implicit_invocation: true

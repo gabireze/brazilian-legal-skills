@@ -1,0 +1,6 @@
+interface:
+  display_name: "Consumo Digital Brasil"
+  short_description: "Triagem jurídica e revisão de produtos B2C"
+  default_prompt: "Use $consumidor-cdc-br para enquadrar este caso de consumo digital e revisar as obrigações aplicáveis com fontes oficiais."
+policy:
+  allow_implicit_invocation: true

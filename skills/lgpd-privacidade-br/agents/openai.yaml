@@ -1,0 +1,6 @@
+interface:
+  display_name: "LGPD e Privacidade Brasil"
+  short_description: "Direitos do titular, incidentes e privacidade"
+  default_prompt: "Use $lgpd-privacidade-br para revisar este fluxo de cadastro e mapear as bases por operação com fontes oficiais."
+policy:
+  allow_implicit_invocation: true

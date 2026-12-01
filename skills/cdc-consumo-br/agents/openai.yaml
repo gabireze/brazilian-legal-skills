@@ -1,0 +1,6 @@
+interface:
+  display_name: "Direito do Consumidor Brasil"
+  short_description: "CDC, compras, cobranças e reclamações"
+  default_prompt: "Use $cdc-consumo-br para avaliar esta cobrança e preparar um pedido ao fornecedor com fontes oficiais."
+policy:
+  allow_implicit_invocation: true
