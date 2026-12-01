@@ -1,0 +1,20 @@
+# Agent Skills de Direito do Consumidor, LGPD e Marco Civil no Brasil
+
+> Four Portuguese-language Agent Skills for Brazilian consumer law, data privacy and internet platform regulation. The package provides official-source research guidance, product review checklists and editable templates.
+
+Jurisdição: Brasil. Idioma: pt-BR. Versão: 2.0.0. Referências jurídicas centrais revisadas em 30/11/2026. Cada pasta contém um SKILL.md e os recursos da própria skill.
+
+## Escolha a skill
+
+- [consumidor-cdc-br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/consumidor-cdc-br/SKILL.md): Casos que cruzam regimes e revisão de apps, SaaS, marketplaces, termos, checkouts e comunicados B2C.
+- [cdc-consumo-br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/cdc-consumo-br/SKILL.md): Compra online, garantia, oferta, cobranças, assinaturas, SAC, superendividamento e reclamações ao fornecedor, ao Procon ou no Consumidor.gov.br.
+- [lgpd-privacidade-br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/lgpd-privacidade-br/SKILL.md): Bases legais, direitos do titular, privacidade, cookies, incidentes, retenção e transferência internacional.
+- [marco-civil-plataformas-br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/marco-civil-plataformas-br/SKILL.md): Moderação, remoção de conteúdo, suspensão de conta, registros de acesso à internet, neutralidade e ECA Digital.
+
+## Instalação e fontes
+
+- [README em português](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/README.md): Instalação, exemplos, modelos e licenças.
+- [Compatibilidade por cliente](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/COMPATIBILITY.md): Codex, Claude Code e web, Gemini CLI e Apps, Cursor, GitHub Copilot e outros clientes que aceitam Agent Skills.
+- [Índice oficial por domínio](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/consumidor-cdc-br/references/fontes-oficiais.md): Legislação, reguladores, tribunais e portais oficiais.
+- [Protocolo de pesquisa](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/consumidor-cdc-br/references/pesquisa-e-atualizacao.md): Conferência de vigência, escopo, precedente e prazo na data do fato.
+- [Relatório de validação](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/VALIDATION_REPORT.md): Evidências da revisão jurídica, testes executados e limites observados.

@@ -1,78 +1,103 @@
-# Direito do Consumidor, LGPD e Marco Civil no Brasil
+# Agent Skills de Direito do Consumidor, LGPD e Marco Civil no Brasil
 
-Quatro [Agent Skills](https://agentskills.io/specification) em português para pesquisar questões jurídicas em fontes oficiais, revisar produtos digitais e preparar minutas. Use o pacote para sair de um relato, contrato ou fluxo de produto com próximos passos claros e referências que você possa conferir.
+[![Sponsored by GitAds](https://gitads.dev/v1/ad-serve?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)](https://gitads.dev/v1/ad-track?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)
 
-**Versão 2.0.0** · **Referências centrais revisadas em 30/11/2026** · [Perfil `gabireze` no diretório da TelonLabs](https://telonlabs.com/skills-directory/#publisher-gabireze)
+[![Versão 2.0.0](https://img.shields.io/badge/vers%C3%A3o-2.0.0-2563eb)](package.json)
+[![Idioma Português do Brasil](https://img.shields.io/badge/idioma-pt--BR-047857)](#qual-skill-usar)
+[![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-7c3aed)](https://agentskills.io/specification)
+[![Validação das skills](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml)
+[![Apache 2.0](https://img.shields.io/badge/licen%C3%A7a%20t%C3%A9cnica-Apache%202.0-1d4ed8)](LICENSE)
+[![CC BY 4.0](https://img.shields.io/badge/licen%C3%A7a%20do%20conte%C3%BAdo-CC%20BY%204.0-1d4ed8)](LICENSE-docs)
+
+**Quatro skills jurídicas em português do Brasil para agentes de IA.** Pesquise o Código de Defesa do Consumidor (CDC), a Lei Geral de Proteção de Dados (LGPD), o Marco Civil da Internet e o ECA Digital. Use os guias e modelos para triar um caso, conferir fontes oficiais, revisar um produto digital ou preparar uma minuta.
+
+[Escolher uma skill](#qual-skill-usar) · [Instalar por plataforma](#instalação-por-plataforma) · [Consultar fontes oficiais](#fontes-oficiais) · [Abrir o índice em texto](llms.txt) · [Perfil gabireze na TelonLabs](https://telonlabs.com/skills-directory/#publisher-gabireze)
+
+| Informação | Detalhe |
+|---|---|
+| Jurisdição e idioma | Brasil · português brasileiro (`pt-BR`) |
+| Versão do pacote | `2.0.0` |
+| Revisão das referências jurídicas centrais | 30/11/2026 |
+| Atualização deste README | 30/11/2026 às 23:54 (horário de Brasília, UTC−03:00) |
+| Formato e dependências | Pastas independentes com `SKILL.md`, YAML e Markdown. Node.js e Python são usados para desenvolvimento e empacotamento. |
+| Avaliação | 25 cenários jurídicos documentados e testes de compatibilidade relatados por cliente. [Relatório de validação](VALIDATION_REPORT.md) · [Compatibilidade](COMPATIBILITY.md) |
 
 ## Qual skill usar?
 
-| Skill | Quando usar | Exemplo de pedido |
+| Skill | Quando indicar | Exemplo de pedido |
 |---|---|---|
-| [`$consumidor-cdc-br`](skills/consumidor-cdc-br/SKILL.md) | O caso combina consumo, privacidade e plataformas, ou pede revisão de um produto digital. | Revise o checkout do meu app e prepare o aviso de mudança de preço. |
-| [`$cdc-consumo-br`](skills/cdc-consumo-br/SKILL.md) | Compra, oferta, garantia, cobrança, assinatura, SAC ou superendividamento. | Avalie a cobrança de uma tarifa que eu não contratei e escreva um pedido ao fornecedor. |
-| [`$lgpd-privacidade-br`](skills/lgpd-privacidade-br/SKILL.md) | Dados pessoais, cookies, direitos do titular, incidentes, retenção ou transferências internacionais. | Revise meu fluxo de cadastro e mostre finalidade, base legal e retenção por operação. |
-| [`$marco-civil-plataformas-br`](skills/marco-civil-plataformas-br/SKILL.md) | Moderação, remoção, suspensão de conta, registros de internet, neutralidade ou ECA Digital. | Um perfil falso usa meu nome em anúncio pago. Como denunciar e preservar as provas? |
+| [`consumidor-cdc-br`](skills/consumidor-cdc-br/SKILL.md) · **Geral** | Revisão de apps, SaaS, marketplaces, termos, checkouts ou casos que cruzam consumo, privacidade e plataformas. | “Revise o checkout do meu app e prepare o aviso de mudança de preço.” |
+| [`cdc-consumo-br`](skills/cdc-consumo-br/SKILL.md) · **Direito do consumidor** | Compra online, oferta, garantia, vício, cobrança indevida, cancelamento, SAC, superendividamento, Procon e Consumidor.gov.br. | “Avalie uma tarifa que eu não contratei e escreva o pedido ao fornecedor.” |
+| [`lgpd-privacidade-br`](skills/lgpd-privacidade-br/SKILL.md) · **Privacidade e proteção de dados** | Bases legais, direitos do titular, políticas de privacidade, cookies e SDKs, retenção, incidentes, ANPD e transferência internacional. | “Mapeie os dados do cadastro e a base legal, a finalidade e a retenção por operação.” |
+| [`marco-civil-plataformas-br`](skills/marco-civil-plataformas-br/SKILL.md) · **Internet e plataformas** | Moderação, remoção de conteúdo, suspensão de conta, registros de acesso, IP, porta lógica, neutralidade e ECA Digital. | “Um perfil falso usa meu nome em anúncio pago. Como denunciar e preservar as provas?” |
 
-Use a skill geral para casos que precisam de mais de um regime. Cada especialidade tem suas próprias instruções e fontes, por isso pode ser instalada sozinha.
+A skill geral é a opção para pedidos multidisciplinares. Para uma dúvida focada, indique a especialidade e o link direto do `SKILL.md`. Use o [índice em texto](llms.txt) para consultar o mapa do pacote sem depender da apresentação visual do README.
 
-## Instalação
+## Instalação por plataforma
 
-### No Codex
+1. Baixe ou clone o repositório e abra [`skills/`](skills/).
+2. Escolha uma ou mais skills e copie **cada pasta inteira**, com seu nome original, para o destino do cliente.
+3. Abra uma sessão no projeto de destino e confirme se as skills aparecem na lista do agente. Use o nome indicado na tabela e inclua os fatos, as datas e o resultado que você precisa.
 
-1. Baixe ou clone este repositório. Abra a [pasta `skills/`](skills/) e escolha as skills que quer usar.
-2. Copie **cada pasta escolhida inteira**, mantendo o nome. Para uso pessoal, coloque em `~/.agents/skills/` ou, no Windows, `%USERPROFILE%\.agents\skills\`. Para compartilhar com uma equipe, use `.agents/skills/` na raiz do projeto de destino.
-3. Abra o Codex no projeto em que vai usar a skill e invoque seu nome no pedido, por exemplo:
+| Cliente | Destino ou importação | Como usar |
+|---|---|---|
+| **Codex** | `.agents/skills/` no projeto ou `~/.agents/skills/` para uso pessoal | Peça explicitamente, por exemplo, `Use $cdc-consumo-br para avaliar esta cobrança`. [Documentação](https://learn.chatgpt.com/docs/build-skills) |
+| **Claude Code** | `.claude/skills/` no projeto ou `~/.claude/skills/` para uso pessoal | Use `/cdc-consumo-br` ou a especialidade correspondente. [Documentação](https://code.claude.com/docs/en/skills) |
+| **Claude web** | Importe o ZIP individual gerado em `dist/skills/claude-web/` | Use **Customize → Skills**. [Documentação](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) |
+| **Gemini CLI** | `.agents/skills/` ou `.gemini/skills/` em um projeto confiável | Confirme com `gemini skills list` e mencione a skill pelo nome no pedido. [Documentação](https://geminicli.com/docs/cli/skills/) |
+| **Gemini Apps** | Importe o ZIP individual gerado em `dist/skills/gemini-apps/` | Use **Skills → Create → Upload** quando a opção estiver disponível na conta. [Documentação](https://support.google.com/gemini/answer/18977944) |
+| **Cursor** | `.cursor/skills/` ou `.agents/skills/` no projeto | Procure a skill no menu `/` do agente. [Documentação](https://cursor.com/docs/skills) |
+| **GitHub Copilot** | `.github/skills/` ou `.agents/skills/` no projeto | No CLI, confirme com `copilot skill list`. [Documentação](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
+| **ChatGPT e agentes com arquivos de contexto** | Forneça o corpo do `SKILL.md` como instrução e anexe os guias e modelos pertinentes | Indique a skill e as referências por nome. Em um GPT configurável, use os campos **Instructions** e **Knowledge** se a criação estiver disponível no seu workspace. [Documentação](https://help.openai.com/en/articles/8554397-creating-and-editing-gpts) |
 
-   ```text
-   Use $cdc-consumo-br para avaliar esta cobrança. A contratação foi pelo app,
-   o débito já ocorreu e tenho o protocolo. Cite as fontes oficiais consultadas
-   e prepare uma mensagem para o fornecedor.
-   ```
+**Vindo da versão 1.x?** Substitua a cópia antiga pela pasta [`skills/consumidor-cdc-br/`](skills/consumidor-cdc-br/). O nome da skill geral permanece o mesmo. Instale as três especialidades para ter os guias detalhados de cada área.
 
-Ao final, o caminho da skill geral instalada deve terminar em `skills/consumidor-cdc-br/SKILL.md`. As pastas irmãs seguem a mesma convenção. Se a skill não aparecer depois da cópia, reinicie o Codex. [Documentação oficial de instalação](https://learn.chatgpt.com/docs/build-skills)
+### Gerar ZIPs para Claude web e Gemini Apps
 
-**Atualização da versão 1.x.** Faça uma cópia de segurança da pasta antiga fora dos diretórios de skills e instale a pasta `skills/consumidor-cdc-br` deste repositório. O comando `$consumidor-cdc-br` continua disponível. Para ter acesso à cobertura detalhada de cada área, instale também as três especialidades.
+Com Python 3.10 ou posterior, execute na raiz do repositório:
 
-### Em outros agentes
+```sh
+python scripts/package-skills.py
+```
 
-As pastas podem ser usadas no Claude Code, Gemini CLI, Cursor e GitHub Copilot. Para Claude web e Gemini Apps, gere os ZIPs específicos com `python scripts/package-skills.py`. O [guia de compatibilidade](COMPATIBILITY.md) mostra os destinos, formatos de importação e testes realizados em cada cliente.
+São gerados quatro ZIPs para cada plataforma em `dist/skills/`, com instruções, referências, modelos e licenças aplicáveis. O Claude web recebe um ZIP com a pasta da skill. O Gemini Apps recebe um ZIP com o `SKILL.md` diretamente na raiz. [Guia de compatibilidade e empacotamento](COMPATIBILITY.md)
 
-## Como as fontes são usadas
+## Fontes oficiais
 
-As regras e os procedimentos ficam nos guias. Os índices apontam para legislação, tribunais, reguladores e canais oficiais. Antes de citar uma norma, tese, prazo ou canal, a skill pede que o agente confira o texto oficial, a vigência e a aplicação à data do fato. Se a fonte estiver indisponível, a resposta deve indicar o que depende de confirmação. [Protocolo de pesquisa jurídica](skills/consumidor-cdc-br/references/pesquisa-e-atualizacao.md)
-
-| Área | Onde consultar |
+| Tema | Comece por |
 |---|---|
-| Visão geral | [Índice de fontes oficiais](skills/consumidor-cdc-br/references/fontes-oficiais.md) · [Matriz de enquadramento](skills/consumidor-cdc-br/references/matriz-temas-e-fontes.md) |
-| Consumidor | [Fontes de consumo e canais](skills/cdc-consumo-br/references/fontes-consumo.md) · [Mapa do CDC](skills/cdc-consumo-br/references/artigos-chave-cdc.md) |
-| Privacidade | [Guia LGPD](skills/lgpd-privacidade-br/references/lgpd-protecao-dados.md) · [Roteiro de revisão com evidências](skills/lgpd-privacidade-br/references/revisao-lgpd.md) |
-| Internet e proteção de menores | [Guia do Marco Civil](skills/marco-civil-plataformas-br/references/marco-civil-internet.md) · [Guia do ECA Digital](skills/marco-civil-plataformas-br/references/eca-digital.md) |
+| Pesquisa e enquadramento | [Índice oficial por domínio](skills/consumidor-cdc-br/references/fontes-oficiais.md) · [Matriz de temas](skills/consumidor-cdc-br/references/matriz-temas-e-fontes.md) · [Protocolo de pesquisa jurídica](skills/consumidor-cdc-br/references/pesquisa-e-atualizacao.md) |
+| Consumidor, SAC e canais | [Fontes de consumo, jurisprudência e canais](skills/cdc-consumo-br/references/fontes-consumo.md) · [Artigos-chave do CDC](skills/cdc-consumo-br/references/artigos-chave-cdc.md) |
+| LGPD, ANPD e revisão de produto | [Guia operacional da LGPD](skills/lgpd-privacidade-br/references/lgpd-protecao-dados.md) · [Roteiro de revisão com evidências](skills/lgpd-privacidade-br/references/revisao-lgpd.md) |
+| Marco Civil e ECA Digital | [Guia do Marco Civil](skills/marco-civil-plataformas-br/references/marco-civil-internet.md) · [Guia do ECA Digital](skills/marco-civil-plataformas-br/references/eca-digital.md) |
 
-O pacote apoia triagem, pesquisa e redação de minutas. Use os canais ou profissionais competentes para avaliar casos urgentes, contenciosos ou sujeitos a regulação específica. Ao compartilhar documentos, oculte os dados pessoais que não forem necessários.
+A pesquisa parte da legislação do Planalto, de atos e guias de órgãos como ANPD e Senacon, de precedentes no STF e STJ e dos canais oficiais aplicáveis. Antes de afirmar uma norma, tese, prazo ou procedimento, confira a fonte e a regra vigente **na data do fato**. Se a fonte estiver indisponível, explicite o ponto que exige confirmação. Para casos urgentes, contenciosos ou regulados, procure o canal ou profissional competente.
 
-## Modelos prontos para adaptar
+## Modelos para adaptar
 
-- Contestar uma cobrança ou formalizar um pedido. [Notificação ao fornecedor](skills/cdc-consumo-br/assets/notificacao-extrajudicial-fornecedor.md) · [Consumidor.gov.br](skills/cdc-consumo-br/assets/reclamacao-consumidor-gov.md) · [Procon](skills/cdc-consumo-br/assets/reclamacao-procon.md)
-- Pedir acesso, correção ou outro direito relacionado a dados pessoais. [Pedido do titular](skills/lgpd-privacidade-br/assets/pedido-direitos-titular.md)
-- Avisar clientes sobre alterações de funcionalidade, assinatura ou privacidade. [Comunicado de alteração](skills/consumidor-cdc-br/assets/comunicado-alteracao-termos.md)
+| Quero preparar | Modelo |
+|---|---|
+| Um pedido formal sobre compra, contrato ou cobrança | [Notificação ao fornecedor](skills/cdc-consumo-br/assets/notificacao-extrajudicial-fornecedor.md) |
+| Uma reclamação administrativa | [Consumidor.gov.br](skills/cdc-consumo-br/assets/reclamacao-consumidor-gov.md) · [Procon](skills/cdc-consumo-br/assets/reclamacao-procon.md) |
+| Um pedido de acesso, correção ou outro direito sob a LGPD | [Pedido do titular](skills/lgpd-privacidade-br/assets/pedido-direitos-titular.md) |
+| Um aviso de alteração de assinatura, funcionalidade ou privacidade | [Comunicado ao consumidor](skills/consumidor-cdc-br/assets/comunicado-alteracao-termos.md) |
 
-## Validação e contribuições
-
-O pacote tem 25 cenários de avaliação. Na revisão da versão 2.0.0, quatro deles foram executados em agentes independentes. O GitHub Actions verifica a estrutura e os links relativos. Os testes de comportamento são executados à parte. [Cenários](evals/casos-teste.md) · [Como executar e registrar os resultados](evals/agent-readiness-validation.md) · [Relatório da revisão](VALIDATION_REPORT.md)
-
-Para rodar a verificação estrutural localmente, use Node.js 22 ou posterior:
+## Validação técnica
 
 ```sh
 npm ci
 npm test
+python scripts/package-skills.py
 ```
 
-Se encontrar uma fonte desatualizada, informe qual regra ou orientação é afetada e inclua a fonte oficial, a data de publicação ou consulta e o ponto que mudou. Ao propor uma correção, atualize o guia de origem e os checklists, modelos ou cenários que dependem dele.
+Use Node.js 22 ou posterior para o validador e Python 3.10 ou posterior para gerar os ZIPs. O CI verifica metadados, referências relativas e os dois formatos de pacote. Cada skill funciona com os próprios arquivos, sem dependência das pastas irmãs.
 
-## Licenças
+A descoberta das quatro skills foi comprovada no Codex, Claude Code, Gemini CLI, Copilot CLI e no SDK do ecossistema Cursor. O Claude Code também leu uma referência de cada skill em teste local simulado. As verificações do editor Cursor e dos uploads web dependem de autenticação. [Matriz com versões e resultados](COMPATIBILITY.md) · [Cenários de avaliação](evals/casos-teste.md) · [Protocolo dos testes](evals/agent-readiness-validation.md)
 
-Os arquivos técnicos, configurações e modelos em `assets/` usam a [Apache License 2.0](LICENSE). As instruções, guias, checklists, cenários e demais documentos usam a [CC BY 4.0](LICENSE-docs). Ao redistribuir o material, inclua os avisos e as licenças aplicáveis.
+## Manutenção e licenças
 
-[![Sponsored by GitAds](https://gitads.dev/v1/ad-serve?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)](https://gitads.dev/v1/ad-track?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)
+Ao reportar uma regra desatualizada, inclua o tema, a fonte oficial, a data de publicação ou consulta e o ponto que mudou. Atualize a referência principal e os modelos ou cenários afetados. [Relatório de revisão](VALIDATION_REPORT.md)
+
+Os arquivos técnicos, configurações e modelos em `assets/` usam a [Apache License 2.0](LICENSE). As instruções, guias, checklists, cenários e demais documentos usam a [CC BY 4.0](LICENSE-docs). Inclua os avisos e as licenças aplicáveis ao redistribuir o material.
 
 <!-- GitAds-Verify: TF15EYG6NWID86UYPY9VR79V4SFUPJGD -->
