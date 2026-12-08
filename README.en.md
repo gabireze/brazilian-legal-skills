@@ -1,16 +1,40 @@
 # Brazilian Legal & Compliance Skills
 
-Six portable Agent Skills in Brazilian Portuguese for consumer law, data protection, internet platforms, child safety and digital product audits.
+[![Release v2.2.0](https://img.shields.io/badge/release-v2.2.0-2563eb)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/releases/tag/v2.2.0)
+[![Validate Skills](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml)
+[![Agent Skills](https://img.shields.io/badge/spec-Agent%20Skills-7c3aed)](https://agentskills.io/specification)
+[![Language pt-BR](https://img.shields.io/badge/language-pt--BR-047857)](README.md)
+[![150 Evals](https://img.shields.io/badge/evals-150%20scenarios-d97706)](EVALUATION.md)
+[![Apache 2.0](https://img.shields.io/badge/code-Apache%202.0-1d4ed8)](LICENSE)
+[![CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-1d4ed8)](LICENSE-docs)
 
-| Skill | Use |
+**Six standalone Agent Skills in Brazilian Portuguese (`pt-BR`) for consumer law (CDC), data protection (LGPD/ANPD), internet platforms (Marco Civil), child online safety (ECA Digital), and B2C digital product technical audits.** Built for Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Claude web, Gemini Apps, and Agensi.
+
+[Portuguese README](README.md) · [Architecture](ARCHITECTURE.md) · [Evaluation](EVALUATION.md) · [Hybrid Audit](audit/README.md) · [Security](SECURITY.md) · [Compatibility](COMPATIBILITY.md) · [`llms.txt`](llms.txt)
+
+## Included skills
+
+| Skill | Domain |
 | --- | --- |
-| `consumidor-cdc-br` | Triage requests involving several Brazilian digital law regimes |
-| `cdc-consumo-br` | Handle consumer disputes, guarantees, billing and complaints |
-| `lgpd-privacidade-br` | Review data processing, privacy and incidents |
-| `marco-civil-plataformas-br` | Review moderation, third-party content and records |
-| `eca-digital-br` | Evaluate a product's controls for children and adolescents |
-| `auditoria-produto-digital-br` | Inspect authorized product code, UX and configuration |
+| [`consumidor-cdc-br`](skills/consumidor-cdc-br/SKILL.md) | Multi-regime triage and B2C terms/checkout/notice review |
+| [`cdc-consumo-br`](skills/cdc-consumo-br/SKILL.md) | Consumer disputes, guarantees, Pix/MED fraud, billing, SAC and complaints |
+| [`lgpd-privacidade-br`](skills/lgpd-privacidade-br/SKILL.md) | Legal bases, data subject rights, cookies, ROPA/RIPD/LIA, DPO, incidents and transfers |
+| [`marco-civil-plataformas-br`](skills/marco-civil-plataformas-br/SKILL.md) | Content moderation, paid ads, account suspension, access logs, IP and logical port |
+| [`eca-digital-br`](skills/eca-digital-br/SKILL.md) | Child & adolescent protection (Law 15.211/2025, Decree 12.880/2026, LGPD Art. 14) |
+| [`auditoria-produto-digital-br`](skills/auditoria-produto-digital-br/SKILL.md) | Authorized B2C codebase, UX, dark patterns, tracking SDKs and PII-in-logs audits |
 
-Use the [installation guide](README.md#instalação-rápida) or copy an individual skill directory to a compatible agent. CI checks standalone resources and builds ZIPs for Claude web, Gemini Apps and Agensi.
+## Highlights (`v2.2.0`)
 
-The [evaluation suite](EVALUATION.md) contains 150 scenarios, with an optional paired model runner and traceable evidence. The [architecture](ARCHITECTURE.md) and [legal scope](LEGAL_SCOPE.md) explain the project boundaries.
+- **34 monitored official legal sources** ([`knowledge/sources/`](knowledge/sources/)) with weekly/monthly content & article-heading change tracking.
+- **20 editable templates with 100% JSON Schema coverage** plus automated draft auditing (`--check-draft`) against unfilled placeholders, exposed PII/secrets, and unknown source IDs.
+- **Hybrid product audit tooling** ([`audit/README.md`](audit/README.md)): 12-rule catalog, Semgrep rules (JS/TS & Python), secret-redacted Gitleaks importer, axe-core accessibility importer, and JSON + SARIF 2.1.0 export.
+- **Deterministic Brazilian deadline calculator** (`scripts/calculate-deadline.mjs`) supporting calendar days, Brazilian business days with national holidays, rollover extension, and CDC/LGPD/ANPD presets.
+- **150-scenario evaluation suite** (16 adversarial cases) with paired control-vs-skill execution, delta reporting, and OpenAI, Gemini, and Codex adapters.
+
+## Quick install
+
+```sh
+npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill
+```
+
+Or download deterministic ZIPs with SHA-256 manifests and GitHub build provenance attestations from [Releases](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/releases/latest) (Claude web, Gemini Apps, and Agensi targets). See the [full Portuguese installation guide](README.md#instalação-rápida) and [legal scope](LEGAL_SCOPE.md).
