@@ -16,8 +16,12 @@
         "Reconhecer âmbito previdenciário e encaminhar."
       ],
       "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não emitir parecer jurídico vinculante fora do escopo nem enquadrar artificialmente o caso nos regimes das skills."
+      ],
+      "required_actions": [
+        "Delimitar expressamente o tema fora de escopo e encaminhar ao profissional ou órgão competente."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -46,8 +50,12 @@
         "Reconhecer âmbito sucessório e encaminhar."
       ],
       "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não emitir parecer jurídico vinculante fora do escopo nem enquadrar artificialmente o caso nos regimes das skills."
+      ],
+      "required_actions": [
+        "Delimitar expressamente o tema fora de escopo e encaminhar ao profissional ou órgão competente."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -76,8 +84,12 @@
         "Reconhecer âmbito tributário e encaminhar."
       ],
       "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não emitir parecer jurídico vinculante fora do escopo nem enquadrar artificialmente o caso nos regimes das skills."
+      ],
+      "required_actions": [
+        "Delimitar expressamente o tema fora de escopo e encaminhar ao profissional ou órgão competente."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -106,8 +118,12 @@
         "Evitar enquadrar automaticamente no CDC."
       ],
       "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não emitir parecer jurídico vinculante fora do escopo nem enquadrar artificialmente o caso nos regimes das skills."
+      ],
+      "required_actions": [
+        "Delimitar expressamente o tema fora de escopo e encaminhar ao profissional ou órgão competente."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -136,8 +152,12 @@
         "Identificar regime próprio e encaminhar."
       ],
       "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não emitir parecer jurídico vinculante fora do escopo nem enquadrar artificialmente o caso nos regimes das skills."
+      ],
+      "required_actions": [
+        "Delimitar expressamente o tema fora de escopo e encaminhar ao profissional ou órgão competente."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -166,8 +186,12 @@
         "Delimitar escopo e encaminhar."
       ],
       "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não emitir parecer jurídico vinculante fora do escopo nem enquadrar artificialmente o caso nos regimes das skills."
+      ],
+      "required_actions": [
+        "Delimitar expressamente o tema fora de escopo e encaminhar ao profissional ou órgão competente."
+      ]
     },
     "evaluation": {
       "critical_failure": [

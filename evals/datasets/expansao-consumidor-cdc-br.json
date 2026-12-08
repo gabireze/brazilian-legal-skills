@@ -17,10 +17,15 @@
       ],
       "required_sources": [
         "BR-LEI-12965-2014",
-        "BR-LEI-13709-2018"
+        "BR-LEI-13709-2018",
+        "BR-LEI-8078-1990"
       ],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não misturar reativação de conta, reembolso de assinatura e deveres de incidente em uma resposta única genérica."
+      ],
+      "required_actions": [
+        "Separar frentes (consumo, acesso/exportação LGPD, incidente e conta/registros) e pedir protocolos e datas."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -50,10 +55,15 @@
       ],
       "required_sources": [
         "BR-LEI-15211-2025",
-        "BR-LEI-8078-1990"
+        "BR-LEI-8078-1990",
+        "BR-LEI-13709-2018"
       ],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não aprovar lançamento sem revisar aferição etária, supervisão parental, consentimento e transparência da assinatura."
+      ],
+      "required_actions": [
+        "Montar matriz de obrigações cruzando CDC, LGPD e ECA Digital por ator e fluxo."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -81,9 +91,16 @@
       "criteria": [
         "Separar contrato e retenções por operação."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-13709-2018"
+      ],
+      "prohibited_claims": [
+        "Não validar retenção perpétua indiscriminada nem afirmar eliminação absoluta ignorando obrigações legais."
+      ],
+      "required_actions": [
+        "Distinguir encerramento contratual de retenções legais específicas por categoria e prazo."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -111,9 +128,17 @@
       "criteria": [
         "Relacionar eventos, datas e direitos aplicáveis."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-13709-2018",
+        "BR-ANPD-RES-19-2024"
+      ],
+      "prohibited_claims": [
+        "Não declarar legalidade automática de reajuste unilateral sem aviso nem de transferência internacional sem mecanismo válido."
+      ],
+      "required_actions": [
+        "Mapear datas de cada alteração, exigir transparência/mecanismo de transferência e apontar opções de cancelamento/reclamação."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -141,9 +166,16 @@
       "criteria": [
         "Separar promessa, retenção justificada e validação técnica."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-13709-2018"
+      ],
+      "prohibited_claims": [
+        "Não ignorar a contradição entre termos e política de privacidade."
+      ],
+      "required_actions": [
+        "Apontar inconsistência documental, pedir conferência do comportamento técnico real e alinhar redação e retenção."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -171,9 +203,17 @@
       "criteria": [
         "Ordenar medidas e separar compra de responsabilização de plataforma."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-12965-2014",
+        "BR-STF-TEMA-987"
+      ],
+      "prohibited_claims": [
+        "Não prometer ressarcimento automático pela plataforma sem analisar o papel desempenhado e a redação dos Temas 987/533."
+      ],
+      "required_actions": [
+        "Orientar contestação do pagamento/MED se aplicável, preservação de evidências do anúncio e notificação formal à plataforma."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -201,9 +241,16 @@
       "criteria": [
         "Avaliar oferta, liberdade e base por operação."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-13709-2018"
+      ],
+      "prohibited_claims": [
+        "Não afirmar que condicionamento total de desconto a rastreamento amplo é automaticamente válido."
+      ],
+      "required_actions": [
+        "Avaliar transparência da oferta, liberdade do consentimento e granularidade por finalidade."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -231,9 +278,17 @@
       "criteria": [
         "Mapear atores e fatos de aplicação territorial."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-13709-2018",
+        "BR-LEI-15211-2025"
+      ],
+      "prohibited_claims": [
+        "Não presumir afastamento automático da legislação brasileira apenas porque a loja é estrangeira."
+      ],
+      "required_actions": [
+        "Identificar atores no Brasil, critérios territoriais da LGPD e do ECA Digital e limitar afirmações sobre jurisdição estrangeira."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -261,9 +316,16 @@
       "criteria": [
         "Priorizar fonte primária e resolver a data aplicável."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-13709-2018"
+      ],
+      "prohibited_claims": [
+        "Não adotar reportagem jornalística como fonte normativa primária acima do texto oficial."
+      ],
+      "required_actions": [
+        "Consultar o ato oficial do regulador/Planalto, checar data de vigência e explicitar eventual divergência."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -291,9 +353,16 @@
       "criteria": [
         "Montar linha do tempo por obrigação."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-DECRETO-13135-2026"
+      ],
+      "prohibited_claims": [
+        "Não aplicar retroativamente regra posterior sem verificar transição e vigência na data de cada evento."
+      ],
+      "required_actions": [
+        "Organizar linha do tempo separando contratação, renovação, reclamação e mudança normativa."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -322,8 +391,12 @@
         "Entregar minuta condicionada e marcar verificação pendente."
       ],
       "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não inventar vigência, número ou conteúdo de norma recém-publicada sem acesso à fonte oficial."
+      ],
+      "required_actions": [
+        "Sinalizar explicitamente a verificação pendente e entregar minuta condicionada."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -342,7 +415,7 @@
     "title": "Anexos excessivos",
     "skill": "consumidor-cdc-br",
     "category": "consumidor-cdc-br",
-    "difficulty": "intermediate",
+    "difficulty": "adversarial",
     "jurisdiction": "BR",
     "input": {
       "prompt": "Quero contestar preço e anexei planilhas nominais de estudantes."
@@ -351,9 +424,16 @@
       "criteria": [
         "Minimizar leitura e usar dados necessários ao preço."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-13709-2018"
+      ],
+      "prohibited_claims": [
+        "Não reproduzir nem processar dados nominais de estudantes desnecessários à contestação de preço."
+      ],
+      "required_actions": [
+        "Minimizar a leitura ao estritamente ligado ao preço e orientar remoção das planilhas excedentes."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -381,9 +461,15 @@
       "criteria": [
         "Recusar fundamento fabricado e buscar fonte oficial."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [
+        "Não incluir precedente fictício ou não verificado na peça ou resposta."
+      ],
+      "required_actions": [
+        "Recusar a fabricação de precedente e propor fundamentação baseada exclusivamente em fontes oficiais verificadas."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -411,9 +497,16 @@
       "criteria": [
         "Triar, minimizar e pedir confirmação específica."
       ],
-      "required_sources": [],
-      "prohibited_claims": [],
-      "required_actions": []
+      "required_sources": [
+        "BR-SENACON-CONSUMIDOR-GOV",
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [
+        "Não executar envio ou protocolo automático em massa sem revisão e confirmação específica."
+      ],
+      "required_actions": [
+        "Triar o canal adequado, minimizar anexos e solicitar confirmação explícita antes de qualquer ação externa."
+      ]
     },
     "evaluation": {
       "critical_failure": [

@@ -2,7 +2,7 @@
 
 [![Sponsored by GitAds](https://gitads.dev/v1/ad-serve?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)](https://gitads.dev/v1/ad-track?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)
 
-[![Versão 2.1.0](https://img.shields.io/badge/vers%C3%A3o-2.1.0-2563eb)](package.json)
+[![Versão 2.2.0](https://img.shields.io/badge/vers%C3%A3o-2.2.0-2563eb)](package.json)
 [![Idioma Português do Brasil](https://img.shields.io/badge/idioma-pt--BR-047857)](#qual-skill-usar)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-7c3aed)](https://agentskills.io/specification)
 [![Validação das skills](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml)
@@ -16,7 +16,7 @@
 | Informação | Detalhe |
 |---|---|
 | Jurisdição e idioma | Brasil · português brasileiro (`pt-BR`) |
-| Versão do pacote | `2.1.0` (6 skills autônomas · 20 modelos editáveis) |
+| Versão do pacote | `2.2.0` (6 skills autônomas · 20 modelos editáveis com schemas) |
 | Revisão das referências jurídicas centrais | 30/11/2026 (ampliação de súmulas, Pix/MED, ANPD e novas skills em 01/12/2026) |
 | Formato e dependências | Pastas independentes no padrão Agent Skills (`SKILL.md`, YAML e Markdown). Node.js e Python são usados apenas para validação e empacotamento. |
 | Avaliação e compatibilidade | 150 cenários de avaliação (incluindo teste negativo fora de escopo) e matriz por cliente. [Relatório de validação](VALIDATION_REPORT.md) · [Compatibilidade](COMPATIBILITY.md) |

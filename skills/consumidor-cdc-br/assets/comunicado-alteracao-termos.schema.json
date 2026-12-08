@@ -1,0 +1,77 @@
+{
+  "title": "Comunicado sobre alterações no produto",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "supplier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "affected_audience": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "change_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "document_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "pricing_change": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plan_name": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "current_price": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "new_price": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "first_billing_date": { "type": "string", "format": "date" },
+        "prepaid_cycle_rule": { "type": "string", "minLength": 1, "maxLength": 1000 }
+      },
+      "required": ["plan_name", "current_price", "new_price"]
+    },
+    "user_options": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "support_channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "privacy_channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "supplier",
+    "subject",
+    "effective_date",
+    "affected_audience",
+    "change_summary",
+    "user_options",
+    "support_channel"
+  ]
+}

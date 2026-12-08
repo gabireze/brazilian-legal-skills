@@ -41,6 +41,9 @@ test("datasets include all legacy and new prompts with unique normalized prompts
   assert.equal(cases.length, 150);
   assert.equal(new Set(cases.map((row) => row.input.prompt.trim().toLowerCase())).size, cases.length);
   assert.equal(cases.filter((row) => row.skill === null).length, 7);
+  assert.ok(cases.every((row) => row.expected.prohibited_claims.length > 0));
+  assert.ok(cases.every((row) => row.expected.required_actions.length > 0));
+  assert.ok(cases.filter((row) => row.difficulty === "adversarial").length >= 15);
 });
 
 test("verified requires a matching retrieved excerpt and independent review", () => {

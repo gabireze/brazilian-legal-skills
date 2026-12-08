@@ -6,11 +6,13 @@ O [dataset](evals/datasets/) tem 150 cenários em JSON. A versão em [Markdown](
 
 ```bash
 npm run eval -- --list
+npm run eval -- --list --difficulty adversarial
 npm run eval -- --adapter evals/fixtures/adapter.mjs --model synthetic --case br-original-001 --output dist/evals/smoke.json
-npm run eval -- --adapter evals/runners/openai.mjs --judge evals/runners/openai.mjs --model MODELO --case br-original-001 --output dist/evals/model.json
+npm run eval -- --adapter evals/runners/openai.mjs --judge evals/runners/openai.mjs --model MODELO --skill cdc-consumo-br --limit 5 --output dist/evals/model.json
+npm run eval -- --adapter evals/runners/gemini.mjs --judge evals/runners/gemini.mjs --model MODELO --difficulty adversarial --limit 5 --output dist/evals/gemini.json
 ```
 
-Para a última execução, configure `OPENAI_API_KEY` e `EVAL_JUDGE_MODEL`. Habilite `EVAL_WEB_SEARCH=1` para o mesmo acesso a pesquisa oficial nos dois grupos. Omita `--case` para a suíte completa ou repita o parâmetro para um recorte. `--repetitions` aceita de 1 a 20. Reserve orçamento para as duas condições e o avaliador. O adaptador da Responses API registra tokens do modelo, latência, arquivos lidos e consultas oficiais observáveis. Preço varia por provedor e fica vazio quando o adaptador não fornece custo comprovado. [Documentação da Responses API](https://developers.openai.com/api/docs/guides/tools)
+Para execução remota, configure `OPENAI_API_KEY` (no adaptador OpenAI) ou `GEMINI_API_KEY` (no adaptador Gemini) e `EVAL_JUDGE_MODEL`. Habilite `EVAL_WEB_SEARCH=1` para o mesmo acesso a pesquisa oficial nos dois grupos. Filtre com `--case` (aceita IDs separados por vírgula), `--skill` (incluindo `out-of-scope`), `--difficulty` e `--limit`, ou omita filtros para a suíte completa. `--repetitions` aceita de 1 a 20. O relatório inclui `summary.delta` (diferença entre tratamento e controle). Reserve orçamento para as duas condições e o avaliador. Os adaptadores registram tokens do modelo, latência, arquivos lidos e consultas oficiais observáveis. Preço varia por provedor e fica vazio quando o adaptador não fornece custo comprovado. [Documentação da Responses API](https://developers.openai.com/api/docs/guides/tools)
 
 Um adaptador local exporta `execute` e recebe `model`, `prompt`, `availableSkills` e `readSkill`. Ele retorna `answer`, `selectedSkill`, `citations`, `retrievals`, `actions` e métricas opcionais. Somente o adaptador registra recibos. Provedores podem atribuir visibilidade diferente às leituras. Um resultado de pesquisa ou uma citação no texto não conta como abertura da página.
 

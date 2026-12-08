@@ -49,6 +49,19 @@
     ]
   },
   {
+    "id": "LGPD-005",
+    "title": "Possível segredo ou credencial exposta em código ou configuração",
+    "severity": "high",
+    "confidence": "medium",
+    "analysis": "secret",
+    "recommendation": "Revogue e rotacione a credencial se for real, remova do histórico e mova para cofre de segredos.",
+    "verification": "Confirme se o valor é sintético ou ativo sem copiar o segredo para relatórios.",
+    "legal_basis": [
+      "BR-LEI-13709-2018",
+      "BR-ANPD-RES-15-2024"
+    ]
+  },
+  {
     "id": "CDC-001",
     "title": "Preço ou recorrência insuficientemente informados",
     "severity": "high",
@@ -75,12 +88,25 @@
   },
   {
     "id": "CDC-003",
-    "title": "Adicional ou taxa pouco transparente",
+    "title": "Adicional, opção pré-marcada ou taxa pouco transparente",
     "severity": "medium",
     "confidence": "low",
-    "analysis": "context",
-    "recommendation": "Mostre preço total e opções antes do aceite.",
-    "verification": "Registre tela e total em cada etapa do checkout.",
+    "analysis": "pattern",
+    "recommendation": "Mostre preço total e remova pré-seleção de adicionais ou cobranças opcionais antes do aceite.",
+    "verification": "Registre tela, estado inicial das opções e total em cada etapa do checkout.",
+    "legal_basis": [
+      "BR-LEI-8078-1990",
+      "BR-DECRETO-7962-2013"
+    ]
+  },
+  {
+    "id": "CDC-004",
+    "title": "Possível barreira de acessibilidade em jornada de consumo",
+    "severity": "medium",
+    "confidence": "medium",
+    "analysis": "accessibility",
+    "recommendation": "Corrija navegação por teclado, contraste e rótulos semânticos nas etapas críticas da oferta e do cancelamento.",
+    "verification": "Reexecute axe-core e teste manual por teclado e leitor de tela nas telas auditadas.",
     "legal_basis": [
       "BR-LEI-8078-1990",
       "BR-DECRETO-7962-2013"

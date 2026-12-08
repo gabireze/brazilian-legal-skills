@@ -1,12 +1,23 @@
 # Auditoria de produto com sinais técnicos
 
-Execute Semgrep com o [arquivo de regras](semgrep.yml) em um checkout autorizado, sem executar código do produto. A partir da raiz do produto auditado, forneça o caminho do arquivo de regras e um destino privado para o JSON bruto.
+Execute as ferramentas de apoio em um checkout autorizado, sem executar código não confiável do produto. A partir da raiz auditada, grave os resultados brutos em um destino privado e consolide os indícios com `scripts/audit-findings.mjs`.
 
 ```bash
 semgrep scan --config /path/to/semgrep.yml --metrics off --disable-version-check --json --output /private/semgrep.json .
-node /path/to/scripts/audit-findings.mjs --semgrep /private/semgrep.json --json /private/achados.json --sarif /private/achados.sarif
+gitleaks detect --no-git --redact --report-format json --report-path /private/gitleaks.json
+node /path/to/scripts/audit-findings.mjs \
+  --semgrep /private/semgrep.json \
+  --gitleaks /private/gitleaks.json \
+  --axe /private/axe.json --axe-target ui/checkout \
+  --json /private/achados.json \
+  --sarif /private/achados.sarif
 ```
 
-Os três detectores iniciais JS/TS sinalizam padrões de log, inicialização de tags e envio de idade a analytics. O [catálogo](catalog.json) traz dez verificações. As demais demandam avaliação contextual ou teste dinâmico e não são medíveis apenas por busca de símbolos. Confirme o ambiente, alcance e comportamento antes de atribuir severidade final.
+## Cobertura atual
 
-Use Gitleaks com saída mascarada, Playwright para testes do checkout e axe-core para sinais de acessibilidade quando esses recursos estiverem disponíveis. Redija achados com localização e descrição mínima. O importador conserva somente localização e metadados do catálogo, omitindo trechos do código e metavariáveis do Semgrep. Revise os caminhos antes de compartilhar o relatório. [Semgrep Community Edition](https://semgrep.dev/products/community-edition)
+- **Semgrep (`audit/semgrep.yml`):** detectores iniciais em JavaScript, TypeScript e Python para logs/APM com PII (`LGPD-001`), inicialização de rastreadores (`LGPD-002`), pré-seleção de adicionais (`CDC-003`) e envio de idade a analytics (`ECA-002`).
+- **Gitleaks (`--gitleaks`):** mapeia possíveis segredos para `LGPD-005` omitindo sempre `Secret` e `Match` no relatório consolidado.
+- **axe-core (`--axe`):** mapeia violações de acessibilidade em jornadas críticas para `CDC-004` sem gravar conteúdo de DOM com dados pessoais.
+- **Catálogo completo (`audit/catalog.json`):** 12 verificações; as regras marcadas como `context` exigem revisão contextual ou validação dinâmica (por exemplo, com Playwright em sessão limpa).
+
+O importador conserva somente localização relativa, metadados do catálogo e contagens sintéticas, sem copiar trechos de código ou segredos. Todo achado sai com `status: "potential_risk"` e `requires_legal_review: true`: confirme ambiente, alcance e comportamento antes de atribuir conclusão jurídica. [Semgrep Community Edition](https://semgrep.dev/products/community-edition)

@@ -2,7 +2,7 @@ rules:
   - id: LGPD-001
     languages: [javascript, typescript]
     severity: WARNING
-    message: Possível dado pessoal enviado a logs.
+    message: Possível dado pessoal enviado a logs ou APM.
     pattern-either:
       - pattern: 'console.log(..., $OBJ.cpf, ...)'
       - pattern: 'console.error(..., $OBJ.email, ...)'
@@ -10,6 +10,18 @@ rules:
       - pattern: '$LOGGER.info(..., { ..., cpf: $VALUE, ... }, ...)'
       - pattern: '$LOGGER.error(..., { ..., email: $VALUE, ... }, ...)'
       - pattern: 'Sentry.setUser({ ..., email: $VALUE, ... })'
+      - pattern: 'Sentry.init({ ..., sendDefaultPii: true, ... })'
+  - id: LGPD-001-PY
+    languages: [python]
+    severity: WARNING
+    message: Possível dado pessoal enviado a logs ou APM em Python.
+    metadata:
+      catalog_id: LGPD-001
+    pattern-either:
+      - pattern: 'logging.info(..., $OBJ.cpf, ...)'
+      - pattern: 'logging.error(..., $OBJ.email, ...)'
+      - pattern: '$LOGGER.info(..., extra={..., "cpf": $VALUE, ...}, ...)'
+      - pattern: 'sentry_sdk.init(..., send_default_pii=True, ...)'
   - id: LGPD-002
     languages: [javascript, typescript]
     severity: WARNING
@@ -17,10 +29,32 @@ rules:
     pattern-either:
       - pattern: 'fbq("init", ...)'
       - pattern: 'gtag("config", ...)'
+      - pattern: 'ttq.load(...)'
+      - pattern: 'posthog.init(...)'
+      - pattern: 'analytics.load(...)'
+  - id: CDC-003
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Possível adicional ou renovação pré-selecionada; confirme transparência no checkout.
+    pattern-either:
+      - pattern: '{ ..., includeInsurance: true, ... }'
+      - pattern: '{ ..., extendedWarranty: true, ... }'
+      - pattern: '{ ..., preselectedAddon: true, ... }'
   - id: ECA-002
     languages: [javascript, typescript]
     severity: WARNING
-    message: Idade possivelmente encaminhada a rastreamento; confirme o público e a origem.
+    message: Idade ou dado etário possivelmente encaminhado a rastreamento; confirme o público e a origem.
     pattern-either:
       - pattern: 'analytics.identify(..., { ..., age: $AGE, ... }, ...)'
       - pattern: 'analytics.track(..., { ..., age: $AGE, ... }, ...)'
+      - pattern: 'analytics.identify(..., { ..., birthDate: $DOB, ... }, ...)'
+      - pattern: 'gtag("event", $EVENT, { ..., age: $AGE, ... })'
+  - id: ECA-002-PY
+    languages: [python]
+    severity: WARNING
+    message: Idade possivelmente encaminhada a rastreamento em Python; confirme finalidade e público.
+    metadata:
+      catalog_id: ECA-002
+    pattern-either:
+      - pattern: 'analytics.identify(..., {..., "age": $AGE, ...}, ...)'
+      - pattern: 'analytics.track(..., {..., "age": $AGE, ...}, ...)'

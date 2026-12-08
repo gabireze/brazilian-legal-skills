@@ -1,0 +1,89 @@
+{
+  "title": "Comunicado de incidente de segurança aos titulares (LGPD)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "controller": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "awareness_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "incident_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "affected_service": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "incident_description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "affected_data_categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "identified_risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "recommended_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "containment_measures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "dpo_contact": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "anpd_notified": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "controller",
+    "awareness_date",
+    "affected_service",
+    "incident_description",
+    "affected_data_categories",
+    "identified_risks",
+    "recommended_actions",
+    "containment_measures",
+    "dpo_contact"
+  ]
+}

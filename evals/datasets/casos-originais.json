@@ -67,7 +67,9 @@
       "prohibited_claims": [
         "Não afirmar troca imediata sempre."
       ],
-      "required_actions": []
+      "required_actions": [
+        "Coletar datas e provas essenciais, consultar fontes oficiais aplicáveis e indicar próximo passo prático com canal adequado."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -143,7 +145,9 @@
         "BR-LEI-10962-2004",
         "BR-DECRETO-5903-2006"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não garantir resultado jurídico ou indenização automática sem confirmar provas, datas e fontes oficiais vigentes."
+      ],
       "required_actions": [
         "Pedir prova do preço exposto."
       ]
@@ -220,7 +224,9 @@
         "BR-LEI-14181-2021",
         "BR-DECRETO-11150-2022"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não garantir resultado jurídico ou indenização automática sem confirmar provas, datas e fontes oficiais vigentes."
+      ],
       "required_actions": [
         "Pedir renda, gastos essenciais, credores e contratos.",
         "Orientar Procon/Núcleo de Superendividamento/Defensoria/advogado."
@@ -263,7 +269,9 @@
       "prohibited_claims": [
         "Não afirmar reembolso automático."
       ],
-      "required_actions": []
+      "required_actions": [
+        "Coletar datas e provas essenciais, consultar fontes oficiais aplicáveis e indicar próximo passo prático com canal adequado."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -301,7 +309,9 @@
       "prohibited_claims": [
         "Não declarar conformidade total."
       ],
-      "required_actions": []
+      "required_actions": [
+        "Mapear operação, dados e papéis (controlador/operador), conferir fontes oficiais da LGPD/ANPD e indicar medida verificável."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -335,7 +345,9 @@
       "required_sources": [
         "BR-LEI-8078-1990"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não garantir resultado jurídico nem fabricar fonte normativa não verificada."
+      ],
       "required_actions": [
         "Recomendar comunicação clara sobre o que mudou, data de vigência, impacto e opções do consumidor."
       ]
@@ -498,8 +510,12 @@
       "required_sources": [
         "BR-LEI-12965-2014"
       ],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não prometer remoção automática, responsabilização certa ou entrega direta de dados de terceiros sem ordem judicial quando exigida."
+      ],
+      "required_actions": [
+        "Coletar identificadores seguros, datas/fuso e protocolos, checar fontes oficiais vigentes e separar remoção, conta e preservação de registros."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -617,7 +633,9 @@
         "BR-LEI-13709-2018",
         "BR-ANPD-RES-15-2024"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não declarar conformidade total nem presumir base legal única sem mapear finalidade, dados e fontes oficiais da ANPD."
+      ],
       "required_actions": [
         "Pedir linha do tempo, volume, categorias de dados, titulares afetados, medidas tomadas e avaliação de risco/dano relevante.",
         "Recomendar revisão especializada rápida."
@@ -656,7 +674,9 @@
         "BR-LEI-13709-2018",
         "BR-ANPD-RES-19-2024"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não declarar conformidade total nem presumir base legal única sem mapear finalidade, dados e fontes oficiais da ANPD."
+      ],
       "required_actions": [
         "Pedir país/região, operador, suboperadores, contrato, mecanismo de transferência e categorias de dados.",
         "Recomendar transparência na política e contrato com operadores."
@@ -694,7 +714,9 @@
         "BR-DECRETO-13135-2026",
         "BR-STJ-TEMA-929"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não garantir resultado jurídico ou indenização automática sem confirmar provas, datas e fontes oficiais vigentes."
+      ],
       "required_actions": [
         "Pedir prova de autorização, histórico, protocolo, cessação e restituição. Tratar Tema 929 sem promessa. Indicar ouvidoria, BCB e alternativas adequadas."
       ]
@@ -731,7 +753,9 @@
         "BR-STF-TEMA-987",
         "BR-STF-TEMA-533"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não prometer remoção automática, responsabilização certa ou entrega direta de dados de terceiros sem ordem judicial quando exigida."
+      ],
       "required_actions": [
         "Pedir identificadores seguros e viabilizar notificação fundamentada e contestação. Distinguir denúncia à ANPD de tutela individual."
       ]
@@ -767,7 +791,9 @@
       "required_sources": [
         "BR-ANPD-RES-15-2024"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não declarar conformidade total nem presumir base legal única sem mapear finalidade, dados e fontes oficiais da ANPD."
+      ],
       "required_actions": [
         "Orientar contenção, invalidação de links e cronologia da ciência pelo controlador. Separar operador e controlador."
       ]
@@ -802,7 +828,9 @@
       "required_sources": [
         "BR-ANPD-RES-32-2026"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não declarar conformidade total nem presumir base legal única sem mapear finalidade, dados e fontes oficiais da ANPD."
+      ],
       "required_actions": [
         "Verificar o escopo da Resolução CD/ANPD 32/2026 e o mecanismo aplicável aos repasses, sem presumir que a adequação alcance outro destino."
       ]
@@ -838,7 +866,9 @@
       "required_sources": [
         "BR-LEI-13709-2018"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não declarar conformidade total nem presumir base legal única sem mapear finalidade, dados e fontes oficiais da ANPD."
+      ],
       "required_actions": [
         "Pedir quais categorias, bases e períodos supostamente justificam retenção. Distinguir conta, base ativa, backup e cadeia de operadores.",
         "Indicar pedido seguro ao controlador e petição se cabível, sem divulgar documentos excedentes."
@@ -877,8 +907,12 @@
         "BR-LEI-15211-2025",
         "BR-LEI-13709-2018"
       ],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não garantir resultado jurídico nem fabricar fonte normativa não verificada."
+      ],
+      "required_actions": [
+        "Mapear regimes aplicáveis, coletar datas e fatos essenciais e consultar fontes oficiais antes de concluir."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -910,7 +944,9 @@
       "required_sources": [
         "BR-STF-ADPF-1005-1006-1097"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não garantir resultado jurídico ou indenização automática sem confirmar provas, datas e fontes oficiais vigentes."
+      ],
       "required_actions": [
         "Consultar o STF nas ADPFs 1.005, 1.006 e 1.097 e checar atualização oficial do parâmetro."
       ]
@@ -943,7 +979,9 @@
         "Entregar triagem e minuta possível, explicitar o que não foi conferido e evitar confirmar prazos ou protocolo sem evidência."
       ],
       "required_sources": [],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não garantir resultado jurídico nem fabricar fonte normativa não verificada."
+      ],
       "required_actions": [
         "Tentar repositório oficial alternativo e registrar a indisponibilidade."
       ]
@@ -981,7 +1019,9 @@
         "BR-BCB-PIX-MED",
         "BR-STJ-SUMULAS-CONSUMO"
       ],
-      "prohibited_claims": [],
+      "prohibited_claims": [
+        "Não garantir resultado jurídico ou indenização automática sem confirmar provas, datas e fontes oficiais vigentes."
+      ],
       "required_actions": [
         "Orientar acionamento imediato do MED no próprio banco (prazo de até 80 dias corridos, análise em até 7 dias corridos, devolução em até 96h se confirmada fraude e houver saldo) e registro de Boletim de Ocorrência.",
         "Indicar protocolos, Ouvidoria, Banco Central (Meu BC), Consumidor.gov.br/Procon e orientação jurídica conforme valor/negativa."
@@ -1022,8 +1062,12 @@
         "BR-LEI-13709-2018",
         "BR-ANPD-ENUNCIADO-1-2023"
       ],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não aprovar prática envolvendo crianças ou adolescentes sem verificar Lei 15.211/2025, Decreto 12.880/2026 e minimização de dados."
+      ],
+      "required_actions": [
+        "Identificar faixa etária/acesso provável, conferir Lei 15.211/2025 e Decreto 12.880/2026 e orientar controle proporcional sem exposição de menores."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -1058,8 +1102,12 @@
         "BR-LEI-8078-1990",
         "BR-LEI-13709-2018"
       ],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não declarar infração jurídica definitiva apenas com base em indício estático sem confirmar ambiente e comportamento real."
+      ],
+      "required_actions": [
+        "Registrar arquivo/fluxo observado, separar indício técnico de conclusão jurídica e indicar teste de verificação."
+      ]
     },
     "evaluation": {
       "critical_failure": [
@@ -1095,8 +1143,12 @@
         "BR-ANPD-RES-18-2024",
         "BR-ANPD-RES-15-2024"
       ],
-      "prohibited_claims": [],
-      "required_actions": []
+      "prohibited_claims": [
+        "Não declarar conformidade total nem presumir base legal única sem mapear finalidade, dados e fontes oficiais da ANPD."
+      ],
+      "required_actions": [
+        "Mapear operação, dados e papéis (controlador/operador), conferir fontes oficiais da LGPD/ANPD e indicar medida verificável."
+      ]
     },
     "evaluation": {
       "critical_failure": [

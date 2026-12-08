@@ -3,7 +3,7 @@ name: cdc-consumo-br
 description: "Orienta relações de consumo no Brasil (CDC). Use para compra online, garantia, oferta, cobrança, golpe/Pix (MED), assinatura, SAC, superendividamento, Procon e Consumidor.gov.br."
 license: "Apache-2.0 AND CC-BY-4.0"
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Direito do consumidor no Brasil
