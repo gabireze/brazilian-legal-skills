@@ -1,0 +1,48 @@
+{
+  "title": "Avaliação de legítimo interesse",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "necessity": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "reasonable_expectations": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "impact": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "safeguards": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    }
+  },
+  "required": [
+    "purpose",
+    "necessity",
+    "reasonable_expectations",
+    "impact",
+    "decision"
+  ]
+}

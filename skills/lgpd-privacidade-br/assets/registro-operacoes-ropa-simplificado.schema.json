@@ -1,0 +1,85 @@
+{
+  "title": "Registro de operação",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "operation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "data_categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "legal_basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "retention": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "recipients": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "international_transfers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    }
+  },
+  "required": [
+    "operation",
+    "purpose",
+    "data_categories",
+    "legal_basis",
+    "retention",
+    "owner"
+  ]
+}

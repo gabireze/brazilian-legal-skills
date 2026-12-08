@@ -1,6 +1,6 @@
 # Compatibilidade entre agentes
 
-Validação de **30/11/2026**. As quatro skills usam o formato [Agent Skills](https://agentskills.io/specification), com `SKILL.md`, instruções em Markdown e recursos em caminhos relativos. Cada pasta pode ser usada isoladamente. A internet do agente é necessária para confirmar fatos jurídicos atuais. Quando a fonte não estiver acessível, a skill orienta a distinguir o que foi confirmado do que ficou pendente.
+Linha de base de **30/11/2026** para quatro skills. As seis skills atuais usam o formato [Agent Skills](https://agentskills.io/specification), com `SKILL.md`, instruções em Markdown e recursos em caminhos relativos. Cada pasta pode ser usada isoladamente. A internet do agente é necessária para confirmar fatos jurídicos atuais. Quando a fonte não estiver acessível, a skill orienta a distinguir o que foi confirmado do que ficou pendente.
 
 ## Instalação e evidência disponível
 
@@ -14,6 +14,7 @@ Validação de **30/11/2026**. As quatro skills usam o formato [Agent Skills](ht
 | **GitHub Copilot no VS Code** | Copie para `.github/skills/` no projeto e verifique em **Agent Customizations → Skills**. [Referência do VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | **Suporte documentado.** A descoberta foi comprovada no Copilot CLI. A extensão do VS Code requer teste separado. |
 | **Claude web** | Em **Customize → Skills**, envie um ZIP individual de `claude-web/`. A pasta externa dentro do ZIP tem o nome da skill. Habilite a execução de código se a interface exigir. [Upload no Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | **4 ZIPs verificados localmente.** As descrições atendem ao limite publicado de 200 caracteres. Importação e geração em conta ficaram sem execução. |
 | **Gemini Apps** | Em **Skills → Create → Upload**, envie o ZIP individual de `gemini-apps/`. `SKILL.md` está diretamente na raiz do ZIP. A disponibilidade de Skills e a transição de Gems dependem do tipo de conta. [Importação](https://support.google.com/gemini/answer/18977944) · [Transição de Gems](https://support.google.com/gemini/answer/18560919) | **4 ZIPs verificados localmente**, incluindo estrutura, extensões e limites de upload documentados. Importação e geração em conta ficaram sem execução. |
+| **Agensi** | Envie um ZIP individual em Creator Studio. O leiaute contém `SKILL.md` na raiz. [Documentação de upload](https://www.agensi.io/docs/packaging) | **6 ZIPs verificados localmente**. Importação no marketplace pendente. |
 | **ChatGPT com arquivos de contexto** | Use o corpo do `SKILL.md` como instrução e forneça os guias e modelos pertinentes como arquivos. Em um GPT configurável, quando disponível na conta, use **Instructions** e **Knowledge**. [Configuração de GPTs](https://help.openai.com/en/articles/8554397-creating-and-editing-gpts) | **Uso por instruções e arquivos documentado.** Sem teste de importação ou resposta nesta superfície. |
 | **OpenCode e outros clientes Agent Skills** | Consulte o caminho de descoberta do cliente. No OpenCode, por exemplo, o projeto pode usar `.opencode/skills/` ou `.agents/skills/`. [Skills no OpenCode](https://opencode.ai/docs/skills/) | **Compatibilidade de formato e rota documentada.** Descoberta e comportamento exigem teste no cliente. |
 
@@ -24,10 +25,10 @@ Na raiz do projeto, com Node.js 22 ou posterior e Python 3.10 ou posterior:
 ```sh
 npm ci
 npm test
-python scripts/package-skills.py
+python scripts/package-skills.py --target claude-web --target gemini-apps --target agensi
 ```
 
-O gerador grava os arquivos em `dist/skills/claude-web/` e `dist/skills/gemini-apps/`. Cada ZIP inclui as instruções, as referências, os modelos aplicáveis e os avisos de licença. O gerador relê cada ZIP e confere nomes, caminhos e conteúdo. Os metadados específicos do Codex permanecem nas pastas de instalação local.
+O gerador grava os arquivos em `dist/skills/claude-web/`, `dist/skills/gemini-apps/` e `dist/skills/agensi/`. Cada ZIP inclui as instruções, as referências, os modelos aplicáveis e os avisos de licença. O gerador relê cada ZIP e confere nomes, caminhos e conteúdo. Os metadados específicos do Codex permanecem nas pastas de instalação local.
 
 ## O que ainda depende do cliente
 

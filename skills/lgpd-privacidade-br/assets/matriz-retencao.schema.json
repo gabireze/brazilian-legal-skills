@@ -1,0 +1,54 @@
+{
+  "title": "Matriz de retenção",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "legal_basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "retention_trigger": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "disposal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "backup_handling": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    }
+  },
+  "required": [
+    "category",
+    "purpose",
+    "period",
+    "disposal",
+    "owner"
+  ]
+}

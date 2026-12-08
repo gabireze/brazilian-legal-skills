@@ -1,0 +1,152 @@
+[
+  {
+    "id": "BR-BCB-PIX-MED",
+    "type": "administrative-channel",
+    "jurisdiction": "BR",
+    "authority": "Banco Central",
+    "title": "Pix e Mecanismo Especial de Devolução",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "canal oficial",
+        "url": "https://www.bcb.gov.br/estabilidadefinanceira/pix"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-SENACON-CONSUMIDOR-GOV",
+    "type": "administrative-channel",
+    "jurisdiction": "BR",
+    "authority": "Senacon",
+    "title": "Como funciona o Consumidor.gov.br",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "canal oficial",
+        "url": "https://consumidor.gov.br/pages/principal/como-funciona"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-CANAL-TITULAR",
+    "type": "administrative-channel",
+    "jurisdiction": "BR",
+    "authority": "ANPD",
+    "title": "Denúncia e petição de titular",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "canal oficial",
+        "url": "https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-CANAL-INCIDENTE",
+    "type": "administrative-channel",
+    "jurisdiction": "BR",
+    "authority": "ANPD",
+    "title": "Comunicado de incidente de segurança",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "canal oficial",
+        "url": "https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-CANAL-MCI",
+    "type": "administrative-channel",
+    "jurisdiction": "BR",
+    "authority": "ANPD",
+    "title": "Regulação e canais do Marco Civil",
+    "topics": [
+      "mci"
+    ],
+    "sources": [
+      {
+        "role": "canal oficial",
+        "url": "https://www.gov.br/anpd/pt-br/assuntos/marco-civil-da-internet"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-CANAL-ECA",
+    "type": "administrative-channel",
+    "jurisdiction": "BR",
+    "authority": "ANPD",
+    "title": "Orientações da ANPD sobre ECA Digital",
+    "topics": [
+      "eca"
+    ],
+    "sources": [
+      {
+        "role": "canal oficial",
+        "url": "https://www.gov.br/anpd/pt-br/assuntos/eca-digital/"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  }
+]

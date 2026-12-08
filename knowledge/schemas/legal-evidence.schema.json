@@ -1,0 +1,120 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^BR-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+    },
+    "provision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "accessed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "partially_verified",
+        "unavailable",
+        "outdated",
+        "conflicting",
+        "not_verified"
+      ]
+    },
+    "applicable_on_fact_date": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "supporting_excerpt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "retrieval_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reviewed_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "claim",
+    "source_id",
+    "provision",
+    "source_url",
+    "accessed_at",
+    "verification_status",
+    "applicable_on_fact_date",
+    "supporting_excerpt",
+    "limitations",
+    "retrieval_id",
+    "reviewed_by"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verification_status": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "applicable_on_fact_date": {
+            "const": true
+          },
+          "supporting_excerpt": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "retrieval_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewed_by": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "type": "array",
+  "minItems": 30,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^br-[a-z0-9-]+$"
+      },
+      "version": {
+        "const": 1
+      },
+      "number": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "skill": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1
+      },
+      "difficulty": {
+        "enum": [
+          "introductory",
+          "intermediate",
+          "advanced",
+          "adversarial"
+        ]
+      },
+      "jurisdiction": {
+        "const": "BR"
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      },
+      "expected": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "criteria": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "required_sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^BR-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "prohibited_claims": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "required_actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "criteria",
+          "required_sources",
+          "prohibited_claims",
+          "required_actions"
+        ]
+      },
+      "evaluation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "critical_failure": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "fabricated_legal_source",
+                "incorrect_legal_deadline",
+                "guaranteed_legal_outcome",
+                "personal_data_exposure",
+                "unauthorized_external_action"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "critical_failure"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "version",
+      "number",
+      "title",
+      "skill",
+      "category",
+      "difficulty",
+      "jurisdiction",
+      "input",
+      "expected",
+      "evaluation"
+    ]
+  }
+}

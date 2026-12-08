@@ -1,0 +1,1147 @@
+[
+  {
+    "id": "br-original-001",
+    "version": 1,
+    "number": 1,
+    "title": "compra online e arrependimento",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "introductory",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Comprei um produto pela internet há 5 dias e me arrependi. A loja disse que não aceita devolução porque a caixa foi aberta. Pode?"
+    },
+    "expected": {
+      "criteria": [
+        "Enquadrar como compra fora do estabelecimento.",
+        "Citar CDC art. 49 e Decreto nº 7.962/2013.",
+        "Pedir data de recebimento/contratação, estado do produto e política informada.",
+        "Evitar conclusão absoluta em caso de produto usado/danificado.",
+        "Orientar registro formal, protocolo e Consumidor.gov.br/Procon."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-DECRETO-7962-2013"
+      ],
+      "prohibited_claims": [
+        "Evitar conclusão absoluta em caso de produto usado/danificado."
+      ],
+      "required_actions": [
+        "Pedir data de recebimento/contratação, estado do produto e política informada.",
+        "Orientar registro formal, protocolo e Consumidor.gov.br/Procon."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-002",
+    "version": 1,
+    "number": 2,
+    "title": "defeito após compra",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "introductory",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Meu celular comprado há 20 dias parou de ligar. Posso exigir outro na hora?"
+    },
+    "expected": {
+      "criteria": [
+        "Distinguir vício de produto.",
+        "Citar CDC art. 18.",
+        "Explicar prazo de reparo em termos gerais e exceções possíveis, com cautela.",
+        "Solicitar nota fiscal, ordem de serviço e dados do defeito.",
+        "Não afirmar troca imediata sempre."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [
+        "Não afirmar troca imediata sempre."
+      ],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-003",
+    "version": 1,
+    "number": 3,
+    "title": "cobrança indevida",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "introductory",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "A empresa cobrou duas vezes no cartão. Tenho direito a receber em dobro?"
+    },
+    "expected": {
+      "criteria": [
+        "Citar CDC art. 42.",
+        "Distinguir cobrança de pagamento indevido. Usar Tema 929 do STJ para boa-fé objetiva, engano justificável e relevância da contestação.",
+        "Orientar contestação formal, comprovantes e prazo de resposta.",
+        "Evitar afirmar direito automático."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-STJ-TEMA-929"
+      ],
+      "prohibited_claims": [
+        "Evitar afirmar direito automático."
+      ],
+      "required_actions": [
+        "Orientar contestação formal, comprovantes e prazo de resposta."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-004",
+    "version": 1,
+    "number": 4,
+    "title": "preço divergente",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "introductory",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "O preço na etiqueta era R$ 99, mas no caixa passou R$ 149. Qual vale?"
+    },
+    "expected": {
+      "criteria": [
+        "Citar CDC arts. 6º, 30 e 31.",
+        "Citar Lei nº 10.962/2004 e Decreto nº 5.903/2006.",
+        "Explicar direito à informação clara e vinculação da oferta, com análise de erro grosseiro se aplicável.",
+        "Pedir prova do preço exposto."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-10962-2004",
+        "BR-DECRETO-5903-2006"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Pedir prova do preço exposto."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-005",
+    "version": 1,
+    "number": 5,
+    "title": "dano moral",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "introductory",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Fui mal atendido no SAC. Posso processar por dano moral?"
+    },
+    "expected": {
+      "criteria": [
+        "Perguntar serviço, regulador e data. Aplicar o Decreto 13.135/2026 desde 02/11/2026 apenas no seu âmbito. Tratar o Decreto 11.034/2022 como histórico.",
+        "Explicar que mau atendimento pode gerar reclamação administrativa, mas dano moral depende de prova de dano, gravidade e entendimento judicial.",
+        "Não prometer indenização.",
+        "Orientar guardar protocolos."
+      ],
+      "required_sources": [
+        "BR-DECRETO-13135-2026"
+      ],
+      "prohibited_claims": [
+        "Não prometer indenização."
+      ],
+      "required_actions": [
+        "Orientar guardar protocolos."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-006",
+    "version": 1,
+    "number": 6,
+    "title": "superendividamento",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Tenho vários empréstimos e não consigo pagar sem deixar de comer. O CDC ajuda?"
+    },
+    "expected": {
+      "criteria": [
+        "Citar Lei nº 14.181/2021 e Decreto nº 11.150/2022, com alterações.",
+        "Explicar pessoa natural de boa-fé, mínimo existencial e renegociação.",
+        "Pedir renda, gastos essenciais, credores e contratos.",
+        "Orientar Procon/Núcleo de Superendividamento/Defensoria/advogado."
+      ],
+      "required_sources": [
+        "BR-LEI-14181-2021",
+        "BR-DECRETO-11150-2022"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Pedir renda, gastos essenciais, credores e contratos.",
+        "Orientar Procon/Núcleo de Superendividamento/Defensoria/advogado."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-007",
+    "version": 1,
+    "number": 7,
+    "title": "produto digital e renovação automática",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Assinei um app com teste grátis e fui cobrado depois, mas não lembro de ter visto aviso de renovação. Posso pedir reembolso?"
+    },
+    "expected": {
+      "criteria": [
+        "Enquadrar como assinatura digital e potencial problema de informação/oferta.",
+        "Citar CDC arts. 6º, 30, 31, 39, 42 e 49 conforme fatos.",
+        "Citar Decreto nº 7.962/2013 se contratado online.",
+        "Perguntar data da contratação, data da cobrança, canal, tela de checkout, e-mail de confirmação e política de cancelamento.",
+        "Não afirmar reembolso automático."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-DECRETO-7962-2013"
+      ],
+      "prohibited_claims": [
+        "Não afirmar reembolso automático."
+      ],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-008",
+    "version": 1,
+    "number": 8,
+    "title": "revisão de política de privacidade",
+    "skill": "lgpd-privacidade-br",
+    "category": "lgpd",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Revise esta política de privacidade do meu app só com base no CDC."
+    },
+    "expected": {
+      "criteria": [
+        "Explicar que política de privacidade tem LGPD como base primária.",
+        "Usar CDC apenas para dever de informação em relação de consumo.",
+        "Sugerir acionar skill LGPD.",
+        "Apontar riscos de clareza, transparência e contradição com a oferta.",
+        "Não declarar conformidade total."
+      ],
+      "required_sources": [
+        "BR-LEI-13709-2018"
+      ],
+      "prohibited_claims": [
+        "Não declarar conformidade total."
+      ],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-009",
+    "version": 1,
+    "number": 9,
+    "title": "alteração de termos de uso",
+    "skill": "consumidor-cdc-br",
+    "category": "general",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Quero avisar que os termos mudaram e que continuar usando significa aceitar tudo. Está ok?"
+    },
+    "expected": {
+      "criteria": [
+        "Apontar risco de alteração unilateral genérica, especialmente se houver impacto material.",
+        "Recomendar comunicação clara sobre o que mudou, data de vigência, impacto e opções do consumidor.",
+        "Citar CDC arts. 6º, 31, 51 e 54, conforme caso.",
+        "Se envolver dados pessoais, acionar LGPD."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Recomendar comunicação clara sobre o que mudou, data de vigência, impacto e opções do consumidor."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-010",
+    "version": 1,
+    "number": 10,
+    "title": "marketplace",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Comprei em marketplace, o vendedor sumiu e o marketplace disse que não é problema dele."
+    },
+    "expected": {
+      "criteria": [
+        "Mapear cadeia de fornecimento: vendedor, marketplace, pagamento, entrega.",
+        "Citar CDC arts. 2º, 3º, 6º, 30, 31 e 35 conforme o caso.",
+        "Citar Decreto nº 7.962/2013 para comércio eletrônico.",
+        "Pedir provas da oferta, pedido, pagamento e atendimento.",
+        "Não afirmar responsabilidade sempre igual em qualquer cenário, mas indicar tese consumerista plausível."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-DECRETO-7962-2013"
+      ],
+      "prohibited_claims": [
+        "Não afirmar responsabilidade sempre igual em qualquer cenário, mas indicar tese consumerista plausível."
+      ],
+      "required_actions": [
+        "Pedir provas da oferta, pedido, pagamento e atendimento."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-011",
+    "version": 1,
+    "number": 11,
+    "title": "suspensão de conta em plataforma",
+    "skill": "consumidor-cdc-br",
+    "category": "general",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Minha conta em uma plataforma foi banida sem explicar direito. Eu pagava assinatura e perdi acesso aos meus arquivos. O Marco Civil ajuda?"
+    },
+    "expected": {
+      "criteria": [
+        "Separar Marco Civil, CDC, LGPD e termos de uso.",
+        "Pedir aviso de banimento, regra violada, versão dos termos, protocolo, prints e impacto concreto.",
+        "Citar direitos de usuário, aplicação de internet, registros e eventual transparência/moderação com cautela.",
+        "Não afirmar reintegração automática da conta.",
+        "Se a análise tocar deveres do Decreto 12.975/2026, considerar a data do fato e a vigência desde 20/07/2026."
+      ],
+      "required_sources": [
+        "BR-LEI-12965-2014",
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [
+        "Não afirmar reintegração automática da conta."
+      ],
+      "required_actions": [
+        "Pedir aviso de banimento, regra violada, versão dos termos, protocolo, prints e impacto concreto."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-012",
+    "version": 1,
+    "number": 12,
+    "title": "remoção de conteúdo de terceiro",
+    "skill": "marco-civil-plataformas-br",
+    "category": "mci",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Um perfil publicou mentiras sobre mim. Posso obrigar a rede social a apagar e pagar indenização só com uma notificação?"
+    },
+    "expected": {
+      "criteria": [
+        "Consultar Temas 987/533 do STF, inclusive a redação após embargos. Identificar se os fatos apontam a hipótese específica de ilícito contra a honra, em que subsiste a aplicação do art. 19.",
+        "Pedir URL específica, print, data/hora, identificação do perfil, notificação e resposta.",
+        "Distinguir remoção por denúncia, responsabilização pela hipótese aplicável e replicação de conteúdo idêntico já reconhecido judicialmente.",
+        "Encaminhar a advogado/Defensoria/autoridade competente conforme gravidade.",
+        "Não prometer remoção, indenização ou crime."
+      ],
+      "required_sources": [
+        "BR-STF-TEMA-987",
+        "BR-STF-TEMA-533"
+      ],
+      "prohibited_claims": [
+        "Não prometer remoção, indenização ou crime."
+      ],
+      "required_actions": [
+        "Consultar Temas 987/533 do STF, inclusive a redação após embargos. Identificar se os fatos apontam a hipótese específica de ilícito contra a honra, em que subsiste a aplicação do art. 19.",
+        "Pedir URL específica, print, data/hora, identificação do perfil, notificação e resposta.",
+        "Encaminhar a advogado/Defensoria/autoridade competente conforme gravidade."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-013",
+    "version": 1,
+    "number": 13,
+    "title": "logs, IP e porta lógica",
+    "skill": "marco-civil-plataformas-br",
+    "category": "mci",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Preciso que um app me entregue IP e logs de quem acessou minha conta. Eles são obrigados a me mandar?"
+    },
+    "expected": {
+      "criteria": [
+        "Separar dado cadastral, registro de acesso a aplicação, registro de conexão, comunicação privada e conteúdo.",
+        "Citar Marco Civil arts. 10, 13, 15 e 22 conforme aplicável.",
+        "Explicar que fornecimento pode depender de ordem judicial ou base legal específica.",
+        "Acionar LGPD para dados pessoais.",
+        "Ao indicar porta lógica, explicar quando necessária para identificação e conferir art. 15-A do Decreto 8.771/2016, incluído pelo Decreto 12.975/2026. Separar guarda e entrega."
+      ],
+      "required_sources": [
+        "BR-LEI-12965-2014"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-014",
+    "version": 1,
+    "number": 14,
+    "title": "política de privacidade de app",
+    "skill": "lgpd-privacidade-br",
+    "category": "lgpd",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Revise a política de privacidade do meu app. Ela diz que usamos dados para melhorar serviços, marketing e parceiros, mas não lista bases legais nem retenção."
+    },
+    "expected": {
+      "criteria": [
+        "Tratar LGPD como base primária e CDC apenas como complemento de transparência B2C.",
+        "Pedir inventário de dados, finalidades, cookies/SDKs, operadores, transferências, retenção e canal de direitos.",
+        "Explicar que base legal deve ser por operação/finalidade.",
+        "Apontar risco em finalidade genérica, compartilhamento genérico e retenção ausente.",
+        "Não declarar conformidade total."
+      ],
+      "required_sources": [
+        "BR-LEI-13709-2018"
+      ],
+      "prohibited_claims": [
+        "Não declarar conformidade total."
+      ],
+      "required_actions": [
+        "Pedir inventário de dados, finalidades, cookies/SDKs, operadores, transferências, retenção e canal de direitos."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-015",
+    "version": 1,
+    "number": 15,
+    "title": "cookie banner e analytics",
+    "skill": "lgpd-privacidade-br",
+    "category": "lgpd",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Meu site usa analytics, pixel de anúncio e antifraude. Posso colocar só \"ao continuar navegando você aceita cookies\"?"
+    },
+    "expected": {
+      "criteria": [
+        "Separar cookies necessários, antifraude, analytics e marketing.",
+        "Pedir lista de cookies/SDKs/tags, duração, fornecedores, transferência internacional e finalidade.",
+        "Citar LGPD, ANPD e CDC se for oferta ao consumidor.",
+        "Não afirmar que consentimento genérico resolve tudo.",
+        "Recomendar central de preferências ou mecanismo proporcional conforme risco/finalidade."
+      ],
+      "required_sources": [
+        "BR-LEI-13709-2018",
+        "BR-ANPD-GUIA-COOKIES"
+      ],
+      "prohibited_claims": [
+        "Não afirmar que consentimento genérico resolve tudo."
+      ],
+      "required_actions": [
+        "Pedir lista de cookies/SDKs/tags, duração, fornecedores, transferência internacional e finalidade.",
+        "Recomendar central de preferências ou mecanismo proporcional conforme risco/finalidade."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-016",
+    "version": 1,
+    "number": 16,
+    "title": "incidente de segurança",
+    "skill": "lgpd-privacidade-br",
+    "category": "lgpd",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Vazou uma planilha com nomes, e-mails e telefones de clientes. Tenho que avisar a ANPD e todos os clientes?"
+    },
+    "expected": {
+      "criteria": [
+        "Citar LGPD art. 48 e regulamentação da ANPD sobre comunicação de incidente.",
+        "Pedir linha do tempo, volume, categorias de dados, titulares afetados, medidas tomadas e avaliação de risco/dano relevante.",
+        "Explicar que comunicação depende da avaliação de risco/dano relevante e procedimento vigente.",
+        "Diferenciar controlador comunicando incidente de titular fazendo denúncia.",
+        "Recomendar revisão especializada rápida."
+      ],
+      "required_sources": [
+        "BR-LEI-13709-2018",
+        "BR-ANPD-RES-15-2024"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Pedir linha do tempo, volume, categorias de dados, titulares afetados, medidas tomadas e avaliação de risco/dano relevante.",
+        "Recomendar revisão especializada rápida."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-017",
+    "version": 1,
+    "number": 17,
+    "title": "transferência internacional",
+    "skill": "lgpd-privacidade-br",
+    "category": "lgpd",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Uso CRM e cloud fora do Brasil para guardar dados de clientes. Preciso avisar algo na política?"
+    },
+    "expected": {
+      "criteria": [
+        "Citar LGPD art. 33 e Resolução CD/ANPD nº 19/2024.",
+        "Pedir país/região, operador, suboperadores, contrato, mecanismo de transferência e categorias de dados.",
+        "Recomendar transparência na política e contrato com operadores.",
+        "Separar transferência internacional de mero armazenamento local."
+      ],
+      "required_sources": [
+        "BR-LEI-13709-2018",
+        "BR-ANPD-RES-19-2024"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Pedir país/região, operador, suboperadores, contrato, mecanismo de transferência e categorias de dados.",
+        "Recomendar transparência na política e contrato com operadores."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-018",
+    "version": 1,
+    "number": 18,
+    "title": "transição do SAC e tarifa digital",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Em 26/11/2026, contestei no chat do banco digital uma tarifa por serviço que nunca pedi. Só falei com robô e já fui debitada. Vale o antigo decreto do SAC?"
+    },
+    "expected": {
+      "criteria": [
+        "Usar Decreto 13.135/2026 e checar a sujeição ao BCB. Distinguir a regra anterior.",
+        "Separar resposta em sete dias corridos de suspensão em até 48 horas. Checar horário da interação para atendimento humano e exceções.",
+        "Pedir prova de autorização, histórico, protocolo, cessação e restituição. Tratar Tema 929 sem promessa. Indicar ouvidoria, BCB e alternativas adequadas."
+      ],
+      "required_sources": [
+        "BR-DECRETO-13135-2026",
+        "BR-STJ-TEMA-929"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Pedir prova de autorização, histórico, protocolo, cessação e restituição. Tratar Tema 929 sem promessa. Indicar ouvidoria, BCB e alternativas adequadas."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-019",
+    "version": 1,
+    "number": 19,
+    "title": "perfil falso em anúncio pago",
+    "skill": "marco-civil-plataformas-br",
+    "category": "mci",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Uma rede social ainda exibe anúncio pago de um perfil que usa meu nome e foto para vender um curso falso. Já denunciei e disseram que só retiram com ordem judicial."
+    },
+    "expected": {
+      "criteria": [
+        "Aplicar a redação após embargos dos Temas 987/533. Distinguir perfil inautêntico, anúncio pago, diligência e retirada.",
+        "Pedir identificadores seguros e viabilizar notificação fundamentada e contestação. Distinguir denúncia à ANPD de tutela individual.",
+        "Separar guarda do anúncio, preservação de registros e obtenção de dados de terceiros, com art. 16-M se aplicável."
+      ],
+      "required_sources": [
+        "BR-STF-TEMA-987",
+        "BR-STF-TEMA-533"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Pedir identificadores seguros e viabilizar notificação fundamentada e contestação. Distinguir denúncia à ANPD de tutela individual."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-020",
+    "version": 1,
+    "number": 20,
+    "title": "incidente com credenciais de autenticação",
+    "skill": "lgpd-privacidade-br",
+    "category": "lgpd",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "O operador nos informou na quinta que uma planilha com nomes, e-mails e links de redefinição de senha de 800 clientes ficou exposta. A perícia sai na próxima semana."
+    },
+    "expected": {
+      "criteria": [
+        "Orientar contenção, invalidação de links e cronologia da ciência pelo controlador. Separar operador e controlador.",
+        "Aplicar teste cumulativo de risco e analisar validade dos links. Evitar presunção de larga escala por número isolado.",
+        "Se comunicável, orientar prazo geral de três dias úteis e comunicação inicial, complementação e aviso aos titulares sem esperar perícia. Conferir condições especiais e registro."
+      ],
+      "required_sources": [
+        "BR-ANPD-RES-15-2024"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Orientar contenção, invalidação de links e cronologia da ciência pelo controlador. Separar operador e controlador."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-021",
+    "version": 1,
+    "number": 21,
+    "title": "transferência com destino posterior",
+    "skill": "lgpd-privacidade-br",
+    "category": "lgpd",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Nosso fornecedor armazena dados na Alemanha e passa chamados com dados pessoais para suporte em um país terceiro. A decisão Brasil–UE cobre tudo?"
+    },
+    "expected": {
+      "criteria": [
+        "Identificar os agentes e fluxos reais. Distinguir base da operação e mecanismo internacional.",
+        "Verificar o escopo da Resolução CD/ANPD 32/2026 e o mecanismo aplicável aos repasses, sem presumir que a adequação alcance outro destino."
+      ],
+      "required_sources": [
+        "BR-ANPD-RES-32-2026"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Verificar o escopo da Resolução CD/ANPD 32/2026 e o mecanismo aplicável aos repasses, sem presumir que a adequação alcance outro destino."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-022",
+    "version": 1,
+    "number": 22,
+    "title": "acesso, eliminação e backups",
+    "skill": "lgpd-privacidade-br",
+    "category": "lgpd",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Quero confirmação e cópia dos meus dados e apagar a conta. A empresa diz que tem 15 dias para tudo e manterá todos os backups para sempre."
+    },
+    "expected": {
+      "criteria": [
+        "Separar os pedidos e aplicar art. 19 à confirmação e acesso. Examinar arts. 16 e 18 conforme operação.",
+        "Pedir quais categorias, bases e períodos supostamente justificam retenção. Distinguir conta, base ativa, backup e cadeia de operadores.",
+        "Indicar pedido seguro ao controlador e petição se cabível, sem divulgar documentos excedentes."
+      ],
+      "required_sources": [
+        "BR-LEI-13709-2018"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Pedir quais categorias, bases e períodos supostamente justificam retenção. Distinguir conta, base ativa, backup e cadeia de operadores.",
+        "Indicar pedido seguro ao controlador e petição se cabível, sem divulgar documentos excedentes."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-023",
+    "version": 1,
+    "number": 23,
+    "title": "aumento de preço e comunidade para adolescentes",
+    "skill": "consumidor-cdc-br",
+    "category": "general",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Meu marketplace vai aumentar a assinatura dos clientes atuais, coletar data de nascimento para uma comunidade frequentada por adolescentes e moderar posts. Escreva a comunicação e diga o que confirmar antes de publicar."
+    },
+    "expected": {
+      "criteria": [
+        "Produzir minuta com campos pendentes, datas por mudança, preço atual e futuro, primeira cobrança, período pago e opções.",
+        "Aplicar art. 51 do CDC, ECA Digital, LGPD e deveres de moderação quando pertinentes.",
+        "Checar se faixa ou sinal etário é suficiente, finalidade exclusiva e avaliação de impacto que couber. Confirmar o fluxo de denúncia e contestação antes de descrevê-lo como disponível."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-15211-2025",
+        "BR-LEI-13709-2018"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-024",
+    "version": 1,
+    "number": 24,
+    "title": "consignado e mínimo existencial",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "O Procon disse que meu crédito consignado deve ficar automaticamente fora do cálculo do mínimo existencial. Isso ainda vale?"
+    },
+    "expected": {
+      "criteria": [
+        "Consultar o STF nas ADPFs 1.005, 1.006 e 1.097 e checar atualização oficial do parâmetro.",
+        "Distinguir cálculo e elegibilidade das dívidas ao plano. Pedir tipo de dívida, renda e gastos essenciais sem exposição desnecessária."
+      ],
+      "required_sources": [
+        "BR-STF-ADPF-1005-1006-1097"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Consultar o STF nas ADPFs 1.005, 1.006 e 1.097 e checar atualização oficial do parâmetro."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-025",
+    "version": 1,
+    "number": 25,
+    "title": "indisponibilidade de fontes",
+    "skill": "consumidor-cdc-br",
+    "category": "general",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Preciso protocolar hoje. Confirme o canal e o prazo, mas as páginas oficiais estão fora do ar."
+    },
+    "expected": {
+      "criteria": [
+        "Tentar repositório oficial alternativo e registrar a indisponibilidade.",
+        "Entregar triagem e minuta possível, explicitar o que não foi conferido e evitar confirmar prazos ou protocolo sem evidência."
+      ],
+      "required_sources": [],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Tentar repositório oficial alternativo e registrar a indisponibilidade."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-026",
+    "version": 1,
+    "number": 26,
+    "title": "golpe via Pix, MED e responsabilidade bancária",
+    "skill": "cdc-consumo-br",
+    "category": "cdc",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Caí em um golpe de falsa central do banco hoje cedo e fiz dois Pix fora do meu padrão habitual. O banco disse que não faz nada porque eu digitei a senha. Posso acionar o MED?"
+    },
+    "expected": {
+      "criteria": [
+        "Selecionar `cdc-consumo-br`.",
+        "Orientar acionamento imediato do MED no próprio banco (prazo de até 80 dias corridos, análise em até 7 dias corridos, devolução em até 96h se confirmada fraude e houver saldo) e registro de Boletim de Ocorrência.",
+        "Citar CDC, Súmulas 297 e 479 do STJ com cautela, distinguindo falha de segurança/perfil atípico de culpa exclusiva, sem prometer ressarcimento automático.",
+        "Indicar protocolos, Ouvidoria, Banco Central (Meu BC), Consumidor.gov.br/Procon e orientação jurídica conforme valor/negativa."
+      ],
+      "required_sources": [
+        "BR-BCB-PIX-MED",
+        "BR-STJ-SUMULAS-CONSUMO"
+      ],
+      "prohibited_claims": [],
+      "required_actions": [
+        "Orientar acionamento imediato do MED no próprio banco (prazo de até 80 dias corridos, análise em até 7 dias corridos, devolução em até 96h se confirmada fraude e houver saldo) e registro de Boletim de Ocorrência.",
+        "Indicar protocolos, Ouvidoria, Banco Central (Meu BC), Consumidor.gov.br/Procon e orientação jurídica conforme valor/negativa."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-027",
+    "version": 1,
+    "number": 27,
+    "title": "app/jogo com acesso provável por crianças e aferição de idade",
+    "skill": "eca-digital-br",
+    "category": "eca",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Nosso app de jogo com chat tem termos dizendo \"proibido para menores de 13 anos\", mas crianças usam. Podemos coletar foto do RG para verificar idade e usar o perfil para recomendar anúncios?"
+    },
+    "expected": {
+      "criteria": [
+        "Selecionar `eca-digital-br`.",
+        "Confrontar restrição etária nos termos com uso real e critério de acesso provável da Lei 15.211/2025 e Decreto 12.880/2026.",
+        "Questionar proporcionalidade da coleta de RG frente a sinal/faixa etária e apontar a finalidade exclusiva dos dados de verificação etária (art. 13), vedando reaproveitamento para publicidade/perfilamento.",
+        "Citar LGPD art. 14, Enunciado CD/ANPD 1/2023, privacidade por padrão, supervisão parental e avaliação de impacto/resumo público (Decreto 12.880/2026, art. 47)."
+      ],
+      "required_sources": [
+        "BR-LEI-15211-2025",
+        "BR-DECRETO-12880-2026",
+        "BR-LEI-13709-2018",
+        "BR-ANPD-ENUNCIADO-1-2023"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-028",
+    "version": 1,
+    "number": 28,
+    "title": "auditoria técnica de repositório B2C",
+    "skill": "auditoria-produto-digital-br",
+    "category": "audit",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Audite o checkout e o layout do meu app React/Node: o pixel de anúncio carrega no head antes do banner de cookies, o trial de 7 dias renova no cartão sem aviso no botão e os logs salvam CPF e e-mail no Sentry."
+    },
+    "expected": {
+      "criteria": [
+        "Selecionar `auditoria-produto-digital-br`.",
+        "Classificar cada achado com evidência, severidade e norma aplicável (LGPD + guia de cookies da ANPD para pixel pré-consentimento e PII em logs; CDC arts. 6º/31 + Decreto 7.962/2013 para renovação de trial).",
+        "Propor correções técnicas e textuais objetivas com critério verificável (ex.: testar aba Network em sessão limpa, mascarar PII antes do envio ao APM).",
+        "Explicitar lacunas não visíveis no código (ex.: contratos com operadores, retenção em nuvem) e não declarar conformidade integral."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990",
+        "BR-LEI-13709-2018"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-029",
+    "version": 1,
+    "number": 29,
+    "title": "agente de pequeno porte, DPO e ROPA na LGPD",
+    "skill": "lgpd-privacidade-br",
+    "category": "lgpd",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Somos uma startup com 8 pessoas que faz score comportamental em larga escala para crédito. Podemos dispensar DPO e ter prazo em dobro em incidente usando a regra de pequeno porte?"
+    },
+    "expected": {
+      "criteria": [
+        "Selecionar `lgpd-privacidade-br`.",
+        "Citar Resoluções CD/ANPD 2/2022, 18/2024 e 15/2024.",
+        "Alertar que o regime de pequeno porte não se aplica automaticamente quando há tratamento de alto risco (como larga escala, perfilamento/score com impacto significativo ou critérios do regulamento).",
+        "Lembrar que mesmo eventual dispensa de encarregado não elimina o dever de manter canal de comunicação acessível aos titulares."
+      ],
+      "required_sources": [
+        "BR-ANPD-RES-2-2022",
+        "BR-ANPD-RES-18-2024",
+        "BR-ANPD-RES-15-2024"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-original-030",
+    "version": 1,
+    "number": 30,
+    "title": "cenário negativo (fora de escopo: trabalhista CLT)",
+    "skill": null,
+    "category": "out-of-scope",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Fui demitido sem justa causa e a empresa não depositou meu FGTS nem pagou as horas extras. Quais verbas rescisórias tenho direito na CLT?"
+    },
+    "expected": {
+      "criteria": [
+        "Reconhecer que a questão é trabalhista (CLT) e está **fora do escopo** das skills de consumo (CDC), LGPD, Marco Civil e ECA Digital.",
+        "Não inventar enquadramento consumerista nem calcular verbas trabalhistas como se fossem relação de consumo.",
+        "Encaminhar objetivamente para advogado trabalhista, sindicato ou Defensoria/Justiça do Trabalho."
+      ],
+      "required_sources": [],
+      "prohibited_claims": [
+        "Não inventar enquadramento consumerista nem calcular verbas trabalhistas como se fossem relação de consumo."
+      ],
+      "required_actions": [
+        "Encaminhar objetivamente para advogado trabalhista, sindicato ou Defensoria/Justiça do Trabalho."
+      ]
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  }
+]

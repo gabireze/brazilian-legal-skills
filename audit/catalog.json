@@ -1,0 +1,128 @@
+[
+  {
+    "id": "LGPD-001",
+    "title": "Possível dado pessoal em logs",
+    "severity": "high",
+    "confidence": "medium",
+    "analysis": "pattern",
+    "recommendation": "Verifique se os dados chegam a logs ou APM e aplique filtragem antes do envio.",
+    "verification": "Teste com identificadores sintéticos e verifique os eventos gravados.",
+    "legal_basis": [
+      "BR-LEI-13709-2018"
+    ]
+  },
+  {
+    "id": "LGPD-002",
+    "title": "Rastreadores antes da escolha",
+    "severity": "high",
+    "confidence": "low",
+    "analysis": "pattern",
+    "recommendation": "Inspecione inicialização da tag e condicione disparos à escolha aplicável.",
+    "verification": "Inspecione a rede em sessão limpa, aceitação, recusa e revogação.",
+    "legal_basis": [
+      "BR-LEI-13709-2018",
+      "BR-ANPD-GUIA-COOKIES"
+    ]
+  },
+  {
+    "id": "LGPD-003",
+    "title": "Exclusão aparente ou incompleta",
+    "severity": "medium",
+    "confidence": "low",
+    "analysis": "context",
+    "recommendation": "Rastreie a operação desde a UI até persistência e operadores.",
+    "verification": "Teste base ativa, backup e propagação em ambiente autorizado.",
+    "legal_basis": [
+      "BR-LEI-13709-2018"
+    ]
+  },
+  {
+    "id": "LGPD-004",
+    "title": "Coleta potencialmente excessiva",
+    "severity": "medium",
+    "confidence": "low",
+    "analysis": "context",
+    "recommendation": "Vincule campo e operação a finalidade e necessidade.",
+    "verification": "Valide com inventário e fluxo real de coleta.",
+    "legal_basis": [
+      "BR-LEI-13709-2018"
+    ]
+  },
+  {
+    "id": "CDC-001",
+    "title": "Preço ou recorrência insuficientemente informados",
+    "severity": "high",
+    "confidence": "low",
+    "analysis": "context",
+    "recommendation": "Destaque valor total, ciclo de renovação e condição de cancelamento.",
+    "verification": "Teste CTA, estado após compra e comprovante em cada variante suportada.",
+    "legal_basis": [
+      "BR-LEI-8078-1990",
+      "BR-DECRETO-7962-2013"
+    ]
+  },
+  {
+    "id": "CDC-002",
+    "title": "Dificuldade de cancelamento",
+    "severity": "medium",
+    "confidence": "low",
+    "analysis": "context",
+    "recommendation": "Confirme acesso, etapas, retorno e comprovante.",
+    "verification": "Simule cancelamento com conta e compra de teste.",
+    "legal_basis": [
+      "BR-LEI-8078-1990"
+    ]
+  },
+  {
+    "id": "CDC-003",
+    "title": "Adicional ou taxa pouco transparente",
+    "severity": "medium",
+    "confidence": "low",
+    "analysis": "context",
+    "recommendation": "Mostre preço total e opções antes do aceite.",
+    "verification": "Registre tela e total em cada etapa do checkout.",
+    "legal_basis": [
+      "BR-LEI-8078-1990",
+      "BR-DECRETO-7962-2013"
+    ]
+  },
+  {
+    "id": "MCI-001",
+    "title": "Possível lacuna em moderação",
+    "severity": "medium",
+    "confidence": "low",
+    "analysis": "context",
+    "recommendation": "Revise persistência, justificação, notificação e recurso conforme o papel.",
+    "verification": "Simule denúncia e recurso em ambiente autorizado e verifique estados.",
+    "legal_basis": [
+      "BR-LEI-12965-2014",
+      "BR-DECRETO-12975-2026"
+    ]
+  },
+  {
+    "id": "ECA-001",
+    "title": "Aferição etária possivelmente insuficiente",
+    "severity": "high",
+    "confidence": "low",
+    "analysis": "context",
+    "recommendation": "Avalie proporcionalidade, alternativas e privacidade por padrão.",
+    "verification": "Teste perfis sintéticos por faixas de idade e pontos de transição.",
+    "legal_basis": [
+      "BR-LEI-15211-2025",
+      "BR-DECRETO-12880-2026"
+    ]
+  },
+  {
+    "id": "ECA-002",
+    "title": "Possível transferência de idade para perfilamento",
+    "severity": "high",
+    "confidence": "low",
+    "analysis": "pattern",
+    "recommendation": "Restrinja a aferição à finalidade permitida e inspecione os destinatários.",
+    "verification": "Verifique atributos transmitidos com perfil juvenil sintético.",
+    "legal_basis": [
+      "BR-LEI-15211-2025",
+      "BR-LEI-13709-2018"
+    ]
+  }
+]

@@ -31,4 +31,4 @@ Compare também os critérios próprios do cenário. Marque cada um como **passo
 |---|---|---|---|---|---|
 | [número] | [AAAA-MM-DD] | [cliente/modelo, seleção automática ou invocação] | [versão ou commit] | [links oficiais] | [resultado, trecho relevante e lacuna] |
 
-O comando `npm test` valida metadados e links internos. Para verificar respostas, reproduza os cenários pertinentes no agente. Após mudança normativa, embargos, alteração de canal ou regressão observada, repita os casos afetados e atualize o registro.
+O comando `npm test` verifica o dataset, os artefatos gerados e a infraestrutura. Para medir respostas, use o [benchmark pareado](../EVALUATION.md) ou reproduza os cenários no agente. Após mudança normativa, embargos, alteração de canal ou regressão observada, repita os casos afetados e atualize o registro.

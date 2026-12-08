@@ -1,0 +1,57 @@
+{
+  "title": "Checklist de lançamento",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "product": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "release_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "owners": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "open_items": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    }
+  },
+  "required": [
+    "product",
+    "gates",
+    "owners"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Relatório de auditoria",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    },
+    "verification_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    }
+  },
+  "required": [
+    "scope",
+    "environment",
+    "observations",
+    "limitations"
+  ]
+}

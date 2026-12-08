@@ -1,0 +1,46 @@
+{
+  "title": "Plano de correção",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "finding": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "acceptance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    }
+  },
+  "required": [
+    "finding",
+    "owner",
+    "action",
+    "acceptance"
+  ]
+}
