@@ -1,0 +1,68 @@
+{
+  "title": "Notificação para retirada de conteúdo envolvendo criança ou adolescente (ECA Digital)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "reporting_channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "notifier_capacity": {
+      "type": "string",
+      "enum": ["legal_guardian", "authorized_representative", "legitimate_entity", "other"]
+    },
+    "content_identifiers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "account_identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prior_protocol": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "violation_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "preserves_metadata_only": {
+      "type": "boolean",
+      "const": true
+    },
+    "safe_return_channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "platform",
+    "notifier_capacity",
+    "content_identifiers",
+    "observed_at",
+    "violation_summary",
+    "preserves_metadata_only",
+    "safe_return_channel"
+  ]
+}

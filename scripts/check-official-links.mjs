@@ -41,7 +41,7 @@ function record(raw) {
 for (const source of registry.values()) {
   for (const endpoint of source.sources) {
     const target = record(endpoint.url);
-    target.sourceIds.push(source.id);
+    if (!target.sourceIds.includes(source.id)) target.sourceIds.push(source.id);
     if (endpoint === source.sources[0]) target.markers.push(...source.monitor.markers);
     if (source.monitor.frequency === "weekly") target.frequency = "weekly";
   }
@@ -86,13 +86,39 @@ const history = [...monitored.keys()].sort().map((url) => current.get(url) ?? pr
 const counts = {};
 for (const row of results) counts[row.category] = (counts[row.category] ?? 0) + 1;
 
-const lines = ["# Monitoramento de fontes oficiais", "", `Fontes consultadas: ${results.length}`, "",
+// Roll up coverage per logical legal source ID.
+const byUrl = new Map(history.map((row) => [row.url, row]));
+const sourceCoverage = [...registry.values()].map((source) => {
+  const endpoints = source.sources.map(({ url }) => {
+    const clean = officialUrl(url);
+    clean.hash = "";
+    return byUrl.get(clean.href);
+  }).filter(Boolean);
+  const ok = endpoints.some((row) => row.category === "ok");
+  const reviewRequired = endpoints.some((row) => row.change === "review_required");
+  const changedProvisions = [...new Set(endpoints.flatMap((row) => row.changedProvisions ?? []))].sort();
+  return {
+    id: source.id,
+    frequency: source.monitor.frequency,
+    status: reviewRequired ? "review_required" : ok ? "ok" : (endpoints[0]?.category ?? "unchecked"),
+    changedProvisions,
+  };
+}).sort((a, b) => a.id.localeCompare(b.id));
+
+const sourceCounts = {};
+for (const item of sourceCoverage) sourceCounts[item.status] = (sourceCounts[item.status] ?? 0) + 1;
+
+const lines = ["# Monitoramento de fontes oficiais", "", `URLs consultadas: ${results.length} · Fontes registradas: ${sourceCoverage.length}`, "",
+  "## Resumo por URL", "",
   ...Object.entries(counts).sort().map(([category, count]) => `- ${category}: ${count}`), "",
-  "## Itens para revisão", "", "| Estado | Fonte | URL final |", "| --- | --- | --- |"];
+  "## Cobertura por fonte registrada", "",
+  ...Object.entries(sourceCounts).sort().map(([status, count]) => `- ${status}: ${count}`), "",
+  "## Itens para revisão", "", "| Estado | Fonte | URL final | Dispositivos alterados |", "| --- | --- | --- | --- |"];
 const escape = (url) => url.replaceAll("|", "%7C").replaceAll("<", "%3C").replaceAll(">", "%3E");
 for (const row of results) {
   if (row.category !== "ok" || row.change === "review_required") {
-    lines.push(`| ${row.category === "ok" ? row.change : row.category} | <${escape(row.url)}> | <${escape(row.finalUrl)}> |`);
+    const provisions = row.changedProvisions?.length ? row.changedProvisions.map((p) => `Art. ${p}`).join(", ") : "—";
+    lines.push(`| ${row.category === "ok" ? row.change : row.category} | <${escape(row.url)}> | <${escape(row.finalUrl)}> | ${provisions} |`);
   }
 }
 const report = lines.join("\n") + "\n";
@@ -100,7 +126,9 @@ console.log(report);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
 if (values.json) {
   mkdirSync(dirname(values.json), { recursive: true });
-  writeFileSync(values.json, JSON.stringify({ version: 1, checkedAt, counts, results: history }, null, 2) + "\n");
+  writeFileSync(values.json, JSON.stringify({
+    version: 1, checkedAt, counts, sourceCounts, sourceCoverage, results: history,
+  }, null, 2) + "\n");
 }
 const failureCategories = new Set(values["fail-on"]?.flatMap((value) => value.split(",")));
 if (values.strict) failureCategories.add("broken");

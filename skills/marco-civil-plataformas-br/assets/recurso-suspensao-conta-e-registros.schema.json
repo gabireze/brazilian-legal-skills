@@ -1,0 +1,72 @@
+{
+  "title": "Recurso contra suspensão de conta e pedido de preservação de registros",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "appeal_channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "partial_account_identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "suspended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "account_type": {
+      "type": "string",
+      "enum": ["free", "paid_subscription", "professional", "other"]
+    },
+    "notice_received": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "concrete_impact": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "contest_grounds": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "request_billing_stop": {
+      "type": "boolean"
+    },
+    "request_data_export": {
+      "type": "boolean"
+    },
+    "log_preservation_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "string", "format": "date-time" },
+        "end": { "type": "string", "format": "date-time" }
+      },
+      "required": ["start", "end"]
+    },
+    "safe_return_channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "platform",
+    "partial_account_identifier",
+    "suspended_at",
+    "contest_grounds",
+    "safe_return_channel"
+  ]
+}

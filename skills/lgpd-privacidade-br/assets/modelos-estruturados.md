@@ -7,3 +7,5 @@ Use os schemas como entradas de minutas e registre campos faltantes. Exporte som
 - [Avaliação de legítimo interesse](legitimo-interesse.md) · [Schema](legitimo-interesse.schema.json)
 - [Matriz de retenção](matriz-retencao.md) · [Schema](matriz-retencao.schema.json)
 - [Registro de incidente](registro-incidente.md) · [Schema](registro-incidente.schema.json)
+- [Comunicado de incidente aos titulares](comunicado-incidente-titulares.md) · [Schema](comunicado-incidente-titulares.schema.json)
+- [Pedido de direitos do titular](pedido-direitos-titular.md) · [Schema](pedido-direitos-titular.schema.json)

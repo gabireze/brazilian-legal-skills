@@ -3,7 +3,7 @@ name: marco-civil-plataformas-br
 description: "Analisa plataformas e provedores no Brasil sob o Marco Civil. Use para moderação, remoção de conteúdo, anúncio pago, conta suspensa, logs, IP, porta lógica e neutralidade."
 license: "Apache-2.0 AND CC-BY-4.0"
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Marco Civil e plataformas no Brasil
@@ -18,4 +18,4 @@ Use para moderação, responsabilidade de plataformas por conteúdo de terceiros
 4. Abra o [guia do ECA Digital](references/eca-digital.md) se o produto for direcionado a menores ou houver acesso provável, aferição de idade, publicidade, recomendação ou denúncia sobre menor. Em risco imediato, indique proteção urgente e canal oficial apropriado.
 5. Entregue hipóteses condicionadas, provas mínimas, canal, pedido praticável e fontes com data. Adapte apenas o modelo pertinente: [notificação de remoção de conteúdo/anúncio](assets/notificacao-remocao-conteudo-plataforma.md) ou [recurso contra suspensão de conta e preservação de registros](assets/recurso-suspensao-conta-e-registros.md). Em registros, separe preservação de disponibilização e registre tipo, período, fuso, provedor e fundamento. Para dados pessoais ou consumo, sinalize o regime complementar quando ele alterar a orientação.
 
-Para fatos em datas diferentes, use a [matriz temporal](references/matriz-temporal.md).
+Para fatos em datas diferentes, use a [matriz temporal](references/matriz-temporal.md). Para validar campos estruturados, consulte o [índice de modelos](assets/modelos-estruturados.md).

@@ -3,7 +3,7 @@ name: consumidor-cdc-br
 description: "Triagem jurídica e revisão B2C no Brasil para casos mistos que cruzam CDC, LGPD, Marco Civil e ECA Digital. Encaminha ou atua sozinha em termos, checkouts e comunicados."
 license: "Apache-2.0 AND CC-BY-4.0"
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Consumo, privacidade e plataformas no Brasil
@@ -35,4 +35,4 @@ Esta skill também funciona sozinha com as referências e fontes abaixo.
 
 Redija minutas com o mínimo de dados. Trate envio, protocolo, publicação, mudança de conta e contato com terceiros como ações distintas da redação. Em risco imediato, prazo processual, incidente relevante ou regime setorial incerto, faça triagem objetiva e aponte o canal especializado aplicável.
 
-Use a [matriz de roteamento](references/roteamento.md) para casos ambíguos e multidisciplinares.
+Use a [matriz de roteamento](references/roteamento.md) para casos ambíguos e multidisciplinares e o [índice de modelos estruturados](assets/modelos-estruturados.md) ao preencher minutas.

@@ -1,0 +1,56 @@
+{
+  "title": "Pedido de exercício de direitos do titular (LGPD)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "controller": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "account_or_protocol_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "requested_rights": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "confirmation_and_access",
+          "correction",
+          "anonymization_blocking_or_deletion",
+          "portability",
+          "deletion_after_consent",
+          "sharing_information",
+          "consent_revocation",
+          "automated_decision_review"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "request_details": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "response_channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "request_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "controller",
+    "requested_rights",
+    "request_details",
+    "response_channel"
+  ]
+}

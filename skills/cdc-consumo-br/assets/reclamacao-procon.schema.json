@@ -1,0 +1,72 @@
+{
+  "title": "Reclamação ao Procon",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "supplier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "supplier_cnpj": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "product_or_service": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "purchase_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "amount_brl": {
+      "type": "number",
+      "minimum": 0
+    },
+    "contracted_online": {
+      "type": "boolean"
+    },
+    "problem_description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "prior_protocols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "maxItems": 50
+    },
+    "requested_measures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "maxItems": 50
+    }
+  },
+  "required": [
+    "supplier",
+    "product_or_service",
+    "problem_description",
+    "requested_measures"
+  ]
+}

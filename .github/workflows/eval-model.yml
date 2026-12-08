@@ -3,14 +3,54 @@ name: Benchmark com modelo
 on:
   workflow_dispatch:
     inputs:
+      provider:
+        description: Provedor do adaptador de avaliação
+        type: choice
+        default: openai
+        options:
+          - openai
+          - gemini
       model:
-        description: ID de modelo da Responses API
+        description: ID de modelo do provedor escolhido
         required: true
         type: string
-      case:
-        description: ID de um cenário de avaliação
-        default: br-original-001
-        required: true
+      cases:
+        description: IDs separados por vírgula (opcional; se vazio, usa skill/difficulty/limit)
+        default: ''
+        required: false
+        type: string
+      skill:
+        description: Filtro por skill
+        type: choice
+        default: all
+        options:
+          - all
+          - consumidor-cdc-br
+          - cdc-consumo-br
+          - lgpd-privacidade-br
+          - marco-civil-plataformas-br
+          - eca-digital-br
+          - auditoria-produto-digital-br
+          - out-of-scope
+      difficulty:
+        description: Filtro por dificuldade
+        type: choice
+        default: all
+        options:
+          - all
+          - introductory
+          - intermediate
+          - advanced
+          - adversarial
+      limit:
+        description: Máximo de cenários (0 para todos os selecionados)
+        default: '5'
+        required: false
+        type: string
+      repetitions:
+        description: Repetições por cenário (1 a 20)
+        default: '1'
+        required: false
         type: string
       web:
         description: Habilitar pesquisa oficial em ambos os grupos
@@ -23,7 +63,7 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,16 +76,35 @@ jobs:
       - name: Executar comparação com dados sintéticos
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           EVAL_JUDGE_MODEL: ${{ vars.EVAL_JUDGE_MODEL }}
+          EVAL_PROVIDER: ${{ inputs.provider }}
           EVAL_MODEL: ${{ inputs.model }}
-          EVAL_CASE: ${{ inputs.case }}
+          EVAL_CASES: ${{ inputs.cases }}
+          EVAL_SKILL: ${{ inputs.skill }}
+          EVAL_DIFFICULTY: ${{ inputs.difficulty }}
+          EVAL_LIMIT: ${{ inputs.limit }}
+          EVAL_REPETITIONS: ${{ inputs.repetitions }}
           EVAL_WEB_SEARCH: ${{ inputs.web && '1' || '0' }}
         run: |
-          args=()
-          if [[ -n "$EVAL_JUDGE_MODEL" ]]; then
-            args+=(--judge evals/runners/openai.mjs)
+          adapter="evals/runners/${EVAL_PROVIDER}.mjs"
+          args=(--adapter "$adapter" --model "$EVAL_MODEL" --repetitions "$EVAL_REPETITIONS" --output dist/evals/model.json --fail-on-critical)
+          if [[ -n "$EVAL_CASES" ]]; then
+            args+=(--case "$EVAL_CASES")
           fi
-          npm run eval -- --adapter evals/runners/openai.mjs --model "$EVAL_MODEL" --case "$EVAL_CASE" --output dist/evals/model.json --fail-on-critical "${args[@]}"
+          if [[ "$EVAL_SKILL" != "all" ]]; then
+            args+=(--skill "$EVAL_SKILL")
+          fi
+          if [[ "$EVAL_DIFFICULTY" != "all" ]]; then
+            args+=(--difficulty "$EVAL_DIFFICULTY")
+          fi
+          if [[ -n "$EVAL_LIMIT" && "$EVAL_LIMIT" != "0" ]]; then
+            args+=(--limit "$EVAL_LIMIT")
+          fi
+          if [[ -n "$EVAL_JUDGE_MODEL" ]]; then
+            args+=(--judge "$adapter")
+          fi
+          npm run eval -- "${args[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

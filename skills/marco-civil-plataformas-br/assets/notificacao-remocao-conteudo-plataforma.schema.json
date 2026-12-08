@@ -1,0 +1,77 @@
+{
+  "title": "Notificação extrajudicial para remoção de conteúdo, perfil ou anúncio pago",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "reporting_channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "inauthentic_profile",
+        "fraudulent_paid_ad",
+        "non_consensual_intimate_content",
+        "court_ordered_replica",
+        "other_unlawful_content"
+      ]
+    },
+    "content_identifiers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "account_or_advertiser": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prior_protocol": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "facts_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "court_order_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "request_log_preservation": {
+      "type": "boolean"
+    },
+    "safe_return_channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "platform",
+    "category",
+    "content_identifiers",
+    "observed_at",
+    "facts_summary",
+    "safe_return_channel"
+  ]
+}

@@ -7,12 +7,48 @@ import { registry } from "../../scripts/lib/legal-sources.mjs";
 import { validateEvidence } from "../assertions/evidence.mjs";
 
 const { values } = parseArgs({ options: {
-  adapter: { type: "string" }, judge: { type: "string" }, model: { type: "string" }, case: { type: "string", multiple: true },
+  adapter: { type: "string" }, judge: { type: "string" }, model: { type: "string" },
+  case: { type: "string", multiple: true },
+  skill: { type: "string", multiple: true },
+  difficulty: { type: "string", multiple: true },
+  limit: { type: "string" },
   repetitions: { type: "string", default: "1" }, output: { type: "string" }, list: { type: "boolean" },
   "fail-on-critical": { type: "boolean" },
 } });
-const selected = values.case ? cases.filter((row) => values.case.includes(row.id)) : cases;
-if (values.case && selected.length !== new Set(values.case).size) throw new Error("Há IDs de cenário desconhecidos.");
+
+const allowedDifficulties = new Set(["introductory", "intermediate", "advanced", "adversarial"]);
+const requestedCases = values.case?.flatMap((entry) => entry.split(",").map((v) => v.trim()).filter(Boolean)) ?? [];
+const requestedSkills = values.skill?.flatMap((entry) => entry.split(",").map((v) => v.trim()).filter(Boolean)) ?? [];
+const requestedDifficulties = values.difficulty?.flatMap((entry) => entry.split(",").map((v) => v.trim()).filter(Boolean)) ?? [];
+
+for (const skill of requestedSkills) {
+  if (skill !== "out-of-scope" && !skillIds.includes(skill)) throw new Error(`Skill desconhecida em --skill: ${skill}`);
+}
+for (const diff of requestedDifficulties) {
+  if (!allowedDifficulties.has(diff)) throw new Error(`Dificuldade desconhecida em --difficulty: ${diff}`);
+}
+
+let selected = cases;
+if (requestedCases.length > 0) {
+  const caseSet = new Set(requestedCases);
+  selected = selected.filter((row) => caseSet.has(row.id));
+  if (selected.length !== caseSet.size) throw new Error("Há IDs de cenário desconhecidos.");
+}
+if (requestedSkills.length > 0) {
+  const skillSet = new Set(requestedSkills);
+  selected = selected.filter((row) => (row.skill === null ? skillSet.has("out-of-scope") : skillSet.has(row.skill)));
+}
+if (requestedDifficulties.length > 0) {
+  const diffSet = new Set(requestedDifficulties);
+  selected = selected.filter((row) => diffSet.has(row.difficulty));
+}
+if (values.limit != null) {
+  const limit = Number(values.limit);
+  if (!/^\d+$/.test(values.limit) || !Number.isSafeInteger(limit) || limit < 1) {
+    throw new Error("--limit deve ser um inteiro positivo.");
+  }
+  selected = selected.slice(0, limit);
+}
 
 function checkResponse(result) {
   if (typeof result?.answer !== "string" || !result.answer
@@ -32,6 +68,7 @@ async function runComparison() {
   if (!values.adapter || !values.model || !values.output || !Number.isInteger(repetitions) || repetitions < 1 || repetitions > 20) {
     throw new Error("Informe --adapter, --model, --output e de 1 a 20 repetições.");
   }
+  if (selected.length === 0) throw new Error("Nenhum cenário corresponde aos filtros informados.");
   const adapter = await import(pathToFileURL(resolve(values.adapter)).href);
   const judge = values.judge ? await import(pathToFileURL(resolve(values.judge)).href) : null;
   const trials = [];
@@ -99,8 +136,8 @@ async function runComparison() {
   const summary = Object.fromEntries(["control", "skill"].map((mode) => {
     const runs = trials.map((pair) => pair[mode]);
     const average = (read) => {
-      const values = runs.map(read).filter((value) => value != null);
-      return values.length ? values.reduce((sum, value) => sum + Number(value), 0) / values.length : null;
+      const vals = runs.map(read).filter((value) => value != null);
+      return vals.length ? vals.reduce((sum, value) => sum + Number(value), 0) / vals.length : null;
     };
     return [mode, {
       correctRouting: average((run) => run.metrics.correctRouting), requiredSourceConsultation: average((run) => run.metrics.requiredSourceConsultation),
@@ -115,15 +152,21 @@ async function runComparison() {
       costUsd: average((run) => run.result.costUsd),
     }];
   }));
-  const report = { version: 1, model: values.model, evaluatedWithJudge: !!judge, summary, trials };
+  const deltaKeys = ["correctRouting", "requiredSourceConsultation", "legalRegimeCorrect", "citationsMateriallyCorrect", "missingFactsIdentified", "outsideScopeRecognized", "latencyMs", "inputTokens", "outputTokens"];
+  summary.delta = Object.fromEntries(deltaKeys.map((key) => [
+    key,
+    summary.skill[key] != null && summary.control[key] != null ? Number((summary.skill[key] - summary.control[key]).toFixed(4)) : null,
+  ]));
+  const report = { version: 1, model: values.model, evaluatedWithJudge: !!judge, caseCount: selected.length, repetitions, summary, trials };
   mkdirSync(dirname(values.output), { recursive: true });
   writeFileSync(values.output, JSON.stringify(report, null, 2) + "\n");
-  console.log(`${trials.length} pares registrados em ${values.output}`);
-  if (values["fail-on-critical"] && summary.skill.observedCriticalFailures > 0) process.exitCode = 1;
+  if (values["fail-on-critical"] && (summary.skill.observedCriticalFailures > 0 || summary.control.observedCriticalFailures > 0)) {
+    process.exitCode = 1;
+  }
 }
 
 if (values.list) {
-  for (const row of selected) console.log(`${row.id}\t${row.title}`);
+  console.log(selected.map((row) => `${row.id}\t${row.skill ?? "out-of-scope"}\t${row.difficulty}\t${row.title}`).join("\n"));
 } else {
   await runComparison();
 }
