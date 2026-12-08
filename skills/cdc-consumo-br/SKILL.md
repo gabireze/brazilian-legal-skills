@@ -8,6 +8,8 @@ metadata:
 
 # Direito do consumidor no Brasil
 
+Para dados sensíveis, fontes e ações externas, siga a [política de segurança](references/seguranca.md). Em conclusões jurídicas, use o [registro de fontes](references/registro-de-fontes.md) e confira a [política de evidências](references/evidencias.md).
+
 Use para conflitos e direitos de consumo B2C no Brasil. Não use como base principal para LGPD (`lgpd-privacidade-br`), moderação de conteúdo (`marco-civil-plataformas-br`), proteção infantojuvenil (`eca-digital-br`) ou auditoria técnica de código (`auditoria-produto-digital-br`).
 
 1. Identifique consumidor, fornecedor, intermediários e papel de cada um. Anote oferta, datas, forma de contratação, pagamento, descoberta do problema, contatos, resposta do fornecedor e solução desejada. Use apenas identificadores redigidos na triagem.
@@ -29,3 +31,7 @@ Use para conflitos e direitos de consumo B2C no Brasil. Não use como base princ
 | Escalonamento e prova | [Reclamação administrativa](references/checklists/reclamacao-procon-consumidor-gov.md) |
 
 Adapte apenas o modelo solicitado: [fornecedor](assets/notificacao-extrajudicial-fornecedor.md), [Procon](assets/reclamacao-procon.md) ou [Consumidor.gov.br](assets/reclamacao-consumidor-gov.md). Confirme participação da empresa e visibilidade do relato antes de orientar o uso desse portal. Separe campos públicos, anexos e informações solicitadas em ambiente autenticado. Redija o pedido sem declarar protocolo ou envio.
+
+Para preparar minutas com campos verificáveis, consulte os [modelos estruturados](assets/modelos-estruturados.md).
+
+Para reconstruir marcos de garantia, contratação e atendimento, use a [triagem temporal](references/checklists/triagem-temporal.md).

@@ -1,4 +1,4 @@
-# Agent Skills de Direito do Consumidor (CDC), LGPD, Marco Civil e ECA Digital no Brasil
+# Brazilian Legal & Compliance Skills
 
 [![Sponsored by GitAds](https://gitads.dev/v1/ad-serve?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)](https://gitads.dev/v1/ad-track?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)
 
@@ -16,10 +16,10 @@
 | Informação | Detalhe |
 |---|---|
 | Jurisdição e idioma | Brasil · português brasileiro (`pt-BR`) |
-| Versão do pacote | `2.1.0` (6 skills autônomas · 11 modelos editáveis) |
+| Versão do pacote | `2.1.0` (6 skills autônomas · 20 modelos editáveis) |
 | Revisão das referências jurídicas centrais | 30/11/2026 (ampliação de súmulas, Pix/MED, ANPD e novas skills em 01/12/2026) |
 | Formato e dependências | Pastas independentes no padrão Agent Skills (`SKILL.md`, YAML e Markdown). Node.js e Python são usados apenas para validação e empacotamento. |
-| Avaliação e compatibilidade | 30 cenários de avaliação (incluindo teste negativo fora de escopo) e matriz por cliente. [Relatório de validação](VALIDATION_REPORT.md) · [Compatibilidade](COMPATIBILITY.md) |
+| Avaliação e compatibilidade | 150 cenários de avaliação (incluindo teste negativo fora de escopo) e matriz por cliente. [Relatório de validação](VALIDATION_REPORT.md) · [Compatibilidade](COMPATIBILITY.md) |
 
 ## Qual skill usar?
 
@@ -82,7 +82,7 @@ Clone o repositório e copie **cada pasta desejada** de [`skills/`](skills/) (ma
 
 **Vindo da versão 1.x ou 2.0?** O nome `$consumidor-cdc-br` foi preservado. Substitua as pastas antigas pelas versões atuais em [`skills/`](skills/) e adicione `eca-digital-br` e `auditoria-produto-digital-br` se quiser as novas especialidades.
 
-### Gerar ZIPs localmente para Claude web e Gemini Apps
+### Gerar ZIPs localmente
 
 Além dos ZIPs publicados nas tags de release, você pode gerá-los localmente com Python 3.10+:
 
@@ -91,6 +91,8 @@ python scripts/package-skills.py
 ```
 
 São gerados seis ZIPs determinísticos para cada plataforma em `dist/skills/` (`claude-web/` com pasta raiz nomeada; `gemini-apps/` com `SKILL.md` na raiz). [Guia de compatibilidade e empacotamento](COMPATIBILITY.md)
+
+Para Agensi, execute `python scripts/package-skills.py --target agensi`. Os ZIPs e seus manifestos ficam em `dist/skills/agensi/`. [Distribuição Agensi](integrations/agensi/README.md)
 
 ## Prompts prontos para copiar
 
@@ -137,7 +139,11 @@ npm run package
 npm run check:links
 ```
 
-Use Node.js 22+ para o validador e o monitor de links oficiais, e Python 3.10+ para gerar os ZIPs. O CI valida metadados, sincronia de versão, limites de descrição, ausência de arquivos órfãos, links relativos, âncoras internas, quebras de linha `LF` e os dois formatos determinísticos de pacote, além de executar um monitoramento mensal de URLs oficiais ([check-links.yml](.github/workflows/check-links.yml)). Cada skill funciona isoladamente, sem dependência das pastas irmãs. [Matriz de compatibilidade](COMPATIBILITY.md) · [30 cenários de avaliação](evals/casos-teste.md) · [Protocolo dos testes](evals/agent-readiness-validation.md)
+Use Node.js 22+ e Python 3.10+. O CI valida arquivos gerados, schemas, referências, segurança do monitor e pacotes. O benchmark remoto usa um workflow manual. [Avaliação](EVALUATION.md) · [Compatibilidade](COMPATIBILITY.md) · [Arquitetura](ARCHITECTURE.md)
+
+O [registro de fontes](knowledge/sources/) alimenta os catálogos distribuídos. Para atualizar as cópias e os cenários, execute `npm run generate`. O [monitor](.github/workflows/check-links.yml) consulta fontes semanal ou mensalmente e registra alterações para revisão.
+
+Para importar indícios técnicos de um produto autorizado, consulte a [auditoria híbrida](audit/README.md).
 
 ## Manutenção e licenças
 
@@ -146,6 +152,8 @@ Ao reportar uma regra desatualizada, inclua o tema, a fonte oficial, a data de p
 Os arquivos técnicos, configurações e modelos em `assets/` usam a [Apache License 2.0](LICENSE). As instruções, guias, checklists, cenários e demais documentos usam a [CC BY 4.0](LICENSE-docs). Inclua os avisos e as licenças aplicáveis ao redistribuir o material.
 
 ---
+
+[English README](README.en.md) · [Contribuição](CONTRIBUTING.md) · [Segurança](SECURITY.md) · [Escopo jurídico](LEGAL_SCOPE.md) · [Governança](GOVERNANCE.md) · [Roadmap](ROADMAP.md) · [Histórico](CHANGELOG.md) · [Código de conduta](CODE_OF_CONDUCT.md)
 
 ### English summary
 

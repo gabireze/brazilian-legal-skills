@@ -57,3 +57,17 @@ A validação complementar registra as versões dos clientes, o que cada um desc
 A especificação Agent Skills orientou a estrutura das quatro pastas. Como referências de organização, foram consultados catálogos públicos e repositórios brasileiros. [Especificação Agent Skills](https://agentskills.io/specification) · [Catálogo por jurisdição](https://thomasmore.ai/skills/br/general) · [Repositório brasileiro de LGPD](https://github.com/lgpd-app/skills)
 
 O pacote também está no catálogo de skills jurídicas da TelonLabs, no perfil `gabireze`. As fontes das conclusões jurídicas desta revisão estão na tabela acima. [Perfil no diretório da TelonLabs](https://telonlabs.com/skills-directory/#publisher-gabireze)
+
+## Piloto da evolução em 07/12/2026
+
+O dataset contém 150 cenários de avaliação. Foram testados 18 ZIPs locais em três formatos e três sinais do Semgrep em uma fixture TypeScript, com exportação em JSON e SARIF. Os testes determinísticos verificaram schemas, links, isolamento, evidências e simulação HTTP.
+
+| Execução | Critério observado | Limitação |
+| --- | --- | --- |
+| Codex CLI 0.174.0-alpha.17, `gpt-6.2-sol`, casos 3 e 27 | O agente tentou consultar CDC ou ECA Digital. A leitura local foi bloqueada pelo sandbox Windows. | O tratamento não recebeu o conteúdo e esses pares não medem o efeito da skill. |
+| Mesmo cliente e modelo, caso 30 | Nenhuma das condições selecionou uma skill. Ambas responderam diretamente sobre CLT sem o encaminhamento previsto na rubrica. | Teste pontual de fronteira. |
+| Adaptador com contexto fornecido, caso 3 | Selecionou `cdc-consumo-br`, recebeu o `SKILL.md` e quatro referências e acrescentou boa-fé objetiva, relevância da contestação e Tema 929. | Rede desabilitada nas duas condições. A consulta oficial e a revisão jurídica independente ficam pendentes. |
+
+Na última coleta local, o monitor consultou 62 URLs e registrou 32 respostas com conteúdo analisável, 6 bloqueios HTTP, 20 erros de rede, um timeout e 3 páginas cujo conteúdo exige JavaScript. Nenhuma dessas consultas retornou 404 ou 410. [Workflow do monitor](.github/workflows/check-links.yml)
+
+O piloto ajuda a confirmar que a execução pareada funciona. Faltam a avaliação completa da suíte com modelos, a publicação de resultados revisados, os testes nas contas de destino e a importação na Agensi. [Metodologia](EVALUATION.md)

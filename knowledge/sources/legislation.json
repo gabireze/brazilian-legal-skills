@@ -1,0 +1,203 @@
+[
+  {
+    "id": "BR-LEI-8078-1990",
+    "type": "federal-law",
+    "jurisdiction": "BR",
+    "number": "8078",
+    "year": 1990,
+    "authority": "Congresso Nacional",
+    "title": "Código de Defesa do Consumidor",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "dos direitos do consumidor"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-LEI-10962-2004",
+    "type": "federal-law",
+    "jurisdiction": "BR",
+    "number": "10962",
+    "year": 2004,
+    "authority": "Congresso Nacional",
+    "title": "Oferta e afixação de preços",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.962.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "afixação de preços"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-LEI-14181-2021",
+    "type": "federal-law",
+    "jurisdiction": "BR",
+    "number": "14181",
+    "year": 2021,
+    "authority": "Congresso Nacional",
+    "title": "Prevenção e tratamento do superendividamento",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "superendividamento"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-LEI-12965-2014",
+    "type": "federal-law",
+    "jurisdiction": "BR",
+    "number": "12965",
+    "year": 2014,
+    "authority": "Congresso Nacional",
+    "title": "Marco Civil da Internet",
+    "topics": [
+      "mci"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "uso da internet no brasil"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-LEI-13709-2018",
+    "type": "federal-law",
+    "jurisdiction": "BR",
+    "number": "13709",
+    "year": 2018,
+    "authority": "Congresso Nacional",
+    "title": "Lei Geral de Proteção de Dados Pessoais",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "lei geral de proteção de dados"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-LEI-15211-2025",
+    "type": "federal-law",
+    "jurisdiction": "BR",
+    "number": "15211",
+    "year": 2025,
+    "authority": "Congresso Nacional",
+    "title": "ECA Digital",
+    "topics": [
+      "eca"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "proteção de crianças e adolescentes"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-LEI-15352-2026",
+    "type": "federal-law",
+    "jurisdiction": "BR",
+    "number": "15352",
+    "year": 2026,
+    "authority": "Congresso Nacional",
+    "title": "Lei de transformação da ANPD",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15352.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  }
+]

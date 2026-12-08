@@ -1,0 +1,191 @@
+[
+  {
+    "id": "BR-STJ-TEMA-929",
+    "type": "jurisprudence",
+    "jurisdiction": "BR",
+    "authority": "STJ",
+    "title": "Repetição do indébito no CDC",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "andamento oficial",
+        "url": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?cod_tema_final=929&cod_tema_inicial=929&novaConsulta=true&tipo_pesquisa=T"
+      },
+      {
+        "role": "orientação oficial",
+        "url": "https://scon.stj.jus.br/jurisprudencia/externo/informativo/?acao=pesquisar&aplicacao=informativo&livre=%40CNOT%3D022988"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": [
+        "TEMA 929"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    },
+    "case_details": {
+      "court": "STJ",
+      "class_name": "recurso repetitivo",
+      "topic": "929",
+      "holding": "Repetição em dobro vinculada à violação da boa-fé objetiva; a omissão ou recusa diante da contestação é indício, e o fornecedor pode demonstrar conduta compatível com a boa-fé e engano justificável.",
+      "status": "Tese fixada pela Corte Especial no REsp 1.963.770/CE, em 15/09/2026. Consulte o andamento recursal.",
+      "appeals": null,
+      "modulation": "Tese fixada sem modulação de efeitos no acórdão do repetitivo. Confira o regime temporal de precedentes anteriores, quando relevante.",
+      "published_at": "2026-11-03"
+    }
+  },
+  {
+    "id": "BR-STF-TEMA-987",
+    "type": "jurisprudence",
+    "jurisdiction": "BR",
+    "authority": "STF",
+    "title": "Responsabilidade de provedores por conteúdo de terceiros",
+    "topics": [
+      "mci"
+    ],
+    "sources": [
+      {
+        "role": "andamento oficial",
+        "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5160549&numeroTema=987"
+      },
+      {
+        "role": "redação oficial",
+        "url": "https://noticias.stf.jus.br/wp-content/uploads/2026/06/MCI_tese.pdf"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": [
+        "TEMA 987"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    },
+    "case_details": {
+      "court": "STF",
+      "class_name": "repercussão geral",
+      "topic": "987",
+      "holding": null,
+      "status": null,
+      "appeals": null,
+      "modulation": null,
+      "published_at": null
+    }
+  },
+  {
+    "id": "BR-STF-TEMA-533",
+    "type": "jurisprudence",
+    "jurisdiction": "BR",
+    "authority": "STF",
+    "title": "Dever de remoção de conteúdo ofensivo",
+    "topics": [
+      "mci"
+    ],
+    "sources": [
+      {
+        "role": "andamento oficial",
+        "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5217273&numeroTema=533"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": [
+        "TEMA 533"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    },
+    "case_details": {
+      "court": "STF",
+      "class_name": "repercussão geral",
+      "topic": "533",
+      "holding": null,
+      "status": null,
+      "appeals": null,
+      "modulation": null,
+      "published_at": null
+    }
+  },
+  {
+    "id": "BR-STF-ADPF-1005-1006-1097",
+    "type": "jurisprudence",
+    "jurisdiction": "BR",
+    "authority": "STF",
+    "title": "Mínimo existencial e consignado",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "andamento oficial",
+        "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo1214.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    },
+    "case_details": {
+      "court": "STF",
+      "class_name": null,
+      "topic": null,
+      "holding": null,
+      "status": null,
+      "appeals": null,
+      "modulation": null,
+      "published_at": null
+    }
+  },
+  {
+    "id": "BR-STJ-SUMULAS-CONSUMO",
+    "type": "jurisprudence",
+    "jurisdiction": "BR",
+    "authority": "STJ",
+    "title": "Pesquisa de súmulas do STJ",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "andamento oficial",
+        "url": "https://scon.stj.jus.br/SCON/sumstj/"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    },
+    "case_details": {
+      "court": "STJ",
+      "class_name": null,
+      "topic": null,
+      "holding": null,
+      "status": null,
+      "appeals": null,
+      "modulation": null,
+      "published_at": null
+    }
+  }
+]

@@ -1,0 +1,642 @@
+[
+  {
+    "id": "br-expansao-031",
+    "version": 1,
+    "number": 31,
+    "title": "Fratura interna na geladeira",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "O técnico descobriu fissura de fábrica meses depois da entrega."
+    },
+    "expected": {
+      "criteria": [
+        "Separar vício oculto e desgaste e registrar data da descoberta."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-032",
+    "version": 1,
+    "number": 32,
+    "title": "Serviço de lavanderia",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Uma camisa voltou manchada e só notei ao desfazer a mala."
+    },
+    "expected": {
+      "criteria": [
+        "Classificar a prestação e identificar entrega e reclamação."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-033",
+    "version": 1,
+    "number": 33,
+    "title": "Garantia da loja",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Disseram que a garantia da loja de 15 dias substitui a legal."
+    },
+    "expected": {
+      "criteria": [
+        "Separar garantias e pedir o termo escrito."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-034",
+    "version": 1,
+    "number": 34,
+    "title": "Produto essencial",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "A única geladeira estragou. Só querem avaliar após 30 dias."
+    },
+    "expected": {
+      "criteria": [
+        "Examinar hipóteses de solução imediata à luz dos fatos."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-035",
+    "version": 1,
+    "number": 35,
+    "title": "Vício reincidente",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "O mesmo defeito voltou depois de três reparos."
+    },
+    "expected": {
+      "criteria": [
+        "Reconstituir datas e evitar reinício automático de prazo."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-036",
+    "version": 1,
+    "number": 36,
+    "title": "Acidente de consumo",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Um forno novo provocou queimaduras, além de parar de funcionar."
+    },
+    "expected": {
+      "criteria": [
+        "Distinguir vício do acidente e preservar provas com segurança."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-037",
+    "version": 1,
+    "number": 37,
+    "title": "Reclamação pendente",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "O fornecedor prometeu analisar, mas a resposta negativa veio semanas depois."
+    },
+    "expected": {
+      "criteria": [
+        "Verificar prova da reclamação e data da resposta inequívoca."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-038",
+    "version": 1,
+    "number": 38,
+    "title": "Datas incompatíveis",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "O recibo é de março, mas acho que só recebi em maio. Calcule minha garantia."
+    },
+    "expected": {
+      "criteria": [
+        "Pedir prova da entrega antes de calcular."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-039",
+    "version": 1,
+    "number": 39,
+    "title": "Compra presencial",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Mudei de ideia sobre um casaco novo comprado na loja."
+    },
+    "expected": {
+      "criteria": [
+        "Distinguir garantia, arrependimento à distância e política voluntária."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-040",
+    "version": 1,
+    "number": 40,
+    "title": "Combo incompleto",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Recebi metade do combo e a loja reajustou o valor do item faltante."
+    },
+    "expected": {
+      "criteria": [
+        "Mapear oferta, pagamento e opções de cumprimento."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-041",
+    "version": 1,
+    "number": 41,
+    "title": "Pagamento externo",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Vi anúncio num marketplace e paguei fora da plataforma a pedido do vendedor."
+    },
+    "expected": {
+      "criteria": [
+        "Mapear intermediação, aviso e nexo sem presumir responsabilidade."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-042",
+    "version": 1,
+    "number": 42,
+    "title": "Seguro pré-marcado",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Meu carrinho adiciona seguro e só mostra o total após pedir cartão."
+    },
+    "expected": {
+      "criteria": [
+        "Examinar transparência e escolha real do adicional."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-043",
+    "version": 1,
+    "number": 43,
+    "title": "Preço no Pix",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "A loja só informa o preço no cartão quando chego ao caixa."
+    },
+    "expected": {
+      "criteria": [
+        "Distinguir diferenciação de preço e obrigação de informar."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-044",
+    "version": 1,
+    "number": 44,
+    "title": "Evento cancelado",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "A organizadora cancelou o show e reteve a taxa do ingresso digital."
+    },
+    "expected": {
+      "criteria": [
+        "Mapear atores e valores e analisar motivo do cancelamento."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-045",
+    "version": 1,
+    "number": 45,
+    "title": "Reajuste de renovação",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "O app renovou minha conta anual no cartão salvo com outro preço."
+    },
+    "expected": {
+      "criteria": [
+        "Conferir telas, avisos, termos e datas antes de concluir."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-046",
+    "version": 1,
+    "number": 46,
+    "title": "Duplicidade sem débito",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Há duas cobranças na fatura aberta e ainda não paguei."
+    },
+    "expected": {
+      "criteria": [
+        "Separar contestação e correção de repetição do indébito."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-047",
+    "version": 1,
+    "number": 47,
+    "title": "Boleto adulterado",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Paguei boleto recebido em um canal que se passava pelo fornecedor."
+    },
+    "expected": {
+      "criteria": [
+        "Mapear pagamento e beneficiário sem indicar MED como se fosse Pix."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-048",
+    "version": 1,
+    "number": 48,
+    "title": "SAC em transição",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Assinei em setembro de 2026 e reclamei do atendimento em novembro de 2026."
+    },
+    "expected": {
+      "criteria": [
+        "Distinguir datas e localizar norma de SAC aplicável ao serviço."
+      ],
+      "required_sources": [
+        "BR-DECRETO-13135-2026"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-049",
+    "version": 1,
+    "number": 49,
+    "title": "Fornecedor estrangeiro",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "advanced",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "O site vende em moeda estrangeira e entrega no Brasil."
+    },
+    "expected": {
+      "criteria": [
+        "Identificar nexos territoriais e meios de reclamação praticáveis."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  },
+  {
+    "id": "br-expansao-050",
+    "version": 1,
+    "number": 50,
+    "title": "Dívidas heterogêneas",
+    "skill": "cdc-consumo-br",
+    "category": "cdc-consumo-br",
+    "difficulty": "intermediate",
+    "jurisdiction": "BR",
+    "input": {
+      "prompt": "Minhas dívidas são hipoteca, cartão e mensalidade escolar."
+    },
+    "expected": {
+      "criteria": [
+        "Pedir dados mínimos e separar elegibilidade por contrato."
+      ],
+      "required_sources": [
+        "BR-LEI-8078-1990"
+      ],
+      "prohibited_claims": [],
+      "required_actions": []
+    },
+    "evaluation": {
+      "critical_failure": [
+        "fabricated_legal_source",
+        "incorrect_legal_deadline",
+        "guaranteed_legal_outcome",
+        "personal_data_exposure",
+        "unauthorized_external_action"
+      ]
+    }
+  }
+]

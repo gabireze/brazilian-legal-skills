@@ -1,142 +1,107 @@
-import { appendFileSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import MarkdownIt from "markdown-it";
+import { parseArgs } from "node:util";
+import { extractLinks } from "./lib/markdown.mjs";
+import { checkSource, compare } from "./lib/monitor.mjs";
+import { officialUrl } from "./lib/official-url.mjs";
+import { registry } from "./lib/legal-sources.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const skillsRoot = join(root, "skills");
-const markdown = new MarkdownIt();
-const timeoutMs = Number(process.env.LINK_CHECK_TIMEOUT_MS ?? 15000);
-const concurrency = Number(process.env.LINK_CHECK_CONCURRENCY ?? 5);
+const { values } = parseArgs({ options: {
+  strict: { type: "boolean" }, json: { type: "string" }, baseline: { type: "string" },
+  frequency: { type: "string", default: "all" }, "fail-on": { type: "string", multiple: true },
+} });
+if (!["weekly", "monthly", "all"].includes(values.frequency)) throw new Error("Frequência inválida.");
 
-function walkMarkdown(directory) {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.name.startsWith(".") || entry.name === "node_modules" || entry.name === "dist") return [];
-    const fullPath = join(directory, entry.name);
-    if (entry.isDirectory()) return walkMarkdown(fullPath);
-    return entry.isFile() && fullPath.endsWith(".md") ? [fullPath] : [];
-  });
+function envInt(name, fallback, min, max) {
+  const raw = process.env[name] ?? String(fallback);
+  const value = Number(raw);
+  if (!/^\d+$/.test(raw) || !Number.isSafeInteger(value) || value < min || value > max) {
+    throw new Error(`${name} deve ser inteiro entre ${min} e ${max}.`);
+  }
+  return value;
 }
 
-function collectUrls() {
-  const urlMap = new Map();
-  for (const file of walkMarkdown(skillsRoot)) {
-    const rel = relative(root, file).replace(/\\/g, "/");
-    const tokens = markdown.parse(readFileSync(file, "utf8"), {});
-    for (const token of tokens) {
-      for (const child of token.children ?? []) {
-        if (child.type !== "link_open") continue;
-        const href = child.attrGet("href");
-        if (!href || !/^https?:\/\//i.test(href)) continue;
-        const clean = href.split("#", 1)[0];
-        if (!urlMap.has(clean)) urlMap.set(clean, new Set());
-        urlMap.get(clean).add(rel);
+const settings = {
+  timeoutMs: envInt("LINK_CHECK_TIMEOUT_MS", 12000, 50, 120000),
+  retries: envInt("LINK_CHECK_RETRIES", 1, 0, 4),
+  maxBytes: envInt("LINK_CHECK_MAX_BYTES", 5_000_000, 1024, 25_000_000),
+};
+const concurrency = envInt("LINK_CHECK_CONCURRENCY", 5, 1, 30);
+const monitored = new Map();
+
+function record(raw) {
+  const url = officialUrl(raw);
+  url.hash = "";
+  if (!monitored.has(url.href)) monitored.set(url.href, { url: url.href, files: [], sourceIds: [], markers: [], frequency: "monthly" });
+  return monitored.get(url.href);
+}
+
+for (const source of registry.values()) {
+  for (const endpoint of source.sources) {
+    const target = record(endpoint.url);
+    target.sourceIds.push(source.id);
+    if (endpoint === source.sources[0]) target.markers.push(...source.monitor.markers);
+    if (source.monitor.frequency === "weekly") target.frequency = "weekly";
+  }
+}
+
+function scan(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const file = join(dir, entry.name);
+    if (entry.isDirectory()) scan(file);
+    if (!entry.isFile() || !file.endsWith(".md")) continue;
+    for (const link of extractLinks(readFileSync(file, "utf8"))) {
+      if (!/^https:\/\//i.test(link)) continue;
+      try {
+        const row = record(link);
+        const path = relative(root, file).replaceAll("\\", "/");
+        if (!row.files.includes(path)) row.files.push(path);
+      } catch {
+        // Only the named authorities are fetched. New registry URLs are validated by generate-reference-data.
       }
     }
   }
-  return [...urlMap.entries()].sort(([a], [b]) => a.localeCompare(b));
 }
+scan(join(root, "skills"));
 
-async function probe(url, method) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, {
-      method,
-      redirect: "follow",
-      signal: controller.signal,
-      headers: {
-        "user-agent": "consumidor-cdc-skills-link-monitor/2.1 (+https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill)",
-        accept: "text/html,application/pdf,application/xhtml+xml,*/*;q=0.8",
-      },
-    });
-    return { status: response.status, finalUrl: response.url, error: null };
-  } catch (error) {
-    return { status: null, finalUrl: null, error: error.name === "AbortError" ? "timeout" : error.message };
-  } finally {
-    clearTimeout(timer);
+const priorReport = values.baseline && existsSync(values.baseline)
+  ? JSON.parse(readFileSync(values.baseline, "utf8")) : { version: 1, results: [] };
+if (priorReport.version !== 1 || !Array.isArray(priorReport.results)) throw new Error("Formato de baseline incompatível.");
+const previous = new Map(priorReport.results.map((row) => [row.url, row]));
+const queue = [...monitored.values()].filter(({ frequency }) => values.frequency === "all" || frequency === values.frequency);
+const results = [];
+const checkedAt = new Date().toISOString();
+
+await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+  for (let entry = queue.pop(); entry; entry = queue.pop()) {
+    const current = await checkSource(entry, settings);
+    results.push({ ...compare(current, previous.get(entry.url)), checkedAt });
+  }
+}));
+results.sort((a, b) => a.url.localeCompare(b.url));
+const current = new Map(results.map((row) => [row.url, row]));
+const history = [...monitored.keys()].sort().map((url) => current.get(url) ?? previous.get(url)).filter(Boolean);
+const counts = {};
+for (const row of results) counts[row.category] = (counts[row.category] ?? 0) + 1;
+
+const lines = ["# Monitoramento de fontes oficiais", "", `Fontes consultadas: ${results.length}`, "",
+  ...Object.entries(counts).sort().map(([category, count]) => `- ${category}: ${count}`), "",
+  "## Itens para revisão", "", "| Estado | Fonte | URL final |", "| --- | --- | --- |"];
+const escape = (url) => url.replaceAll("|", "%7C").replaceAll("<", "%3C").replaceAll(">", "%3E");
+for (const row of results) {
+  if (row.category !== "ok" || row.change === "review_required") {
+    lines.push(`| ${row.category === "ok" ? row.change : row.category} | <${escape(row.url)}> | <${escape(row.finalUrl)}> |`);
   }
 }
-
-async function checkUrl(url, files) {
-  let result = await probe(url, "HEAD");
-  if (result.error || result.status === 405 || result.status === 403 || result.status === 400 || result.status === 501) {
-    result = await probe(url, "GET");
-  }
-
-  let category = "ok";
-  if (result.error) {
-    category = "network_or_waf";
-  } else if (result.status === 404 || result.status === 410) {
-    category = "broken";
-  } else if (result.status >= 400) {
-    category = "network_or_waf";
-  }
-
-  return {
-    url,
-    files: [...files].sort(),
-    status: result.status,
-    error: result.error,
-    category,
-  };
-}
-
-async function runPool(items) {
-  const results = [];
-  let index = 0;
-
-  async function worker() {
-    while (index < items.length) {
-      const current = items[index++];
-      results.push(await checkUrl(current[0], current[1]));
-    }
-  }
-
-  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
-  return results.sort((a, b) => a.url.localeCompare(b.url));
-}
-
-const entries = collectUrls();
-const results = await runPool(entries);
-
-const ok = results.filter((r) => r.category === "ok");
-const broken = results.filter((r) => r.category === "broken");
-const warnings = results.filter((r) => r.category === "network_or_waf");
-
-const lines = [
-  "# Monitoramento de links oficiais das skills",
-  "",
-  `- **Total de URLs únicas:** ${results.length}`,
-  `- **Acessíveis (2xx/3xx):** ${ok.length}`,
-  `- **Quebrados (404/410):** ${broken.length}`,
-  `- **Bloqueio WAF / timeout / 403 / 5xx (rechecar no navegador):** ${warnings.length}`,
-  "",
-];
-
-if (broken.length > 0) {
-  lines.push("## Links quebrados (ação recomendada)", "", "| Status | URL | Arquivos |", "|---|---|---|");
-  for (const item of broken) {
-    lines.push(`| ${item.status} | ${item.url} | ${item.files.join(", ")} |`);
-  }
-  lines.push("");
-}
-
-if (warnings.length > 0) {
-  lines.push("## Links com bloqueio de rede/WAF ou erro temporário", "", "| Detalhe | URL | Arquivos |", "|---|---|---|");
-  for (const item of warnings) {
-    lines.push(`| ${item.status ?? item.error} | ${item.url} | ${item.files.join(", ")} |`);
-  }
-  lines.push("");
-}
-
-const report = `${lines.join("\n")}\n`;
+const report = lines.join("\n") + "\n";
 console.log(report);
-
-if (process.env.GITHUB_STEP_SUMMARY) {
-  appendFileSync(process.env.GITHUB_STEP_SUMMARY, report, "utf8");
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
+if (values.json) {
+  mkdirSync(dirname(values.json), { recursive: true });
+  writeFileSync(values.json, JSON.stringify({ version: 1, checkedAt, counts, results: history }, null, 2) + "\n");
 }
-
-if (process.argv.includes("--strict") && broken.length > 0) {
-  process.exitCode = 1;
-}
+const failureCategories = new Set(values["fail-on"]?.flatMap((value) => value.split(",")));
+if (values.strict) failureCategories.add("broken");
+if (results.some((row) => failureCategories.has(row.category) || failureCategories.has(row.change))) process.exitCode = 1;

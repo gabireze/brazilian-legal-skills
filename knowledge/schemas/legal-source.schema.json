@@ -1,0 +1,215 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "jurisdiction",
+    "authority",
+    "title",
+    "topics",
+    "sources",
+    "monitor",
+    "verification"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^BR-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+    },
+    "type": {
+      "enum": [
+        "federal-law",
+        "decree",
+        "regulation",
+        "jurisprudence",
+        "administrative-channel",
+        "guidance"
+      ]
+    },
+    "jurisdiction": {
+      "const": "BR"
+    },
+    "number": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1800
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "role": {
+            "enum": [
+              "texto oficial",
+              "andamento oficial",
+              "redação oficial",
+              "orientação oficial",
+              "canal oficial"
+            ]
+          }
+        }
+      }
+    },
+    "monitor": {
+      "type": "object",
+      "required": [
+        "frequency",
+        "markers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "frequency": {
+          "enum": [
+            "weekly",
+            "monthly"
+          ]
+        },
+        "markers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "status",
+        "last_reviewed_at",
+        "content_hash"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "reviewed"
+          ]
+        },
+        "last_reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "content_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "case_details": {
+      "type": "object",
+      "required": [
+        "court",
+        "class_name",
+        "topic",
+        "holding",
+        "status",
+        "appeals",
+        "modulation",
+        "published_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "court": {
+          "type": "string"
+        },
+        "class_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topic": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "holding": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "appeals": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modulation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "type": {
+        "const": "jurisprudence"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "case_details"
+    ],
+    "properties": {
+      "case_details": {}
+    }
+  }
+}

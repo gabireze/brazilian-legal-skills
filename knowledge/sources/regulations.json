@@ -1,0 +1,458 @@
+[
+  {
+    "id": "BR-DECRETO-7962-2013",
+    "type": "decree",
+    "jurisdiction": "BR",
+    "number": "7962",
+    "year": 2013,
+    "authority": "Presidência da República",
+    "title": "Comércio eletrônico",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "comércio eletrônico"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-DECRETO-5903-2006",
+    "type": "decree",
+    "jurisdiction": "BR",
+    "number": "5903",
+    "year": 2006,
+    "authority": "Presidência da República",
+    "title": "Informação de preços",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5903.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "preços"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-DECRETO-11150-2022",
+    "type": "decree",
+    "jurisdiction": "BR",
+    "number": "11150",
+    "year": 2022,
+    "authority": "Presidência da República",
+    "title": "Regulamentação do mínimo existencial",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11150.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "mínimo existencial"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-DECRETO-11034-2022",
+    "type": "decree",
+    "jurisdiction": "BR",
+    "number": "11034",
+    "year": 2022,
+    "authority": "Presidência da República",
+    "title": "SAC (histórico no acervo)",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11034.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "serviço de atendimento"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-DECRETO-13135-2026",
+    "type": "decree",
+    "jurisdiction": "BR",
+    "number": "13135",
+    "year": 2026,
+    "authority": "Presidência da República",
+    "title": "Serviço de Atendimento ao Consumidor",
+    "topics": [
+      "cdc"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://bibliotecadigital.mj.gov.br/bitstream/1/17722/1/DEC_PR_2026_13135.html"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": [
+        "serviço de atendimento"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-DECRETO-8771-2016",
+    "type": "decree",
+    "jurisdiction": "BR",
+    "number": "8771",
+    "year": 2016,
+    "authority": "Presidência da República",
+    "title": "Regulamentação do Marco Civil",
+    "topics": [
+      "mci"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8771.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "internet"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-DECRETO-12975-2026",
+    "type": "decree",
+    "jurisdiction": "BR",
+    "number": "12975",
+    "year": 2026,
+    "authority": "Presidência da República",
+    "title": "Regulamentação sobre provedores de aplicações",
+    "topics": [
+      "mci"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12975.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": [
+        "provedores"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-DECRETO-12976-2026",
+    "type": "decree",
+    "jurisdiction": "BR",
+    "number": "12976",
+    "year": 2026,
+    "authority": "Presidência da República",
+    "title": "Proteção de mulheres e enfrentamento da violência em ambiente digital",
+    "topics": [
+      "mci"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12976.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": [
+        "violência contra mulheres"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-DECRETO-12880-2026",
+    "type": "decree",
+    "jurisdiction": "BR",
+    "number": "12880",
+    "year": 2026,
+    "authority": "Presidência da República",
+    "title": "Regulamentação do ECA Digital",
+    "topics": [
+      "eca"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": [
+        "crianças e adolescentes"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-RES-15-2024",
+    "type": "regulation",
+    "jurisdiction": "BR",
+    "number": "15",
+    "year": 2024,
+    "authority": "ANPD",
+    "title": "Comunicação de incidente de segurança",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://bibliotecadigital.mj.gov.br/bitstream/1/12879/2/RES_ANPD_2024_15.html"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": [
+        "incidente de segurança"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-RES-19-2024",
+    "type": "regulation",
+    "jurisdiction": "BR",
+    "number": "19",
+    "year": 2024,
+    "authority": "ANPD",
+    "title": "Transferência internacional de dados",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": [
+        "transferência internacional"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-RES-32-2026",
+    "type": "regulation",
+    "jurisdiction": "BR",
+    "number": "32",
+    "year": 2026,
+    "authority": "ANPD",
+    "title": "Adequação para transferências internacionais Brasil–UE",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://bibliotecadigital.mj.gov.br/bitstream/1/16638/2/RES_ANPD_2026_32.pdf"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-RES-2-2022",
+    "type": "regulation",
+    "jurisdiction": "BR",
+    "number": "2",
+    "year": 2022,
+    "authority": "ANPD",
+    "title": "Agentes de tratamento de pequeno porte",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-2-de-27-de-janeiro-de-2022"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": [
+        "agentes de tratamento de pequeno porte"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-RES-18-2024",
+    "type": "regulation",
+    "jurisdiction": "BR",
+    "number": "18",
+    "year": 2024,
+    "authority": "ANPD",
+    "title": "Atuação do encarregado",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "redação oficial",
+        "url": "https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/processo_integra_-resolucao_cd_anpd_no_18_2024.pdf#page=1228"
+      }
+    ],
+    "monitor": {
+      "frequency": "weekly",
+      "markers": []
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-ENUNCIADO-1-2023",
+    "type": "guidance",
+    "jurisdiction": "BR",
+    "authority": "ANPD",
+    "title": "Tratamento de dados de crianças e adolescentes",
+    "topics": [
+      "eca"
+    ],
+    "sources": [
+      {
+        "role": "texto oficial",
+        "url": "https://bibliotecadigital.mj.gov.br/bitstream/1/10215/2/Enunciado_ANPD_2023_1.html"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "crianças e adolescentes"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-GUIA-COOKIES",
+    "type": "guidance",
+    "jurisdiction": "BR",
+    "authority": "ANPD",
+    "title": "Guia de cookies e proteção de dados",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "orientação oficial",
+        "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "cookies"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  }
+]

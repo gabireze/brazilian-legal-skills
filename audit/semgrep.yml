@@ -1,0 +1,26 @@
+rules:
+  - id: LGPD-001
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Possível dado pessoal enviado a logs.
+    pattern-either:
+      - pattern: 'console.log(..., $OBJ.cpf, ...)'
+      - pattern: 'console.error(..., $OBJ.email, ...)'
+      - pattern: 'console.log(..., $OBJ.email, ...)'
+      - pattern: '$LOGGER.info(..., { ..., cpf: $VALUE, ... }, ...)'
+      - pattern: '$LOGGER.error(..., { ..., email: $VALUE, ... }, ...)'
+      - pattern: 'Sentry.setUser({ ..., email: $VALUE, ... })'
+  - id: LGPD-002
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Chamada de rastreamento; confirme o estado de escolha em execução.
+    pattern-either:
+      - pattern: 'fbq("init", ...)'
+      - pattern: 'gtag("config", ...)'
+  - id: ECA-002
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Idade possivelmente encaminhada a rastreamento; confirme o público e a origem.
+    pattern-either:
+      - pattern: 'analytics.identify(..., { ..., age: $AGE, ... }, ...)'
+      - pattern: 'analytics.track(..., { ..., age: $AGE, ... }, ...)'

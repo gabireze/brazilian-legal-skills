@@ -1,0 +1,40 @@
+{
+  "title": "Reclamação ao fornecedor",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "supplier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "purchase_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "problem_description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "requested_resolution": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 50
+    }
+  },
+  "required": [
+    "supplier",
+    "problem_description",
+    "requested_resolution"
+  ]
+}

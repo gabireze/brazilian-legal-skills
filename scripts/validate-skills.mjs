@@ -1,14 +1,15 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import MarkdownIt from "markdown-it";
+import { parseArgs } from "node:util";
+import { extractLinks, headings, localTarget } from "./lib/markdown.mjs";
 import { parseDocument } from "yaml";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const skillsRoot = join(root, "skills");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const markdown = new MarkdownIt();
-markdown.validateLink = () => true;
+const { values } = parseArgs({ options: { json: { type: "boolean" }, package: { type: "string" } } });
+const context = {};
 const failures = [];
 let localLinks = 0;
 let checkedAnchors = 0;
@@ -52,79 +53,27 @@ function containedIn(directory, path) {
   return remainder !== ".." && !remainder.startsWith(`..${sep}`) && !isAbsolute(remainder);
 }
 
-function slugifyHeading(text) {
-  return text
-    .trim()
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
-    .replace(/\s+/g, "-");
-}
-
 function getHeadingSlugs(file) {
-  if (headingCache.has(file)) return headingCache.get(file);
-  const text = readFileSync(file, "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "");
-  const tokens = markdown.parse(text, {});
-  const counts = new Map();
-  const slugs = new Set();
-
-  for (let i = 0; i < tokens.length; i++) {
-    if (tokens[i].type === "heading_open" && tokens[i + 1]?.type === "inline") {
-      const base = slugifyHeading(tokens[i + 1].content);
-      const count = counts.get(base) ?? 0;
-      counts.set(base, count + 1);
-      slugs.add(count === 0 ? base : `${base}-${count}`);
-    }
-  }
-  headingCache.set(file, slugs);
-  return slugs;
-}
-
-function extractRelativeLinks(text) {
-  const targets = [];
-  for (const token of markdown.parse(text, {})) {
-    for (const child of token.children ?? []) {
-      const attribute = child.type === "image" ? "src" : child.type === "link_open" ? "href" : null;
-      if (attribute === null) continue;
-      const target = child.attrGet(attribute);
-      if (target) targets.push(target);
-    }
-  }
-  return targets;
+  if (!headingCache.has(file)) headingCache.set(file, headings(readFileSync(file, "utf8")));
+  return headingCache.get(file);
 }
 
 function checkLinks(file, text, scope) {
-  for (const target of extractRelativeLinks(text)) {
-    if (/^(https?:|mailto:)/i.test(target)) continue;
-
-    if (target.startsWith("#")) {
-      const anchor = decodeURIComponent(target.slice(1)).toLowerCase();
-      checkedAnchors++;
-      if (!getHeadingSlugs(file).has(anchor)) {
-        fail(file, `âncora interna inexistente: ${target}`);
+  for (const target of extractLinks(text)) {
+    try {
+      const link = localTarget(target);
+      if (!link) continue;
+      const path = link.path ? resolve(dirname(file), link.path) : file;
+      if (link.path) localLinks++;
+      if (!containedIn(scope, path)) throw new Error("link sai da pasta distribuída");
+      if (!existsSync(path)) throw new Error("destino inexistente");
+      if (!containedIn(realpathSync(scope), realpathSync(path))) throw new Error("destino real fora da pasta distribuída");
+      if (link.anchor && path.endsWith(".md") && statSync(path).isFile()) {
+        checkedAnchors++;
+        if (!getHeadingSlugs(path).has(link.anchor)) throw new Error("âncora inexistente");
       }
-      continue;
-    }
-
-    if (/^(\w+:|[/\\])/.test(target)) {
-      fail(file, `destino precisa ser relativo ou web: ${target}`);
-      continue;
-    }
-
-    const [rawPath, rawFragment] = target.split("#", 2);
-    const cleanPath = decodeURIComponent(rawPath.split("?", 1)[0]);
-    const path = resolve(dirname(file), cleanPath);
-    localLinks++;
-
-    if (!containedIn(scope, path)) {
-      fail(file, `link sai da pasta distribuída: ${target}`);
-    } else if (!existsSync(path)) {
-      fail(file, `destino inexistente: ${target}`);
-    } else if (rawFragment && path.endsWith(".md")) {
-      const anchor = decodeURIComponent(rawFragment).toLowerCase();
-      checkedAnchors++;
-      if (!getHeadingSlugs(path).has(anchor)) {
-        fail(file, `âncora inexistente em destino relativo: ${target}`);
-      }
+    } catch (error) {
+      fail(file, `${error.message}: ${target}`);
     }
   }
 }
@@ -139,11 +88,16 @@ function checkReachability(directory) {
     if (visited.has(current) || !existsSync(current)) continue;
     visited.add(current);
 
-    for (const target of extractRelativeLinks(readFileSync(current, "utf8"))) {
-      if (!target || target.startsWith("#") || /^(https?:|mailto:|\w+:|[/\\])/i.test(target)) continue;
-      const resolved = resolve(dirname(current), decodeURIComponent(target.split(/[?#]/, 1)[0]));
-      if (containedIn(directory, resolved) && resolved.endsWith(".md") && !visited.has(resolved)) {
-        queue.push(resolved);
+    for (const target of extractLinks(readFileSync(current, "utf8"))) {
+      try {
+        const link = localTarget(target);
+        if (!link?.path) continue;
+        const resolved = resolve(dirname(current), link.path);
+        if (containedIn(directory, resolved) && resolved.endsWith(".md") && existsSync(resolved)
+          && containedIn(realpathSync(directory), realpathSync(resolved)) && statSync(resolved).isFile()
+          && !visited.has(resolved)) queue.push(resolved);
+      } catch {
+        // checkLinks reports malformed destinations with the source path.
       }
     }
   }
@@ -181,6 +135,16 @@ function validateSkill(directory) {
   if (typeof fields.description !== "string" || !fields.description.trim() || [...fields.description].length > portableDescriptionLimit) {
     fail(path, `description precisa ter conteúdo e até ${portableDescriptionLimit} caracteres para upload no Claude web`);
   }
+  for (const field of ["license", "compatibility", "allowed-tools"]) {
+    if (Object.hasOwn(fields, field) && (typeof fields[field] !== "string" || !fields[field].trim())) {
+      fail(path, `${field} deve ser texto não vazio`);
+    }
+  }
+  if (fields.compatibility?.length > 500) fail(path, "compatibility excede 500 caracteres");
+  if (Object.hasOwn(fields, "metadata") && (!fields.metadata || typeof fields.metadata !== "object" ||
+    Array.isArray(fields.metadata) || Object.values(fields.metadata).some((value) => typeof value !== "string"))) {
+    fail(path, "metadata deve ser um mapa de valores de texto");
+  }
   if (fields.metadata?.version !== pkg.version) {
     fail(path, `metadata.version (${fields.metadata?.version ?? "ausente"}) diverge de package.json (${pkg.version})`);
   }
@@ -208,17 +172,44 @@ function validateSkill(directory) {
   checkReachability(directory);
 }
 
+function checkTree(directory, top = true) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isSymbolicLink()) {
+      fail(path, "symlink não permitido");
+    } else if (entry.isDirectory() && (!top || ["references", "assets", "agents"].includes(entry.name))) {
+      checkTree(path, false);
+    } else if (!(entry.isFile() && (top ? entry.name === "SKILL.md" : /\.(md|json|ya?ml|txt)$/.test(entry.name)))) {
+      fail(path, "entrada inesperada na skill");
+    }
+  }
+}
+
 const directories = readdirSync(skillsRoot, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => join(skillsRoot, entry.name));
 if (directories.length === 0) fail(skillsRoot, "nenhuma skill encontrada");
-for (const directory of directories) validateSkill(directory);
+if (values.package) {
+  const scope = resolve(values.package);
+  for (const file of walk(scope)) checkLinks(file, readFileSync(file, "utf8"), scope);
+  checkReachability(scope);
+} else {
+  for (const entry of readdirSync(skillsRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) fail(join(skillsRoot, entry.name), "pasta regular de skill esperada");
+  }
+  for (const directory of directories) {
+    checkTree(directory);
+    if (failures.length === 0) validateSkill(directory);
+  }
 
 for (const file of walk(root)) {
   const text = readFileSync(file, "utf8");
   if (text.includes("\r\n")) fail(file, "quebra de linha CRLF encontrada; use LF");
   const skill = directories.find((directory) => containedIn(directory, file));
   checkLinks(file, text, skill ?? root);
+  if (skill) context[relative(root, file).replaceAll("\\", "/")] = {
+    bytes: Buffer.byteLength(text), estimatedTokens: Math.ceil(Buffer.byteLength(text) / 4),
+  };
 }
 
 for (const codeFile of walk(root, (p) => /\.(mjs|py|ya?ml|json)$/.test(p))) {
@@ -227,9 +218,12 @@ for (const codeFile of walk(root, (p) => /\.(mjs|py|ya?ml|json)$/.test(p))) {
   }
 }
 
+}
+
+if (values.json) console.log(JSON.stringify({ skills: directories.length, localLinks, checkedAnchors, context, failures }, null, 2));
 if (failures.length > 0) {
   console.error(failures.join("\n"));
   process.exitCode = 1;
-} else {
+} else if (!values.json && !values.package) {
   console.log(`${directories.length} skills, ${localLinks} referências locais e ${checkedAnchors} âncoras verificadas.`);
 }

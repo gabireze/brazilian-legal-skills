@@ -8,6 +8,8 @@ metadata:
 
 # Consumo, privacidade e plataformas no Brasil
 
+Para dados sensíveis, fontes e ações externas, siga a [política de segurança](references/seguranca.md). Em conclusões jurídicas, use o [registro de fontes](references/registro-de-fontes.md) e confira a [política de evidências](references/evidencias.md).
+
 Use como porta de entrada para casos multidisciplinares e revisão documental B2C. Quando o pedido pertencer a um único foco e a especialidade estiver instalada, prefira a skill correspondente:
 
 | Foco do pedido | Skill especialista |
@@ -32,3 +34,5 @@ Esta skill também funciona sozinha com as referências e fontes abaixo.
 - Em revisão, entregue trecho observado, risco ou lacuna, evidência a confirmar e redação proposta. Marque pressupostos e declare o que depende de configuração ou contrato. Preserve fatos e linguagem do produto sempre que possível.
 
 Redija minutas com o mínimo de dados. Trate envio, protocolo, publicação, mudança de conta e contato com terceiros como ações distintas da redação. Em risco imediato, prazo processual, incidente relevante ou regime setorial incerto, faça triagem objetiva e aponte o canal especializado aplicável.
+
+Use a [matriz de roteamento](references/roteamento.md) para casos ambíguos e multidisciplinares.

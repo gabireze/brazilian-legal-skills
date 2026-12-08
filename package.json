@@ -7,12 +7,19 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node scripts/validate-skills.mjs",
+    "test": "npm run check:generated && node scripts/validate-skills.mjs && node scripts/validate-template.mjs --check && node scripts/audit-findings.mjs --check-catalog && node --test tests/*.test.mjs",
+    "generate": "node scripts/generate-reference-data.mjs && node scripts/generate-evals.mjs",
+    "check:generated": "node scripts/generate-reference-data.mjs --check && node scripts/generate-evals.mjs --check",
     "package": "python scripts/package-skills.py",
-    "check:links": "node scripts/check-official-links.mjs"
+    "check:links": "node scripts/check-official-links.mjs",
+    "eval": "node evals/runners/compare.mjs"
   },
   "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "ipaddr.js": "^2.5.0",
     "markdown-it": "^15.0.3",
+    "parse5": "^8.1.1",
     "yaml": "^2.9.1"
   }
 }

@@ -1,23 +1,56 @@
-name: Verificar links oficiais
+name: Monitorar fontes oficiais
 
 on:
   schedule:
-    - cron: '0 9 1 * *'
+    - cron: '15 9 * * 1'
+    - cron: '45 9 1 * *'
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
+
+concurrency:
+  group: legal-source-monitor-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  check-links:
+  monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - name: Checar disponibilidade de URLs oficiais
-        run: node scripts/check-official-links.mjs --strict
-        continue-on-error: true
+      - name: Recuperar última coleta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist/source-monitor/previous
+          artifact_id="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=official-source-monitor&per_page=100" \
+            | jq -sr --arg branch "$GITHUB_REF_NAME" '[.[].artifacts[] | select(.expired == false and .workflow_run.head_branch == $branch)][0].workflow_run.id // empty')"
+          if [[ -n "$artifact_id" ]]; then
+            gh run download "$artifact_id" -n official-source-monitor -D dist/source-monitor/previous
+          fi
+      - name: Consultar fontes e comparar conteúdo
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          case "$SCHEDULE" in
+            '15 9 * * 1') frequency=weekly ;;
+            '45 9 1 * *') frequency=monthly ;;
+            *) frequency=all ;;
+          esac
+          npm run check:links -- --frequency "$frequency" --json dist/source-monitor/report.json --baseline dist/source-monitor/previous/report.json --strict --fail-on unsafe_redirect,unsafe_destination
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-source-monitor
+          path: dist/source-monitor/report.json
+          if-no-files-found: error
+          retention-days: 90

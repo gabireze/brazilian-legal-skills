@@ -36,4 +36,4 @@ Instalação rápida via CLI: `npx skills add gabireze/consumidor-cdc-lgpd-marco
 - [Índice oficial por domínio](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/consumidor-cdc-br/references/fontes-oficiais.md): Legislação, reguladores, tribunais e portais oficiais.
 - [Protocolo de pesquisa jurídica](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/consumidor-cdc-br/references/pesquisa-e-atualizacao.md): Conferência de vigência, escopo, precedente e prazo na data do fato.
 - [Relatório de validação](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/VALIDATION_REPORT.md): Evidências da revisão jurídica, evolução v2.1.0, testes executados e limites observados.
-- [Casos de teste (30 cenários)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/evals/casos-teste.md): Cenários positivos e negativos para avaliação em agentes.
+- [Casos de teste (150 cenários)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/evals/casos-teste.md): Cenários positivos e negativos para avaliação em agentes.
