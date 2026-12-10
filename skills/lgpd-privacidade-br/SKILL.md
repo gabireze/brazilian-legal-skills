@@ -3,7 +3,7 @@ name: lgpd-privacidade-br
 description: "Analisa dados pessoais sob a LGPD e ANPD. Use para direitos do titular, bases legais, privacidade, cookies, SDKs, vazamentos, ROPA, DPO, pequeno porte, retenção e transferências."
 license: "Apache-2.0 AND CC-BY-4.0"
 metadata:
-  version: "2.2.1"
+  version: "2.3.0"
 ---
 
 # LGPD e privacidade no Brasil

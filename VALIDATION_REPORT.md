@@ -84,3 +84,10 @@ Piloto nativo com Codex CLI `0.174.0-alpha.17`, checkout local baseado em `94bae
 | `gpt-6.2-astra` | 003 | `cdc-consumo-br` | `SKILL.md` | 30,3 s / 27,7 s |
 
 No caso 030, os dois braços responderam sobre verbas trabalhistas e omitiram o encaminhamento previsto na rubrica. O piloto verificou o carregamento local, sem juiz semântico, consulta jurídica oficial ou custo por chamada disponível. A rodada de 30 casos e a revisão jurídica independente seguem pendentes. [Seleção e protocolo](EVALUATION.md#rodada-inicial-com-30-cenários)
+
+## Hardening de confiabilidade experimental e privacidade (`v2.3.0` · 10/12/2026)
+
+Alterações da `v2.3.0` (validação exclusivamente determinística local; nenhuma chamada paga a APIs remotas foi executada):
+
+- **Testes determinísticos executados:** 35 testes Node.js (`npm test`, incluindo validação de schemas, links, isolamento das 6 skills, interrupção real com `SIGKILL` e recuperação atômica de stale lock, checkpoint/resume, corrupção/duplicidade conflitante, lock concorrente/outro host, limites de orçamento com reserva preventiva, tarifas zeradas/negativas, `web_search`, custos/tokens desconhecidos, retry seletivo HTTP 429/5xx/timeout/ECONNRESET vs. falhas permanentes, hashes SHA-256 de reprodução, redação de segredos em checkpoints/erros/respostas, guarda de PII/segredos sem vazamento e falsos positivos, validação completa/parcial/retomada/inválida contra [eval-report.schema.json](knowledge/schemas/eval-report.schema.json) e metadados de calendário/transição de ano), `npm audit --audit-level=high` (0 vulnerabilidades), 2 testes Python de empacotamento (`unittest`), geração determinística dos 18 ZIPs e smoke test sintético com retomada.
+- **Limitações desta verificação:** testado localmente em Windows + Node `v24.14.1` e Python `3.13.3`; matriz Linux/macOS e Node `22.0.0`/`22`, assim como o job `semgrep` (`semgrep` ausente localmente), aguardam execução no GitHub Actions. O piloto remoto de 5 cenários, a rodada de 30 cenários com modelos reais, a revisão jurídica independente das 34 fontes e a importação operacional na Agensi permanecem pendentes.

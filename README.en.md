@@ -23,13 +23,14 @@
 | [`eca-digital-br`](skills/eca-digital-br/SKILL.md) | Child & adolescent protection (Law 15.211/2025, Decree 12.880/2026, LGPD Art. 14) |
 | [`auditoria-produto-digital-br`](skills/auditoria-produto-digital-br/SKILL.md) | Authorized B2C codebase, UX, dark patterns, tracking SDKs and PII-in-logs audits |
 
-## Highlights (`v2.2.1`)
+## Highlights (`v2.3.0`)
 
 - **34 monitored official legal sources** ([`knowledge/sources/`](knowledge/sources/)) with weekly/monthly content & article-heading change tracking.
 - **20 editable templates with 100% JSON Schema coverage** plus automated draft auditing (`--check-draft`) against unfilled placeholders, exposed PII/secrets, and unknown source IDs.
 - **Hybrid product audit tooling** ([`audit/README.md`](audit/README.md)): 12-rule catalog, Semgrep rules (JS/TS & Python), secret-redacted Gitleaks importer, axe-core accessibility importer, and JSON + SARIF 2.1.0 export.
-- **Deterministic Brazilian deadline calculator** (`scripts/calculate-deadline.mjs`) supporting calendar days, Brazilian business days with national holidays, rollover extension, and CDC/LGPD/ANPD presets.
-- **150-scenario evaluation suite** (16 adversarial cases) with paired control-vs-skill execution, delta reporting, and OpenAI, Gemini, and Codex adapters.
+- **Deterministic Brazilian deadline calculator** (`scripts/calculate-deadline.mjs`) supporting calendar days, Brazilian business days with fixed national holidays, rollover extension, CDC/LGPD/ANPD presets, structured calendar metadata (`holidaysApplied`, completeness, assumptions/limitations), and explicit distinction between mathematical arithmetic and legal confirmation.
+- **150-scenario evaluation suite** (16 adversarial cases) with paired control-vs-skill execution (`version: 2` report separating skill discovery/loading from comparative legal effectiveness), durable JSONL `--checkpoint`/`--resume`, shared selective retry, global budget & telemetry limits (`--max-api-calls`, `--max-tokens`, `--max-budget-usd`, `--pricing`), SHA-256 provenance (`--require-clean`), and OpenAI, Gemini, and Codex adapters.
+- **Pre-transmission PII & secret minimization guard** (`scripts/lib/sensitive-data.mjs`) shared between draft auditing and the optional legal research session contract (`integrations/tool-contracts/research-session.mjs`), blocking suspicious payloads before external calls without leaking raw values.
 
 ## Quick install
 

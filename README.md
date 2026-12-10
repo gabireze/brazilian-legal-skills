@@ -29,7 +29,7 @@ Em vez de reunir prompts jurídicos soltos sem rastreabilidade, o repositório a
 - **Auditoria híbrida de código e UX B2C:** combina sinais técnicos determinísticos (**Semgrep** em JS/TS e Python, **Gitleaks** com omissão estrita de segredos e **axe-core**) com análise contextual por IA e exportação **JSON + SARIF 2.1.0**.
 - **Confiabilidade mensurável:** **150 cenários** estruturados (incluindo **16 casos adversariais**), comparação pareada (mesmo modelo com e sem skill) com cálculo de `delta` para **OpenAI, Gemini e Codex**, **20 modelos com JSON Schema** e calculadora determinística de prazos em dias corridos e úteis.
 
-| Dimensão | Estado atual (`v2.2.1`) |
+| Dimensão | Estado atual (`v2.3.0`) |
 |---|---|
 | Jurisdição e idioma | Brasil · português brasileiro (`pt-BR`) |
 | Pacotes distribuídos | **6 skills autônomas** · **18 ZIPs** por release (`claude-web`, `gemini-apps`, `agensi`) com manifestos SHA-256 |
@@ -163,7 +163,7 @@ node scripts/calculate-deadline.mjs --preset anpd-incidente-geral --start 2026-0
 node scripts/calculate-deadline.mjs --start 2026-04-04 --days 7 --mode calendar --extend-to-business-day
 ```
 
-Os presets CDC, LGPD e ANPD informam a base legal e as condições de uso. Escolha um preset para usar os parâmetros fixados ou informe `--days`, `--mode` e, se couber, `--extend-to-business-day` para um cálculo personalizado. A contagem de dias úteis inclui fins de semana e feriados nacionais fixos, como o Dia da Consciência Negra a partir de 2024. Informe em `--extra-holidays` as datas sem expediente do calendário aplicável, como no exemplo de 3 de abril para a administração pública federal em 2026. [Lei 9.093/1995](https://www.planalto.gov.br/ccivil_03/leis/l9093.htm) · [Portaria MGI 11.460/2025](https://legis.sigepe.gov.br/sigepe-bgp-ws-legis/legis-service/download/?id=0026440285-ALPDF%2F2025)
+Os presets CDC, LGPD e ANPD informam a base legal e as condições de uso. Escolha um preset para usar os parâmetros fixados ou informe `--days`, `--mode` e, se couber, `--extend-to-business-day` para um cálculo personalizado. A saída estruturada inclui identificador/versão do calendário (`br-national-fixed`), `extraHolidaysProvided`, `holidaysApplied`, completude do calendário, premissas, limitações e `calculationStatus: "mathematical_calculation_only"` (distinguindo cálculo matemático de confirmação jurídica). A contagem de dias úteis inclui fins de semana e feriados nacionais fixos, como o Dia da Consciência Negra a partir de 2024. Informe em `--extra-holidays` as datas sem expediente do calendário aplicável, como no exemplo de 3 de abril para a administração pública federal em 2026. [Lei 9.093/1995](https://www.planalto.gov.br/ccivil_03/leis/l9093.htm) · [Portaria MGI 11.460/2025](https://legis.sigepe.gov.br/sigepe-bgp-ws-legis/legis-service/download/?id=0026440285-ALPDF%2F2025)
 
 ### 3. Validação de schemas e auditoria de minutas
 
@@ -180,11 +180,11 @@ Verifica campos contra os 20 JSON Schemas e audita minutas renderizadas quanto a
 ```sh
 npm run eval -- --list --difficulty adversarial
 npm run eval -- --adapter evals/fixtures/adapter.mjs --model synthetic --case br-original-001 --output dist/evals/smoke.json
-npm run eval -- --adapter evals/runners/openai.mjs --judge evals/runners/openai.mjs --model MODELO --skill cdc-consumo-br --limit 5 --output dist/evals/openai.json
-npm run eval -- --adapter evals/runners/gemini.mjs --judge evals/runners/gemini.mjs --model MODELO --difficulty adversarial --limit 5 --output dist/evals/gemini.json
+npm run eval -- --adapter evals/runners/openai.mjs --judge evals/runners/openai.mjs --model MODELO --skill cdc-consumo-br --limit 5 --checkpoint dist/evals/openai.jsonl --max-api-calls 60 --output dist/evals/openai.json
+npm run eval -- --adapter evals/runners/gemini.mjs --judge evals/runners/gemini.mjs --model MODELO --difficulty adversarial --limit 5 --checkpoint dist/evals/gemini.jsonl --max-api-calls 60 --output dist/evals/gemini.json
 ```
 
-Executa o mesmo modelo **com** e **sem** as skills sob ferramentas equivalentes, registra leituras observáveis e calcula `summary.delta`. [Metodologia completa de avaliação](EVALUATION.md)
+Executa o mesmo modelo **com** e **sem** as skills sob ferramentas equivalentes, gera relatório `version: 2` separando descoberta/carregamento (`summary.routing`) de eficácia jurídica comparada (`summary.effectiveness`), com checkpoint/retomada em JSONL (`--checkpoint`/`--resume`), retry seletivo, orçamento global (`--max-api-calls`, `--max-tokens`, `--max-budget-usd`, `--pricing`) e hashes SHA-256 de proveniência (`--require-clean`). [Metodologia completa de avaliação](EVALUATION.md)
 
 ---
 
@@ -277,6 +277,6 @@ Inclua os avisos e as licenças aplicáveis ao redistribuir o material.
 
 ### English summary
 
-**Brazilian Legal & Compliance Skills** (`v2.2.1`) is an open-source suite of six standalone Portuguese-language (`pt-BR`) **Agent Skills** for Brazilian digital and consumer law: Consumer Protection Code (**CDC**), Data Protection Law (**LGPD / ANPD**), Internet Civil Framework (**Marco Civil da Internet**), Child & Adolescent Digital Protection (**ECA Digital — Law 15.211/2025**), and **B2C Digital Product Code & UX Audits** (Semgrep JS/TS & Python, Gitleaks secret-redacted import, axe-core, SARIF 2.1.0). Includes 34 monitored official legal sources, 20 JSON Schema–validated templates, a Brazilian business-day deadline calculator, and a 150-scenario paired evaluation benchmark (OpenAI, Gemini, Codex). Install via `npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill` or read [README.en.md](README.en.md) and [llms.txt](llms.txt).
+**Brazilian Legal & Compliance Skills** (`v2.3.0`) is an open-source suite of six standalone Portuguese-language (`pt-BR`) **Agent Skills** for Brazilian digital and consumer law: Consumer Protection Code (**CDC**), Data Protection Law (**LGPD / ANPD**), Internet Civil Framework (**Marco Civil da Internet**), Child & Adolescent Digital Protection (**ECA Digital — Law 15.211/2025**), and **B2C Digital Product Code & UX Audits** (Semgrep JS/TS & Python, Gitleaks secret-redacted import, axe-core, SARIF 2.1.0). Includes 34 monitored official legal sources, 20 JSON Schema–validated templates, a Brazilian business-day deadline calculator, and a 150-scenario paired evaluation benchmark (OpenAI, Gemini, Codex). Install via `npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill` or read [README.en.md](README.en.md) and [llms.txt](llms.txt).
 
 <!-- GitAds-Verify: TF15EYG6NWID86UYPY9VR79V4SFUPJGD -->
