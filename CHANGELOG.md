@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 2.2.1
+
+- Presets de prazo com parâmetros fixos e condições de aplicação. O calendário-base usa feriados nacionais fixos e aceita datas adicionais do procedimento.
+- Compatibilidade das CLIs em toda a linha Node.js 22, matriz Windows/Linux/macOS e regressão dos detectores Semgrep.
+- Verificação de citação por identidade documental, conteúdo, data e revisão externa, com reserva e cobrança informada registradas separadamente.
+- Preferência pelo sandbox MXC no piloto nativo do Codex em Windows e resultados de benchmark com metadados e intervalos pareados por cenário.
+
 ## 2.2.0
 
 - **Segurança e políticas distribuídas:** políticas contra prompt injection, exposição de dados pessoais e ações externas sem confirmação propagadas para todas as 6 skills (`shared/`).

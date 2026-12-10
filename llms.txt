@@ -2,7 +2,7 @@
 
 > Six Portuguese-language (pt-BR) Agent Skills for Brazilian consumer law (CDC), data privacy (LGPD/ANPD), internet platform regulation (Marco Civil), child online safety (ECA Digital), and B2C digital product code/UX compliance audits.
 
-Jurisdição: Brasil. Idioma: pt-BR. Versão: 2.2.0. Referências jurídicas revisadas em 30/11/2026–01/12/2026. Cada pasta em `skills/` é autônoma e contém seu `SKILL.md`, metadados `agents/openai.yaml`, referências oficiais e modelos editáveis com JSON Schemas (`assets/`).
+Jurisdição: Brasil. Idioma: pt-BR. Versão: 2.2.1. Referências jurídicas revisadas em 30/11/2026–01/12/2026. Cada pasta em `skills/` é autônoma e contém seu `SKILL.md`, metadados `agents/openai.yaml`, referências oficiais e modelos editáveis com JSON Schemas (`assets/`).
 
 Instalação rápida via CLI: `npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill`
 

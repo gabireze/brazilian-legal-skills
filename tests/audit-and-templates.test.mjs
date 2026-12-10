@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { auditDraft, validators } from "../scripts/validate-template.mjs";
 import { buildSarif, deduplicateAndSort, importAxe, importGitleaks, importSemgrep } from "../scripts/audit-findings.mjs";
 import { brazilNationalHolidays, deadline, LEGAL_PRESETS } from "../scripts/calculate-deadline.mjs";
@@ -59,21 +61,19 @@ test("hybrid audit imports Semgrep (JS/TS and Python), redacts Gitleaks secrets 
 });
 
 test("deadline calculator supports Brazilian business days, national holidays, rollover extension and presets", () => {
-  assert.ok(brazilNationalHolidays(2026).has("2026-04-03")); // Sexta-Feira Santa 2026
+  assert.equal(brazilNationalHolidays(2026).has("2026-04-03"), false);
   assert.ok(brazilNationalHolidays(2026).has("2026-11-20")); // Consciência Negra (Lei 14.759/2023)
   assert.equal(brazilNationalHolidays(2023).has("2023-11-20"), false);
 
-  // 2026-04-02 (Thu) + 3 business days -> skips Apr 3 (Good Friday), Apr 4 (Sat), Apr 5 (Sun) -> Apr 6, 7, 8
-  const anpd = deadline("2026-04-02", LEGAL_PRESETS["anpd-incidente-geral"].days, {
-    mode: "business",
-    preset: "anpd-incidente-geral",
-  });
+  const anpdPreset = { preset: "anpd-incidente-geral" };
+  assert.equal(deadline("2026-04-02", undefined, anpdPreset).nominalEnd, "2026-04-07");
+  const anpd = deadline("2026-04-02", undefined, { ...anpdPreset, extraHolidays: ["2026-04-03"] });
   assert.equal(anpd.nominalEnd, "2026-04-08");
   assert.equal(anpd.effectiveEnd, "2026-04-08");
   assert.equal(anpd.sourceId, "BR-ANPD-RES-15-2024");
 
   // Extra local holiday extends business day calculation
-  const withLocalHoliday = deadline("2026-04-02", 3, { mode: "business", extraHolidays: ["2026-04-06"] });
+  const withLocalHoliday = deadline("2026-04-02", 3, { mode: "business", extraHolidays: ["2026-04-03", "2026-04-06"] });
   assert.equal(withLocalHoliday.nominalEnd, "2026-04-09");
 
   // Calendar deadline landing on Saturday extends to Monday when requested
@@ -81,4 +81,29 @@ test("deadline calculator supports Brazilian business days, national holidays, r
   assert.equal(extended.nominalEnd, "2026-04-11"); // Saturday
   assert.equal(extended.effectiveEnd, "2026-04-13"); // Monday
   assert.equal(extended.extendedToBusinessDay, true);
+  const lgpd = deadline("2026-03-27", undefined, { preset: "lgpd-acesso-completo" });
+  assert.equal(lgpd.effectiveEnd, "2026-04-11");
+});
+
+test("deadline rejects rules inconsistent with a legal preset through the API and CLI", () => {
+  const preset = "cdc-arrependimento";
+  const start = "2026-12-08";
+  assert.throws(() => deadline(start, 90, { preset }), /incompatíveis/);
+  assert.throws(() => deadline(start, 7, { preset, mode: "business" }), /incompatíveis/);
+  assert.throws(() => deadline(start, 7, { preset, extendToBusinessDay: true }), /incompatíveis/);
+  assert.throws(() => deadline(start, 7, { preset: "constructor" }), /desconhecido/);
+  assert.equal(deadline(start, 90).sourceId, undefined);
+
+  const script = fileURLToPath(new URL("../scripts/calculate-deadline.mjs", import.meta.url));
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: "utf8" });
+  const success = run("--preset", preset, "--start", start, "--days", "7");
+  assert.equal(success.status, 0, success.stderr);
+  const result = JSON.parse(success.stdout);
+  assert.equal(result.days, 7);
+  assert.equal(result.provision, "Art. 49");
+  assert.equal(result.applicability, LEGAL_PRESETS[preset].applicability);
+  const invalid = run("--preset", preset, "--start", start, "--days", "90");
+  assert.notEqual(invalid.status, 0);
+  assert.equal(invalid.stdout, "");
+  assert.match(invalid.stderr, /incompatíveis/);
 });

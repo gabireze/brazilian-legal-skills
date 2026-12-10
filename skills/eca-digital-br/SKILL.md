@@ -3,7 +3,7 @@ name: eca-digital-br
 description: "Orienta proteção de crianças e adolescentes em apps, jogos e redes no Brasil (ECA Digital, Lei 15.211/2025, Decreto 12.880/2026 e LGPD art. 14). Use para idade, supervisão e denúncias."
 license: "Apache-2.0 AND CC-BY-4.0"
 metadata:
-  version: "2.2.0"
+  version: "2.2.1"
 ---
 
 # ECA Digital e proteção de menores no Brasil

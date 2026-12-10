@@ -20,4 +20,10 @@ node /path/to/scripts/audit-findings.mjs \
 - **axe-core (`--axe`):** mapeia violações de acessibilidade em jornadas críticas para `CDC-004` sem gravar conteúdo de DOM com dados pessoais.
 - **Catálogo completo (`audit/catalog.json`):** 12 verificações; as regras marcadas como `context` exigem revisão contextual ou validação dinâmica (por exemplo, com Playwright em sessão limpa).
 
+As fixtures sintéticas em [`audit/tests/`](tests/) cobrem os seis detectores Semgrep que implementam quatro regras do catálogo. Na execução com Semgrep 1.189.0, houve 14 detecções em 16 exemplos positivos e zero falsos positivos em 11 exemplos negativos. As duas omissões, marcadas com `todoruleid`, ocorrem quando um CPF é copiado para uma variável antes de chegar ao logger em TypeScript ou Python. As proporções descrevem esta amostra de regressão.
+
+```bash
+semgrep --test --strict --metrics off --disable-version-check --config audit audit/tests
+```
+
 O importador conserva somente localização relativa, metadados do catálogo e contagens sintéticas, sem copiar trechos de código ou segredos. Todo achado sai com `status: "potential_risk"` e `requires_legal_review: true`: confirme ambiente, alcance e comportamento antes de atribuir conclusão jurídica. [Semgrep Community Edition](https://semgrep.dev/products/community-edition)

@@ -2,7 +2,7 @@
 
 [![Sponsored by GitAds](https://gitads.dev/v1/ad-serve?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)](https://gitads.dev/v1/ad-track?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)
 
-[![Release v2.2.0](https://img.shields.io/badge/release-v2.2.0-2563eb)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/releases/tag/v2.2.0)
+[![GitHub Release](https://img.shields.io/github/v/release/gabireze/consumidor-cdc-lgpd-marco-civil-skill?color=2563eb)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/releases/latest)
 [![Validação das skills](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml)
 [![Monitoramento de fontes](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/check-links.yml/badge.svg?branch=main)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/check-links.yml)
 [![Agent Skills](https://img.shields.io/badge/padr%C3%A3o-Agent%20Skills-7c3aed)](https://agentskills.io/specification)
@@ -29,14 +29,14 @@ Em vez de reunir prompts jurídicos soltos sem rastreabilidade, o repositório a
 - **Auditoria híbrida de código e UX B2C:** combina sinais técnicos determinísticos (**Semgrep** em JS/TS e Python, **Gitleaks** com omissão estrita de segredos e **axe-core**) com análise contextual por IA e exportação **JSON + SARIF 2.1.0**.
 - **Confiabilidade mensurável:** **150 cenários** estruturados (incluindo **16 casos adversariais**), comparação pareada (mesmo modelo com e sem skill) com cálculo de `delta` para **OpenAI, Gemini e Codex**, **20 modelos com JSON Schema** e calculadora determinística de prazos em dias corridos e úteis.
 
-| Dimensão | Estado atual (`v2.2.0`) |
+| Dimensão | Estado atual (`v2.2.1`) |
 |---|---|
 | Jurisdição e idioma | Brasil · português brasileiro (`pt-BR`) |
 | Pacotes distribuídos | **6 skills autônomas** · **18 ZIPs** por release (`claude-web`, `gemini-apps`, `agensi`) com manifestos SHA-256 |
 | Registro de fontes | **34 fontes oficiais** (Planalto, ANPD, Senacon, BCB, STF, STJ) com monitoramento automatizado |
 | Modelos e validação | **20 modelos editáveis** com **100% de JSON Schemas** + auditoria de minutas (`--check-draft`) |
 | Auditoria técnica | **12 regras** no catálogo (`LGPD`, `CDC`, `MCI`, `ECA`), Semgrep JS/TS/Python, Gitleaks, axe-core e SARIF 2.1.0 |
-| Avaliação e qualidade | **150 cenários** (16 adversariais), runner pareado multi-provedor e **19 testes automatizados** no CI |
+| Avaliação e qualidade | **150 cenários disponíveis** (16 adversariais), runner pareado multiprovedor e testes de regressão no CI |
 
 ---
 
@@ -88,13 +88,15 @@ Para instalar apenas uma especialidade (adicione `-g` para instalação global):
 npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill --skill auditoria-produto-digital-br
 ```
 
-### Opção 2 — Download pronto na GitHub Release (`v2.2.0`)
+### Opção 2 — Download pronto na GitHub Release
 
 Para clientes web ou marketplaces, baixe o ZIP pronto, o manifesto `.manifest.json` e o `SHA256SUMS.txt` direto em [Releases](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/releases/latest) (com atestação de procedência gerada no GitHub Actions):
 
 - `*-claude-web.zip` — upload em **Claude web** (`Customize → Skills`)
 - `*-gemini-apps.zip` — upload em **Gemini Apps** (`Skills → Create → Upload`)
 - `*-agensi.zip` — empacotamento compatível com **Agensi** ([guia de distribuição](integrations/agensi/README.md))
+
+Cada ZIP contém a skill correspondente, referências, políticas, modelos, schemas e licenças. Use um checkout do repositório para executar a calculadora, os validadores, a auditoria técnica, o monitor e o benchmark. A integração com ferramentas gerenciadas depende de configuração e teste no cliente. [Capacidades por distribuição](integrations/agensi/README.md#capacidades-por-distribuição)
 
 ### Opção 3 — Cópia manual por plataforma
 
@@ -157,11 +159,11 @@ Normaliza indícios técnicos contra [o catálogo de 12 regras](audit/catalog.js
 
 ```sh
 node scripts/calculate-deadline.mjs --list-presets
-node scripts/calculate-deadline.mjs --preset anpd-incidente-geral --start 2026-04-02
+node scripts/calculate-deadline.mjs --preset anpd-incidente-geral --start 2026-04-02 --extra-holidays 2026-04-03
 node scripts/calculate-deadline.mjs --start 2026-04-04 --days 7 --mode calendar --extend-to-business-day
 ```
 
-Calcula prazos sem deriva de fuso horário, considerando feriados nacionais federais (inclusive Sexta-Feira Santa e Consciência Negra a partir de 2024), feriados locais opcionais (`--extra-holidays`) e presets CDC/LGPD/ANPD.
+Os presets CDC, LGPD e ANPD informam a base legal e as condições de uso. Escolha um preset para usar os parâmetros fixados ou informe `--days`, `--mode` e, se couber, `--extend-to-business-day` para um cálculo personalizado. A contagem de dias úteis inclui fins de semana e feriados nacionais fixos, como o Dia da Consciência Negra a partir de 2024. Informe em `--extra-holidays` as datas sem expediente do calendário aplicável, como no exemplo de 3 de abril para a administração pública federal em 2026. [Lei 9.093/1995](https://www.planalto.gov.br/ccivil_03/leis/l9093.htm) · [Portaria MGI 11.460/2025](https://legis.sigepe.gov.br/sigepe-bgp-ws-legis/legis-service/download/?id=0026440285-ALPDF%2F2025)
 
 ### 3. Validação de schemas e auditoria de minutas
 
@@ -275,6 +277,6 @@ Inclua os avisos e as licenças aplicáveis ao redistribuir o material.
 
 ### English summary
 
-**Brazilian Legal & Compliance Skills** (`v2.2.0`) is an open-source suite of six standalone Portuguese-language (`pt-BR`) **Agent Skills** for Brazilian digital and consumer law: Consumer Protection Code (**CDC**), Data Protection Law (**LGPD / ANPD**), Internet Civil Framework (**Marco Civil da Internet**), Child & Adolescent Digital Protection (**ECA Digital — Law 15.211/2025**), and **B2C Digital Product Code & UX Audits** (Semgrep JS/TS & Python, Gitleaks secret-redacted import, axe-core, SARIF 2.1.0). Includes 34 monitored official legal sources, 20 JSON Schema–validated templates, a Brazilian business-day deadline calculator, and a 150-scenario paired evaluation benchmark (OpenAI, Gemini, Codex). Install via `npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill` or read [README.en.md](README.en.md) and [llms.txt](llms.txt).
+**Brazilian Legal & Compliance Skills** (`v2.2.1`) is an open-source suite of six standalone Portuguese-language (`pt-BR`) **Agent Skills** for Brazilian digital and consumer law: Consumer Protection Code (**CDC**), Data Protection Law (**LGPD / ANPD**), Internet Civil Framework (**Marco Civil da Internet**), Child & Adolescent Digital Protection (**ECA Digital — Law 15.211/2025**), and **B2C Digital Product Code & UX Audits** (Semgrep JS/TS & Python, Gitleaks secret-redacted import, axe-core, SARIF 2.1.0). Includes 34 monitored official legal sources, 20 JSON Schema–validated templates, a Brazilian business-day deadline calculator, and a 150-scenario paired evaluation benchmark (OpenAI, Gemini, Codex). Install via `npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill` or read [README.en.md](README.en.md) and [llms.txt](llms.txt).
 
 <!-- GitAds-Verify: TF15EYG6NWID86UYPY9VR79V4SFUPJGD -->

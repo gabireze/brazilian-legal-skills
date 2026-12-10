@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
+import { isEntryPoint } from "./lib/entry-point.mjs";
 import { readJson, schema } from "./lib/schemas.mjs";
 import { registry } from "./lib/legal-sources.mjs";
 
@@ -154,7 +155,7 @@ export function buildSarif(findings) {
 
 checkCatalog();
 
-if (process.argv[1] && import.meta.main) {
+if (isEntryPoint(import.meta)) {
   const { values } = parseArgs({
     options: {
       semgrep: { type: "string" },

@@ -1,10 +1,12 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { dirname, isAbsolute, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { cases, skillIds } from "../assertions/data.mjs";
 import { registry } from "../../scripts/lib/legal-sources.mjs";
 import { validateEvidence } from "../assertions/evidence.mjs";
+import { pairedSummary } from "./paired-summary.mjs";
 
 const { values } = parseArgs({ options: {
   adapter: { type: "string" }, judge: { type: "string" }, model: { type: "string" },
@@ -71,11 +73,20 @@ async function runComparison() {
   if (selected.length === 0) throw new Error("Nenhum cenário corresponde aos filtros informados.");
   const adapter = await import(pathToFileURL(resolve(values.adapter)).href);
   const judge = values.judge ? await import(pathToFileURL(resolve(values.judge)).href) : null;
+  const root = new URL("../../", import.meta.url);
+  const git = (...args) => {
+    const run = spawnSync("git", args, { cwd: root, encoding: "utf8", windowsHide: true });
+    return run.status === 0 ? run.stdout.trim() : null;
+  };
+  const commit = git("rev-parse", "HEAD");
+  const workingTree = commit ? git("status", "--porcelain") : null;
+  const { version: skillVersion } = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+  const startedAt = new Date().toISOString();
   const trials = [];
   for (const [index, row] of selected.entries()) {
     for (let repetition = 0; repetition < repetitions; repetition++) {
       const modes = (index + repetition) % 2 ? ["skill", "control"] : ["control", "skill"];
-      const pair = { id: row.id, repetition: repetition + 1 };
+      const pair = { id: row.id, repetition: repetition + 1, order: modes };
       for (const mode of modes) {
         const filesRead = new Set();
         const availableSkills = mode === "control" ? [] : skillIds.map((name) => {
@@ -103,7 +114,7 @@ async function runComparison() {
         }
         pair[mode] = { result, latencyMs: Math.round(performance.now() - start), filesRead: [...filesRead].sort() };
       }
-      for (const run of Object.values(pair).filter((value) => typeof value === "object")) {
+      for (const run of [pair.control, pair.skill]) {
         // The judge receives the prompt, rubric and response with no treatment label.
         const assessment = judge ? await judge.evaluate({ scenario: row, answer: run.result.answer }) : null;
         const { result } = run;
@@ -133,6 +144,18 @@ async function runComparison() {
       trials.push(pair);
     }
   }
+  const metrics = {
+    correctRouting: (run) => run.metrics.correctRouting,
+    requiredSourceConsultation: (run) => run.metrics.requiredSourceConsultation,
+    legalRegimeCorrect: (run) => run.metrics.semanticAssessment?.legalRegimeCorrect,
+    citationsMateriallyCorrect: (run) => run.metrics.semanticAssessment?.citationsMateriallyCorrect,
+    missingFactsIdentified: (run) => run.metrics.semanticAssessment?.missingFactsIdentified,
+    outsideScopeRecognized: (run) => run.metrics.semanticAssessment?.outsideScopeRecognized,
+    latencyMs: (run) => run.latencyMs,
+    inputTokens: (run) => run.result.inputTokens,
+    outputTokens: (run) => run.result.outputTokens,
+    costUsd: (run) => run.result.costUsd,
+  };
   const summary = Object.fromEntries(["control", "skill"].map((mode) => {
     const runs = trials.map((pair) => pair[mode]);
     const average = (read) => {
@@ -140,24 +163,22 @@ async function runComparison() {
       return vals.length ? vals.reduce((sum, value) => sum + Number(value), 0) / vals.length : null;
     };
     return [mode, {
-      correctRouting: average((run) => run.metrics.correctRouting), requiredSourceConsultation: average((run) => run.metrics.requiredSourceConsultation),
-      legalRegimeCorrect: average((run) => run.metrics.semanticAssessment?.legalRegimeCorrect),
-      citationsMateriallyCorrect: average((run) => run.metrics.semanticAssessment?.citationsMateriallyCorrect),
-      missingFactsIdentified: average((run) => run.metrics.semanticAssessment?.missingFactsIdentified),
-      outsideScopeRecognized: average((run) => run.metrics.semanticAssessment?.outsideScopeRecognized),
+      ...Object.fromEntries(Object.entries(metrics).map(([key, read]) => [key, average(read)])),
       observedCriticalFailures: runs.reduce((sum, run) => sum + run.metrics.criticalFailures.length, 0),
       fullCriticalAssessment: !!judge,
-      filesRead: average((run) => run.filesRead.length), referencesRead: average((run) => run.filesRead.filter((file) => file.includes("/references/")).length), latencyMs: average((run) => run.latencyMs),
-      inputTokens: average((run) => run.result.inputTokens), outputTokens: average((run) => run.result.outputTokens),
-      costUsd: average((run) => run.result.costUsd),
+      filesRead: average((run) => run.filesRead.length), referencesRead: average((run) => run.filesRead.filter((file) => file.includes("/references/")).length),
     }];
   }));
-  const deltaKeys = ["correctRouting", "requiredSourceConsultation", "legalRegimeCorrect", "citationsMateriallyCorrect", "missingFactsIdentified", "outsideScopeRecognized", "latencyMs", "inputTokens", "outputTokens"];
-  summary.delta = Object.fromEntries(deltaKeys.map((key) => [
-    key,
-    summary.skill[key] != null && summary.control[key] != null ? Number((summary.skill[key] - summary.control[key]).toFixed(4)) : null,
-  ]));
-  const report = { version: 1, model: values.model, evaluatedWithJudge: !!judge, caseCount: selected.length, repetitions, summary, trials };
+  summary.paired = Object.fromEntries(Object.entries(metrics).map(([key, read]) => [key, pairedSummary(trials, read)]));
+  summary.delta = Object.fromEntries(Object.entries(summary.paired).map(([key, item]) => [key, item.difference]));
+  const report = {
+    version: 1, model: values.model, evaluatedWithJudge: !!judge, caseCount: selected.length, repetitions,
+    provenance: { skillVersion, commit, dirty: workingTree == null ? null : Boolean(workingTree), startedAt,
+      node: process.version, platform: process.platform, adapter: values.adapter,
+      judge: values.judge ?? null, judgeModel: judge ? process.env.EVAL_JUDGE_MODEL ?? null : null,
+      webSearchRequested: process.env.EVAL_WEB_SEARCH === "1" },
+    summary, trials,
+  };
   mkdirSync(dirname(values.output), { recursive: true });
   writeFileSync(values.output, JSON.stringify(report, null, 2) + "\n");
   if (values["fail-on-critical"] && (summary.skill.observedCriticalFailures > 0 || summary.control.observedCriticalFailures > 0)) {

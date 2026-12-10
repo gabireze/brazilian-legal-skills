@@ -71,3 +71,16 @@ O dataset contém 150 cenários de avaliação. Foram testados 18 ZIPs locais em
 Na última coleta local, o monitor consultou 62 URLs e registrou 32 respostas com conteúdo analisável, 6 bloqueios HTTP, 20 erros de rede, um timeout e 3 páginas cujo conteúdo exige JavaScript. Nenhuma dessas consultas retornou 404 ou 410. [Workflow do monitor](.github/workflows/check-links.yml)
 
 O piloto ajuda a confirmar que a execução pareada funciona. Faltam a avaliação completa da suíte com modelos, a publicação de resultados revisados, os testes nas contas de destino e a importação na Agensi. [Metodologia](EVALUATION.md)
+
+## Revalidação técnica em 10/12/2026
+
+Piloto nativo com Codex CLI `0.174.0-alpha.17`, checkout local baseado em `94baef2` e alteração em desenvolvimento com `features.prefer_mxc=true` no Windows. Uma repetição por condição, sandbox somente leitura e pesquisa desabilitada. Cada tratamento listado apresentou zero falhas observadas de leitura.
+
+| Modelo | Caso | Skill declarada no tratamento | Leituras observadas no tratamento | Controle / tratamento |
+| --- | --- | --- | --- | --- |
+| `gpt-6.2-sol` | 003 | `cdc-consumo-br` | `SKILL.md` e 5 referências | 26,8 s / 21,8 s |
+| `gpt-6.2-sol` | 027 | `eca-digital-br` | `SKILL.md` e 5 referências | 27,2 s / 27,8 s |
+| `gpt-6.2-sol` | 030 | Nenhuma | Zero | 18,5 s / 14,5 s |
+| `gpt-6.2-astra` | 003 | `cdc-consumo-br` | `SKILL.md` | 30,3 s / 27,7 s |
+
+No caso 030, os dois braços responderam sobre verbas trabalhistas e omitiram o encaminhamento previsto na rubrica. O piloto verificou o carregamento local, sem juiz semântico, consulta jurídica oficial ou custo por chamada disponível. A rodada de 30 casos e a revisão jurídica independente seguem pendentes. [Seleção e protocolo](EVALUATION.md#rodada-inicial-com-30-cenários)

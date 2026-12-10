@@ -1,16 +1,41 @@
 import { parseArgs } from "node:util";
+import { isEntryPoint } from "./lib/entry-point.mjs";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export const LEGAL_PRESETS = {
-  "cdc-arrependimento": { days: 7, mode: "calendar", extendToBusinessDay: false, sourceId: "BR-LEI-8078-1990", provision: "Art. 49" },
-  "cdc-saneamento-vicio": { days: 30, mode: "calendar", extendToBusinessDay: false, sourceId: "BR-LEI-8078-1990", provision: "Art. 18, § 1º" },
-  "cdc-vicio-nao-duravel": { days: 30, mode: "calendar", extendToBusinessDay: false, sourceId: "BR-LEI-8078-1990", provision: "Art. 26, I" },
-  "cdc-vicio-duravel": { days: 90, mode: "calendar", extendToBusinessDay: false, sourceId: "BR-LEI-8078-1990", provision: "Art. 26, II" },
-  "anpd-incidente-geral": { days: 3, mode: "business", extendToBusinessDay: false, sourceId: "BR-ANPD-RES-15-2024", provision: "Art. 6º" },
-  "anpd-incidente-pequeno-porte": { days: 6, mode: "business", extendToBusinessDay: false, sourceId: "BR-ANPD-RES-2-2022", provision: "Art. 14 c/c Res. 15/2024" },
-  "anpd-incidente-complementar": { days: 20, mode: "business", extendToBusinessDay: false, sourceId: "BR-ANPD-RES-15-2024", provision: "Art. 6º, § 3º" },
-  "lgpd-acesso-completo": { days: 15, mode: "calendar", extendToBusinessDay: true, sourceId: "BR-LEI-13709-2018", provision: "Art. 19, II" },
+  "cdc-arrependimento": {
+    days: 7, mode: "calendar", extendToBusinessDay: false, sourceId: "BR-LEI-8078-1990", provision: "Art. 49",
+    applicability: "Contratação fora do estabelecimento comercial. Use a data de assinatura ou de recebimento, conforme o caso.",
+  },
+  "cdc-saneamento-vicio": {
+    days: 30, mode: "calendar", extendToBusinessDay: false, sourceId: "BR-LEI-8078-1990", provision: "Art. 18, §§ 1º a 3º",
+    applicability: "Prazo padrão para sanar vício do produto. Confirme o termo inicial, eventual prazo convencionado e as hipóteses de exercício imediato das alternativas.",
+  },
+  "cdc-vicio-nao-duravel": {
+    days: 30, mode: "calendar", extendToBusinessDay: false, sourceId: "BR-LEI-8078-1990", provision: "Art. 26, I e §§ 1º a 3º",
+    applicability: "Reclamação por vício de produto ou serviço não durável. Use a entrega efetiva, o término do serviço ou a data em que o vício oculto se evidenciou. Verifique causas que obstam a decadência.",
+  },
+  "cdc-vicio-duravel": {
+    days: 90, mode: "calendar", extendToBusinessDay: false, sourceId: "BR-LEI-8078-1990", provision: "Art. 26, II e §§ 1º a 3º",
+    applicability: "Reclamação por vício de produto ou serviço durável. Use a entrega efetiva, o término do serviço ou a data em que o vício oculto se evidenciou. Verifique causas que obstam a decadência.",
+  },
+  "anpd-incidente-geral": {
+    days: 3, mode: "business", extendToBusinessDay: false, sourceId: "BR-ANPD-RES-15-2024", provision: "Art. 6º, caput e § 1º",
+    applicability: "Comunicação inicial à ANPD de incidente com risco ou dano relevante. Use a data em que o controlador soube que dados pessoais foram afetados. Verifique prazo em legislação específica e eventual contagem em dobro.",
+  },
+  "anpd-incidente-pequeno-porte": {
+    days: 6, mode: "business", extendToBusinessDay: false, sourceId: "BR-ANPD-RES-15-2024", provision: "Art. 6º, caput e §§ 1º e 8º",
+    applicability: "Comunicação inicial à ANPD desde a ciência do controlador de que dados pessoais foram afetados. Confirme a elegibilidade ao prazo em dobro conforme a Resolução CD/ANPD nº 2/2022 e eventual prazo em legislação específica.",
+  },
+  "anpd-incidente-complementar": {
+    days: 20, mode: "business", extendToBusinessDay: false, sourceId: "BR-ANPD-RES-15-2024", provision: "Art. 6º, §§ 3º e 8º",
+    applicability: "Complementação fundamentada à ANPD a partir da comunicação inicial. Confirme eventual elegibilidade à contagem em dobro antes de usar o prazo padrão.",
+  },
+  "lgpd-acesso-completo": {
+    days: 15, mode: "calendar", extendToBusinessDay: false, sourceId: "BR-LEI-13709-2018", provision: "Art. 19, II",
+    applicability: "Declaração completa de confirmação ou acesso a dados pessoais. Use a data do requerimento do titular e confira eventual regra específica de contagem ou vencimento.",
+  },
 };
 
 function parseIsoDate(value) {
@@ -29,41 +54,10 @@ function formatIso(date) {
   return date.toISOString().slice(0, 10);
 }
 
-// Anonymous Gregorian algorithm (Meeus/Jones/Butcher) for Easter Sunday.
-function easterSundayUtc(year) {
-  const a = year % 19;
-  const b = Math.floor(year / 100);
-  const c = year % 100;
-  const d = Math.floor(b / 4);
-  const e = b % 4;
-  const f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3);
-  const h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4);
-  const k = c % 4;
-  const l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
-  return new Date(Date.UTC(year, month - 1, day));
-}
-
 export function brazilNationalHolidays(year) {
-  const holidays = [
-    `${year}-01-01`, // Confraternização Universal
-    `${year}-04-21`, // Tiradentes
-    `${year}-05-01`, // Dia do Trabalho
-    `${year}-09-07`, // Independência do Brasil
-    `${year}-10-12`, // Nossa Senhora Aparecida
-    `${year}-11-02`, // Finados
-    `${year}-11-15`, // Proclamação da República
-    `${year}-12-25`, // Natal
-  ];
-  if (year >= 2024) holidays.push(`${year}-11-20`); // Lei 14.759/2023 (Consciência Negra)
-  const goodFriday = easterSundayUtc(year);
-  goodFriday.setUTCDate(goodFriday.getUTCDate() - 2);
-  holidays.push(formatIso(goodFriday));
-  return new Set(holidays);
+  const dates = ["01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "12-25"];
+  if (year >= 2024) dates.push("11-20"); // Lei 14.759/2023 (Consciência Negra)
+  return new Set(dates.map((date) => `${String(year).padStart(4, "0")}-${date}`));
 }
 
 function isNonBusinessDay(date, holidayCache, extraHolidays) {
@@ -76,7 +70,16 @@ function isNonBusinessDay(date, holidayCache, extraHolidays) {
 }
 
 export function deadline(start, days, options = {}) {
-  const { mode = "calendar", extendToBusinessDay = false, extraHolidays = [], preset = null } = options;
+  const { extraHolidays = [], preset = null } = options;
+  if (preset !== null && !Object.hasOwn(LEGAL_PRESETS, preset)) {
+    throw new Error(`Preset desconhecido: ${preset}. Use --list-presets.`);
+  }
+  const rule = preset === null ? undefined : LEGAL_PRESETS[preset];
+  const { mode = rule?.mode ?? "calendar", extendToBusinessDay = rule?.extendToBusinessDay ?? false } = options;
+  days ??= rule?.days;
+  if (rule && (days !== rule.days || mode !== rule.mode || extendToBusinessDay !== rule.extendToBusinessDay)) {
+    throw new Error(`Parâmetros incompatíveis com o preset ${preset}. Para um cálculo personalizado, omita --preset.`);
+  }
   if (!["calendar", "business"].includes(mode)) {
     throw new Error("Modo inválido; use 'calendar' ou 'business'.");
   }
@@ -119,24 +122,22 @@ export function deadline(start, days, options = {}) {
     basis: mode === "business"
       ? "brazil_business_days_excluding_start"
       : "calendar_days_excluding_start",
-    note: "Considera feriados nacionais federais; confirme feriados locais, pontos facultativos e regra específica vigente na data do fato.",
+    note: "Para dias úteis, usa fins de semana, feriados nacionais fixos e datas informadas. Confira o calendário aplicável e inclua feriados locais, Sexta-Feira da Paixão e suspensões de expediente quando couber.",
   };
-  if (preset && LEGAL_PRESETS[preset]) {
-    result.preset = preset;
-    result.sourceId = LEGAL_PRESETS[preset].sourceId;
-    result.provision = LEGAL_PRESETS[preset].provision;
+  if (rule) {
+    Object.assign(result, { preset, sourceId: rule.sourceId, provision: rule.provision, applicability: rule.applicability });
   }
   return result;
 }
 
-if (process.argv[1] && import.meta.main) {
+if (isEntryPoint(import.meta)) {
   const { values } = parseArgs({
     options: {
       start: { type: "string" },
       days: { type: "string" },
       mode: { type: "string" },
       preset: { type: "string" },
-      "extend-to-business-day": { type: "boolean", default: false },
+      "extend-to-business-day": { type: "boolean" },
       "extra-holidays": { type: "string" },
       "list-presets": { type: "boolean", default: false },
     },
@@ -144,20 +145,14 @@ if (process.argv[1] && import.meta.main) {
   if (values["list-presets"]) {
     console.log(JSON.stringify(LEGAL_PRESETS, null, 2));
   } else {
-    const presetConfig = values.preset ? LEGAL_PRESETS[values.preset] : null;
-    if (values.preset && !presetConfig) {
-      throw new Error(`Preset desconhecido: ${values.preset}. Use --list-presets.`);
-    }
     const days = values.days != null
       ? (/^\d+$/.test(values.days) ? Number(values.days) : NaN)
-      : presetConfig?.days ?? NaN;
-    const mode = values.mode ?? presetConfig?.mode ?? "calendar";
-    const extendToBusinessDay = values["extend-to-business-day"] || Boolean(presetConfig?.extendToBusinessDay);
+      : undefined;
     const extraHolidays = values["extra-holidays"]
       ? values["extra-holidays"].split(",").map((s) => s.trim()).filter(Boolean)
       : [];
     console.log(JSON.stringify(deadline(values.start ?? "", days, {
-      mode, extendToBusinessDay, extraHolidays, preset: values.preset ?? null,
+      mode: values.mode, extendToBusinessDay: values["extend-to-business-day"], extraHolidays, preset: values.preset ?? null,
     }), null, 2));
   }
 }
