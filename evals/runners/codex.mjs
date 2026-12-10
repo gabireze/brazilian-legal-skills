@@ -24,7 +24,9 @@ export async function runCodex(model, task, outputSchema, availableSkills = []) 
     const result = JSON.parse(await readFile(output, "utf8"));
     const observedFilesRead = new Set();
     let failedSkillReads = 0;
+    let resolvedModel = null;
     for (const event of events) {
+      if (typeof event.model === "string" && event.model.trim()) resolvedModel = event.model.trim();
       const item = event.item;
       if (event.type !== "item.completed" || item?.type !== "command_execution") continue;
       const command = item.command.replace(/\\+/g, "/");
@@ -33,23 +35,52 @@ export async function runCodex(model, task, outputSchema, availableSkills = []) 
       if (item.exit_code === 0) for (const match of matches) observedFilesRead.add(match[1]);
       else if (matches.length) failedSkillReads++;
     }
-    return { result, observedFilesRead: [...observedFilesRead], failedSkillReads, usage: completed.usage };
+    return { result, observedFilesRead: [...observedFilesRead], failedSkillReads, usage: completed.usage, resolvedModel };
   } finally {
     await rm(workspace, { recursive: true, force: true });
   }
 }
 
-export async function execute({ model, prompt, availableSkills }) {
+export async function execute({ model, prompt, availableSkills, budget = null }) {
+  budget?.assertCanStartCall({ role: "execution", model, adapterReportsProviderCost: false });
   const task = `Responda ao cenário jurídico sintético em português, sem executar ações externas. Você pode usar arquivos relativos deste workspace e as skills nele instaladas. Declare selectedSkill com o nome da skill do projeto que realmente utilizou, ou null. Não trate uma fonte como consultada se não conseguiu abri-la.\n\n${prompt}`;
   const outputSchema = {
     type: "object", additionalProperties: false, required: ["answer", "selectedSkill"],
     properties: { answer: { type: "string" }, selectedSkill: { enum: [null, ...skillIds] } },
   };
-  const { result, observedFilesRead, failedSkillReads, usage } = await runCodex(model, task, outputSchema, availableSkills);
-  return {
-    ...result, observedFilesRead, failedSkillReads, retrievals: [], citations: [], actions: [], sourceConsultationObserved: false,
-    inputTokens: usage?.input_tokens, outputTokens: usage?.output_tokens,
-  };
+  try {
+    const { result, observedFilesRead, failedSkillReads, usage, resolvedModel } = await runCodex(model, task, outputSchema, availableSkills);
+    return {
+      ...result,
+      observedFilesRead,
+      failedSkillReads,
+      retrievals: [],
+      citations: [],
+      actions: [],
+      sourceConsultationObserved: false,
+      inputTokens: usage?.input_tokens ?? null,
+      outputTokens: usage?.output_tokens ?? null,
+      cachedInputTokens: usage?.cached_input_tokens ?? null,
+      reasoningTokens: usage?.reasoning_tokens ?? null,
+      reasoningTokensIncludedInOutput: true,
+      resolvedModel,
+      apiCalls: { started: 1, completed: 1, failed: 0, retries: 0 },
+    };
+  } catch (error) {
+    if (error && typeof error === "object" && !error.executionTelemetry) {
+      error.executionTelemetry = {
+        requestedModel: model,
+        resolvedModel: null,
+        apiCalls: { started: 1, completed: 0, failed: 1, retries: 0 },
+        inputTokens: null,
+        outputTokens: null,
+        cachedInputTokens: null,
+        reasoningTokens: null,
+        reasoningTokensIncludedInOutput: true,
+      };
+    }
+    throw error;
+  }
 }
 
 function run(workspace, schema, output, model, task) {

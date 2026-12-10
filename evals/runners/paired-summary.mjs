@@ -6,6 +6,7 @@ const round = (value) => Number(value.toFixed(4));
 export function pairedSummary(trials, read) {
   const groups = new Map();
   for (const { id, control, skill } of trials) {
+    if (control == null || skill == null) continue;
     const a = read(control);
     const b = read(skill);
     if (a == null || b == null) continue;
