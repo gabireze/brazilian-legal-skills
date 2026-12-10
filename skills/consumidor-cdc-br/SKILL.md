@@ -3,7 +3,7 @@ name: consumidor-cdc-br
 description: "Triagem jurídica e revisão B2C no Brasil para casos mistos que cruzam CDC, LGPD, Marco Civil e ECA Digital. Encaminha ou atua sozinha em termos, checkouts e comunicados."
 license: "Apache-2.0 AND CC-BY-4.0"
 metadata:
-  version: "2.2.1"
+  version: "2.3.0"
 ---
 
 # Consumo, privacidade e plataformas no Brasil

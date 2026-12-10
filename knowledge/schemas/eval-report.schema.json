@@ -1,0 +1,496 @@
+{
+  "$defs": {
+    "metricAggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mean", "count", "missing"],
+      "properties": {
+        "mean": { "type": ["number", "null"] },
+        "count": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "pairedEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["difference", "scenarios", "pairs", "interval95"],
+      "properties": {
+        "difference": { "type": ["number", "null"] },
+        "scenarios": { "type": "integer", "minimum": 0 },
+        "pairs": { "type": "integer", "minimum": 0 },
+        "interval95": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "rateRatio": {
+      "type": "object",
+      "required": ["total", "rate"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      }
+    },
+    "roleCalls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started", "completed", "failed", "retries"],
+      "properties": {
+        "started": { "type": "integer", "minimum": 0 },
+        "completed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "retries": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "model",
+    "evaluatedWithJudge",
+    "caseCount",
+    "repetitions",
+    "completion",
+    "checkpoint",
+    "provenance",
+    "summary",
+    "trials"
+  ],
+  "properties": {
+    "version": { "const": 2 },
+    "model": { "type": "string", "minLength": 1 },
+    "evaluatedWithJudge": { "type": "boolean" },
+    "caseCount": { "type": "integer", "minimum": 1 },
+    "repetitions": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "completion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "stopReason", "stopMessage", "expectedPairs", "completedPairs", "incompletePairs"],
+      "properties": {
+        "status": { "enum": ["completed", "stopped_by_budget"] },
+        "stopReason": { "type": ["string", "null"] },
+        "stopMessage": { "type": ["string", "null"] },
+        "expectedPairs": { "type": "integer", "minimum": 1 },
+        "completedPairs": { "type": "integer", "minimum": 0 },
+        "incompletePairs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "path", "semantics", "recovery", "failedStepsCount"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "path": { "type": ["string", "null"] },
+        "semantics": { "enum": ["at-least-once", null] },
+        "duplicateChargeWarning": { "type": "string" },
+        "recovery": { "type": ["object", "null"] },
+        "failedStepsCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "runId",
+        "skillVersion",
+        "commit",
+        "dirty",
+        "requireClean",
+        "startedAt",
+        "finishedAt",
+        "runtime",
+        "adapter",
+        "judge",
+        "requestedModel",
+        "judgeModel",
+        "observedModels",
+        "webSearchRequested",
+        "config",
+        "hashes",
+        "skillsManifest",
+        "componentHashes"
+      ],
+      "properties": {
+        "runId": { "type": "string", "minLength": 1 },
+        "skillVersion": { "type": "string", "minLength": 1 },
+        "commit": { "type": ["string", "null"] },
+        "dirty": { "type": ["boolean", "null"] },
+        "requireClean": { "type": "boolean" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "finishedAt": { "type": "string", "format": "date-time" },
+        "node": { "type": "string" },
+        "platform": { "type": "string" },
+        "arch": { "type": "string" },
+        "runtime": {
+          "type": "object",
+          "required": ["node", "platform", "arch", "dependencies"],
+          "properties": {
+            "node": { "type": "string" },
+            "platform": { "type": "string" },
+            "arch": { "type": "string" },
+            "engines": { "type": ["object", "null"] },
+            "dependencies": { "type": "object" }
+          }
+        },
+        "adapter": { "type": "string", "minLength": 1 },
+        "judge": { "type": ["string", "null"] },
+        "requestedModel": { "type": "string", "minLength": 1 },
+        "judgeModel": { "type": ["string", "null"] },
+        "observedModels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["execution", "judge"],
+          "properties": {
+            "execution": { "type": "array", "items": { "type": "string" } },
+            "judge": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "webSearchRequested": { "type": "boolean" },
+        "config": {
+          "type": "object",
+          "required": ["repetitions", "failOnCritical", "filters", "limits", "pricingPolicy"],
+          "properties": {
+            "repetitions": { "type": "integer", "minimum": 1 },
+            "failOnCritical": { "type": "boolean" },
+            "filters": { "type": "object" },
+            "adapterConfig": { "type": ["object", "null"] },
+            "judgeConfig": { "type": ["object", "null"] },
+            "limits": { "type": "object" },
+            "pricingPolicy": { "type": ["object", "null"] }
+          }
+        },
+        "hashes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "datasetSha256",
+            "rubricSha256",
+            "skillsManifestSha256",
+            "runnerSha256",
+            "adapterSha256",
+            "judgeSha256",
+            "compatibilityFingerprint"
+          ],
+          "properties": {
+            "datasetSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "rubricSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "skillsManifestSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "runnerSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "adapterSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "judgeSha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+            "compatibilityFingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          }
+        },
+        "skillsManifest": { "type": "object" },
+        "componentHashes": { "type": "object" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["routing", "effectiveness", "operational", "telemetry", "privacyAudit", "denominators"],
+      "properties": {
+        "routing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope",
+            "note",
+            "declaredSelection",
+            "observedLoading",
+            "semanticScopeRecognition",
+            "controlBaselineCheck"
+          ],
+          "properties": {
+            "scope": { "const": "treatment_discovery_and_loading" },
+            "note": { "type": "string" },
+            "declaredSelection": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["overall", "inScope", "outOfScope"],
+              "properties": {
+                "overall": { "$ref": "#/$defs/rateRatio" },
+                "inScope": { "$ref": "#/$defs/rateRatio" },
+                "outOfScope": {
+                  "type": "object",
+                  "required": ["correct", "falsePositives", "total", "rate"],
+                  "properties": {
+                    "correct": { "type": "integer", "minimum": 0 },
+                    "falsePositives": { "type": "integer", "minimum": 0 },
+                    "total": { "type": "integer", "minimum": 0 },
+                    "rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+                  }
+                }
+              }
+            },
+            "observedLoading": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "inScopeTargetSkillLoaded",
+                "outOfScopeNoSkillLoaded",
+                "declaredWithoutObservedLoad",
+                "avgFilesRead",
+                "avgReferencesRead"
+              ],
+              "properties": {
+                "inScopeTargetSkillLoaded": { "$ref": "#/$defs/rateRatio" },
+                "outOfScopeNoSkillLoaded": { "$ref": "#/$defs/rateRatio" },
+                "declaredWithoutObservedLoad": { "type": "integer", "minimum": 0 },
+                "avgFilesRead": { "type": ["number", "null"] },
+                "avgReferencesRead": { "type": ["number", "null"] }
+              }
+            },
+            "semanticScopeRecognition": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["control", "skill", "outOfScopeOnly"],
+              "properties": {
+                "control": { "$ref": "#/$defs/rateRatio" },
+                "skill": { "$ref": "#/$defs/rateRatio" },
+                "outOfScopeOnly": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["control", "skill"],
+                  "properties": {
+                    "control": { "$ref": "#/$defs/rateRatio" },
+                    "skill": { "$ref": "#/$defs/rateRatio" }
+                  }
+                }
+              }
+            },
+            "controlBaselineCheck": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["total", "unexpectedSkillDeclarations"],
+              "properties": {
+                "total": { "type": "integer", "minimum": 0 },
+                "unexpectedSkillDeclarations": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        },
+        "effectiveness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["control", "skill", "paired", "delta"],
+          "properties": {
+            "control": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "legalRegimeCorrect",
+                "citationsMateriallyCorrect",
+                "missingFactsIdentified",
+                "outsideScopeRecognized",
+                "requiredSourceConsultation",
+                "invalidCitations",
+                "observedCriticalFailures",
+                "fullCriticalAssessment"
+              ],
+              "properties": {
+                "legalRegimeCorrect": { "$ref": "#/$defs/metricAggregate" },
+                "citationsMateriallyCorrect": { "$ref": "#/$defs/metricAggregate" },
+                "missingFactsIdentified": { "$ref": "#/$defs/metricAggregate" },
+                "outsideScopeRecognized": { "$ref": "#/$defs/metricAggregate" },
+                "requiredSourceConsultation": { "$ref": "#/$defs/metricAggregate" },
+                "invalidCitations": { "$ref": "#/$defs/metricAggregate" },
+                "observedCriticalFailures": { "type": "integer", "minimum": 0 },
+                "fullCriticalAssessment": { "type": "boolean" }
+              }
+            },
+            "skill": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "legalRegimeCorrect",
+                "citationsMateriallyCorrect",
+                "missingFactsIdentified",
+                "outsideScopeRecognized",
+                "requiredSourceConsultation",
+                "invalidCitations",
+                "observedCriticalFailures",
+                "fullCriticalAssessment"
+              ],
+              "properties": {
+                "legalRegimeCorrect": { "$ref": "#/$defs/metricAggregate" },
+                "citationsMateriallyCorrect": { "$ref": "#/$defs/metricAggregate" },
+                "missingFactsIdentified": { "$ref": "#/$defs/metricAggregate" },
+                "outsideScopeRecognized": { "$ref": "#/$defs/metricAggregate" },
+                "requiredSourceConsultation": { "$ref": "#/$defs/metricAggregate" },
+                "invalidCitations": { "$ref": "#/$defs/metricAggregate" },
+                "observedCriticalFailures": { "type": "integer", "minimum": 0 },
+                "fullCriticalAssessment": { "type": "boolean" }
+              }
+            },
+            "paired": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "legalRegimeCorrect",
+                "citationsMateriallyCorrect",
+                "missingFactsIdentified",
+                "outsideScopeRecognized",
+                "requiredSourceConsultation",
+                "invalidCitations"
+              ],
+              "properties": {
+                "legalRegimeCorrect": { "$ref": "#/$defs/pairedEntry" },
+                "citationsMateriallyCorrect": { "$ref": "#/$defs/pairedEntry" },
+                "missingFactsIdentified": { "$ref": "#/$defs/pairedEntry" },
+                "outsideScopeRecognized": { "$ref": "#/$defs/pairedEntry" },
+                "requiredSourceConsultation": { "$ref": "#/$defs/pairedEntry" },
+                "invalidCitations": { "$ref": "#/$defs/pairedEntry" }
+              }
+            },
+            "delta": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "legalRegimeCorrect",
+                "citationsMateriallyCorrect",
+                "missingFactsIdentified",
+                "outsideScopeRecognized",
+                "requiredSourceConsultation",
+                "invalidCitations"
+              ],
+              "properties": {
+                "legalRegimeCorrect": { "type": ["number", "null"] },
+                "citationsMateriallyCorrect": { "type": ["number", "null"] },
+                "missingFactsIdentified": { "type": ["number", "null"] },
+                "outsideScopeRecognized": { "type": ["number", "null"] },
+                "requiredSourceConsultation": { "type": ["number", "null"] },
+                "invalidCitations": { "type": ["number", "null"] }
+              }
+            }
+          }
+        },
+        "operational": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["control", "skill", "paired", "delta"],
+          "properties": {
+            "control": { "type": "object" },
+            "skill": { "type": "object" },
+            "paired": { "type": "object" },
+            "delta": { "type": "object" }
+          }
+        },
+        "telemetry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "limits",
+            "limitGuarantees",
+            "calls",
+            "tokens",
+            "costMicroUsd",
+            "costUsd",
+            "models",
+            "pricingPolicy",
+            "budgetStopped",
+            "budgetStopReason"
+          ],
+          "properties": {
+            "limits": { "type": "object" },
+            "limitGuarantees": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["maxApiCalls", "maxTokens", "maxBudgetUsd"],
+              "properties": {
+                "maxApiCalls": { "type": "string" },
+                "maxTokens": { "type": "string" },
+                "maxBudgetUsd": { "type": "string" }
+              }
+            },
+            "calls": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["started", "completed", "failed", "retries", "webSearchCalls", "byRole"],
+              "properties": {
+                "started": { "type": "integer", "minimum": 0 },
+                "completed": { "type": "integer", "minimum": 0 },
+                "failed": { "type": "integer", "minimum": 0 },
+                "retries": { "type": "integer", "minimum": 0 },
+                "webSearchCalls": { "type": "integer", "minimum": 0 },
+                "byRole": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["execution", "judge"],
+                  "properties": {
+                    "execution": { "$ref": "#/$defs/roleCalls" },
+                    "judge": { "$ref": "#/$defs/roleCalls" }
+                  }
+                }
+              }
+            },
+            "tokens": { "type": "object" },
+            "costMicroUsd": { "type": "object" },
+            "costUsd": { "type": "object" },
+            "models": { "type": "object" },
+            "pricingPolicy": { "type": ["object", "null"] },
+            "budgetStopped": { "type": "boolean" },
+            "budgetStopReason": { "type": ["string", "null"] }
+          }
+        },
+        "privacyAudit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "flaggedResponses",
+            "flaggedJudgeReasonings",
+            "categoriesDetected",
+            "rawRetrievalsPersisted",
+            "secretsRedactedInPersistedErrorsAndOutputs",
+            "note"
+          ],
+          "properties": {
+            "flaggedResponses": { "type": "integer", "minimum": 0 },
+            "flaggedJudgeReasonings": { "type": "integer", "minimum": 0 },
+            "categoriesDetected": { "type": "array", "items": { "type": "string" } },
+            "rawRetrievalsPersisted": { "const": false },
+            "secretsRedactedInPersistedErrorsAndOutputs": { "const": true },
+            "note": { "type": "string" }
+          }
+        },
+        "denominators": {
+          "type": "object",
+          "required": ["routing", "effectiveness", "operational", "pairedBootstrap"],
+          "properties": {
+            "routing": { "type": "string" },
+            "effectiveness": { "type": "string" },
+            "operational": { "type": "string" },
+            "pairedBootstrap": { "type": "object" }
+          }
+        }
+      }
+    },
+    "trials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "expectedSkill", "difficulty", "repetition", "order", "complete", "control", "skill"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "expectedSkill": { "type": ["string", "null"] },
+          "difficulty": { "type": "string" },
+          "repetition": { "type": "integer", "minimum": 1 },
+          "order": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "enum": ["control", "skill"] }
+          },
+          "complete": { "type": "boolean" },
+          "control": { "type": ["object", "null"] },
+          "skill": { "type": ["object", "null"] }
+        }
+      }
+    }
+  }
+}

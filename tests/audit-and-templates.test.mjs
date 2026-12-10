@@ -66,23 +66,58 @@ test("deadline calculator supports Brazilian business days, national holidays, r
   assert.equal(brazilNationalHolidays(2023).has("2023-11-20"), false);
 
   const anpdPreset = { preset: "anpd-incidente-geral" };
-  assert.equal(deadline("2026-04-02", undefined, anpdPreset).nominalEnd, "2026-04-07");
-  const anpd = deadline("2026-04-02", undefined, { ...anpdPreset, extraHolidays: ["2026-04-03"] });
+  const anpdBase = deadline("2026-04-02", undefined, anpdPreset);
+  assert.equal(anpdBase.nominalEnd, "2026-04-07");
+  assert.equal(anpdBase.calculationStatus, "mathematical_calculation_only");
+  assert.equal(anpdBase.legalConfirmationRequired, true);
+  assert.equal(anpdBase.calendar.id, "br-national-fixed");
+  assert.equal(anpdBase.calendar.version, "2024.1");
+  assert.equal(anpdBase.calendar.completeness, "partial_fixed_national_only");
+  assert.deepEqual(anpdBase.calendar.holidaysApplied, []);
+  assert.equal(anpdBase.legalRule.preset, "anpd-incidente-geral");
+
+  const anpd = deadline("2026-04-02", undefined, { ...anpdPreset, extraHolidays: ["2026-04-03", "2026-04-03", "2026-04-04"] });
   assert.equal(anpd.nominalEnd, "2026-04-08");
   assert.equal(anpd.effectiveEnd, "2026-04-08");
   assert.equal(anpd.sourceId, "BR-ANPD-RES-15-2024");
+  assert.equal(anpd.calendar.completeness, "partial_fixed_national_plus_extras");
+  assert.deepEqual(anpd.calendar.extraHolidaysProvided, ["2026-04-03", "2026-04-04"]);
+  // 2026-04-04 is Saturday, so only Friday 2026-04-03 appears in holidaysApplied.
+  assert.deepEqual(anpd.calendar.holidaysApplied, [{ date: "2026-04-03", sources: ["extra"] }]);
+
+  // Year transition: Dec 30 -> skips Jan 1 (2027 national fixed holiday) and records it in holidaysApplied.
+  const yearTransition = deadline("2026-12-30", 3, { mode: "business" });
+  assert.equal(yearTransition.nominalEnd, "2027-01-05");
+  assert.deepEqual(yearTransition.calendar.holidaysApplied, [{ date: "2027-01-01", sources: ["national_fixed"] }]);
+  assert.equal(yearTransition.legalRule, null);
+
+  // Consciência Negra transition (2023 vs 2024):
+  const beforeLaw = deadline("2023-11-17", 2, { mode: "business" });
+  assert.equal(beforeLaw.nominalEnd, "2023-11-21");
+  assert.deepEqual(beforeLaw.calendar.holidaysApplied, []);
+  const afterLaw = deadline("2024-11-19", 2, { mode: "business" });
+  assert.equal(afterLaw.nominalEnd, "2024-11-22");
+  assert.deepEqual(afterLaw.calendar.holidaysApplied, [{ date: "2024-11-20", sources: ["national_fixed"] }]);
 
   // Extra local holiday extends business day calculation
   const withLocalHoliday = deadline("2026-04-02", 3, { mode: "business", extraHolidays: ["2026-04-03", "2026-04-06"] });
   assert.equal(withLocalHoliday.nominalEnd, "2026-04-09");
+  assert.deepEqual(withLocalHoliday.calendar.holidaysApplied, [
+    { date: "2026-04-03", sources: ["extra"] },
+    { date: "2026-04-06", sources: ["extra"] },
+  ]);
 
-  // Calendar deadline landing on Saturday extends to Monday when requested
-  const extended = deadline("2026-04-04", 7, { mode: "calendar", extendToBusinessDay: true });
+  // Calendar deadline landing on Saturday extends to Monday when requested, and skips Monday extra holiday too
+  const extended = deadline("2026-04-04", 7, { mode: "calendar", extendToBusinessDay: true, extraHolidays: ["2026-04-13"] });
   assert.equal(extended.nominalEnd, "2026-04-11"); // Saturday
-  assert.equal(extended.effectiveEnd, "2026-04-13"); // Monday
+  assert.equal(extended.effectiveEnd, "2026-04-14"); // Tuesday (skipped Mon extra holiday)
   assert.equal(extended.extendedToBusinessDay, true);
+  assert.deepEqual(extended.calendar.holidaysApplied, [{ date: "2026-04-13", sources: ["extra"] }]);
+
   const lgpd = deadline("2026-03-27", undefined, { preset: "lgpd-acesso-completo" });
   assert.equal(lgpd.effectiveEnd, "2026-04-11");
+  assert.equal(lgpd.calendar.completeness, "not_applicable_calendar_days");
+  assert.equal(lgpd.calendar.usedForCalculation, false);
 });
 
 test("deadline rejects rules inconsistent with a legal preset through the API and CLI", () => {

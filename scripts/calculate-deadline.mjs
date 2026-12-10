@@ -3,6 +3,12 @@ import { isEntryPoint } from "./lib/entry-point.mjs";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+export const CALENDAR_METADATA = Object.freeze({
+  id: "br-national-fixed",
+  version: "2024.1",
+  statutoryBasis: "Feriados nacionais civis fixos (Lei 662/1949, Lei 6.802/1980, Lei 10.607/2002 e Lei 14.759/2023 a partir de 2024).",
+});
+
 export const LEGAL_PRESETS = {
   "cdc-arrependimento": {
     days: 7, mode: "calendar", extendToBusinessDay: false, sourceId: "BR-LEI-8078-1990", provision: "Art. 49",
@@ -60,13 +66,31 @@ export function brazilNationalHolidays(year) {
   return new Set(dates.map((date) => `${String(year).padStart(4, "0")}-${date}`));
 }
 
-function isNonBusinessDay(date, holidayCache, extraHolidays) {
+function inspectNonBusinessDay(date, holidayCache, extraHolidays) {
   const dow = date.getUTCDay();
-  if (dow === 0 || dow === 6) return true;
+  const isWeekend = dow === 0 || dow === 6;
   const year = date.getUTCFullYear();
   if (!holidayCache.has(year)) holidayCache.set(year, brazilNationalHolidays(year));
   const iso = formatIso(date);
-  return holidayCache.get(year).has(iso) || extraHolidays.has(iso);
+  const isNationalFixed = holidayCache.get(year).has(iso);
+  const isExtra = extraHolidays.has(iso);
+  return {
+    iso,
+    isNonBusiness: isWeekend || isNationalFixed || isExtra,
+    isWeekend,
+    isNationalFixed,
+    isExtra,
+  };
+}
+
+function recordAppliedHoliday(appliedMap, dayInfo) {
+  if (dayInfo.isWeekend) return;
+  const sources = [];
+  if (dayInfo.isNationalFixed) sources.push("national_fixed");
+  if (dayInfo.isExtra) sources.push("extra");
+  if (sources.length > 0 && !appliedMap.has(dayInfo.iso)) {
+    appliedMap.set(dayInfo.iso, sources);
+  }
 }
 
 export function deadline(start, days, options = {}) {
@@ -88,7 +112,9 @@ export function deadline(start, days, options = {}) {
   }
   const date = parseIsoDate(start);
   const extras = new Set(extraHolidays.map((entry) => formatIso(parseIsoDate(entry))));
+  const extraHolidaysProvided = [...extras].sort();
   const holidayCache = new Map();
+  const appliedHolidays = new Map();
 
   if (mode === "calendar") {
     date.setUTCDate(date.getUTCDate() + days);
@@ -96,7 +122,12 @@ export function deadline(start, days, options = {}) {
     let remaining = days;
     while (remaining > 0) {
       date.setUTCDate(date.getUTCDate() + 1);
-      if (!isNonBusinessDay(date, holidayCache, extras)) remaining--;
+      const dayInfo = inspectNonBusinessDay(date, holidayCache, extras);
+      if (dayInfo.isNonBusiness) {
+        recordAppliedHoliday(appliedHolidays, dayInfo);
+      } else {
+        remaining--;
+      }
     }
   }
 
@@ -105,12 +136,38 @@ export function deadline(start, days, options = {}) {
   let extended = false;
   if (mode === "calendar" && extendToBusinessDay) {
     const adjusted = new Date(date.getTime());
-    while (isNonBusinessDay(adjusted, holidayCache, extras)) {
+    while (true) {
+      const dayInfo = inspectNonBusinessDay(adjusted, holidayCache, extras);
+      if (!dayInfo.isNonBusiness) break;
+      recordAppliedHoliday(appliedHolidays, dayInfo);
       adjusted.setUTCDate(adjusted.getUTCDate() + 1);
       extended = true;
     }
     effectiveEnd = formatIso(adjusted);
   }
+
+  const calendarUsed = mode === "business" || extendToBusinessDay;
+  const completeness = !calendarUsed
+    ? "not_applicable_calendar_days"
+    : extraHolidaysProvided.length > 0
+      ? "partial_fixed_national_plus_extras"
+      : "partial_fixed_national_only";
+  const holidaysApplied = [...appliedHolidays.entries()]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([iso, sources]) => ({ date: iso, sources }));
+
+  const assumptions = [
+    "A contagem exclui o dia do termo inicial informado em start e utiliza calendário gregoriano em UTC sem efeito de horário de verão.",
+    mode === "business"
+      ? "Dias úteis pulam sábados, domingos, feriados nacionais fixos do calendário-base e datas fornecidas em extraHolidays."
+      : extendToBusinessDay
+        ? "Dias corridos contam todos os dias civis e prorrogam o vencimento para o próximo dia útil conforme o calendário-base e extraHolidays."
+        : "Dias corridos contam todos os dias civis sem prorrogação automática do vencimento.",
+  ];
+  const limitations = [
+    "Cálculo estritamente matemático; não confirma juridicamente o termo inicial, a regra vigente na data do fato nem eventual suspensão, interrupção, decadência ou contagem em dobro.",
+    "Feriados móveis (como Sexta-Feira da Paixão, Carnaval e Corpus Christi), feriados estaduais/municipais, pontos facultativos e suspensões administrativas ou forenses não são inferidos automaticamente e devem ser informados em extraHolidays quando aplicáveis.",
+  ];
 
   const result = {
     start,
@@ -122,6 +179,28 @@ export function deadline(start, days, options = {}) {
     basis: mode === "business"
       ? "brazil_business_days_excluding_start"
       : "calendar_days_excluding_start",
+    calculationStatus: "mathematical_calculation_only",
+    legalConfirmationRequired: true,
+    calendar: {
+      id: CALENDAR_METADATA.id,
+      version: CALENDAR_METADATA.version,
+      statutoryBasis: CALENDAR_METADATA.statutoryBasis,
+      usedForCalculation: calendarUsed,
+      completeness,
+      extraHolidaysProvided,
+      holidaysApplied,
+    },
+    legalRule: rule
+      ? {
+        preset,
+        sourceId: rule.sourceId,
+        provision: rule.provision,
+        applicability: rule.applicability,
+        presetVersion: "2026-12-10",
+      }
+      : null,
+    assumptions,
+    limitations,
     note: "Para dias úteis, usa fins de semana, feriados nacionais fixos e datas informadas. Confira o calendário aplicável e inclua feriados locais, Sexta-Feira da Paixão e suspensões de expediente quando couber.",
   };
   if (rule) {
