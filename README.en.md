@@ -23,7 +23,7 @@
 | [`eca-digital-br`](skills/eca-digital-br/SKILL.md) | Child & adolescent protection (Law 15.211/2025, Decree 12.880/2026, LGPD Art. 14) |
 | [`auditoria-produto-digital-br`](skills/auditoria-produto-digital-br/SKILL.md) | Authorized B2C codebase, UX, dark patterns, tracking SDKs and PII-in-logs audits |
 
-## Highlights (`v2.3.0`)
+## Highlights (`v2.3.1`)
 
 - **34 monitored official legal sources** ([`knowledge/sources/`](knowledge/sources/)) with weekly/monthly content & article-heading change tracking.
 - **20 editable templates with 100% JSON Schema coverage** plus automated draft auditing (`--check-draft`) against unfilled placeholders, exposed PII/secrets, and unknown source IDs.

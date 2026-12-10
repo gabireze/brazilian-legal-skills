@@ -3,7 +3,7 @@ name: auditoria-produto-digital-br
 description: "Audita código, checkout, cookies, SDKs, logs, termos e fluxos de apps e SaaS no Brasil sob CDC, LGPD, Marco Civil e ECA Digital. Ideal para devs, PMs e revisão técnica B2C."
 license: "Apache-2.0 AND CC-BY-4.0"
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
 ---
 
 # Auditoria técnica de produto digital B2C no Brasil

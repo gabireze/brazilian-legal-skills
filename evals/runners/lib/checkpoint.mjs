@@ -44,19 +44,8 @@ function appendJsonLineSync(filePath, record) {
   }
 }
 
-function stepPayloadFingerprint(record) {
-  if (record.stage === "execution") {
-    return sha256Json({
-      answer: record.run?.result?.answer ?? null,
-      selectedSkill: record.run?.result?.selectedSkill ?? null,
-      citations: record.run?.result?.citations ?? [],
-      filesRead: record.run?.filesRead ?? [],
-    });
-  }
-  if (record.stage === "judge") {
-    return sha256Json(record.assessment ?? null);
-  }
-  return sha256Json(record);
+function payloadFingerprint({ eventId, recordedAt, ...payload }) {
+  return sha256Json(payload);
 }
 
 export function acquireCheckpointLock(checkpointPath, { runId, pidChecker = isProcessAlive, host = getHostname() }) {
@@ -171,12 +160,85 @@ export function openCheckpoint({
     duplicateStepKeysIgnored: 0,
     recoveredCompletedSteps: 0,
     recoveredFailedSteps: 0,
+    uncertainCalls: 0,
   };
   const completedSteps = new Map();
   const completedFingerprints = new Map();
   const failedSteps = [];
   const telemetryEvents = [];
-  const seenEventIds = new Set();
+  const seenEvents = new Map();
+  const calls = new Map();
+  const journaledSteps = new Set();
+  let appendError = null;
+
+  function registerRecord(record) {
+    const fingerprint = payloadFingerprint(record);
+    if (record.eventId && seenEvents.has(record.eventId)) {
+      if (seenEvents.get(record.eventId) !== fingerprint) {
+        throw new Error(`Checkpoint corrompido: registros conflitantes para o evento ${record.eventId}.`);
+      }
+      recovery.duplicateEventsIgnored++;
+      return false;
+    }
+
+    if (typeof record.key !== "string" || !record.key) {
+      throw new Error(`Registro de checkpoint inválido em ${path}.`);
+    }
+    if (record.type === "call" && typeof record.callId === "string" && record.callId && record.eventId
+      && record.telemetry?.callsStarted === 1 && ["started", "settled"].includes(record.status)) {
+      const previous = calls.get(record.callId);
+      if ((record.status === "started" && previous)
+        || (record.status === "settled" && (previous?.status !== "started" || previous.key !== record.key
+          || previous.telemetry.role !== record.telemetry.role
+          || previous.telemetry.requestedModel !== record.telemetry.requestedModel
+          || previous.telemetry.retries !== record.telemetry.retries))) {
+        throw new Error(`Checkpoint corrompido: sequência inválida para a chamada ${record.callId}.`);
+      }
+      calls.set(record.callId, record);
+      journaledSteps.add(record.key);
+    } else if (record.type === "step" && ["ok", "error"].includes(record.status)) {
+      if (record.callTelemetryRecorded && !journaledSteps.has(record.key)) {
+        throw new Error(`Checkpoint corrompido: telemetria de chamada ausente para a etapa ${record.key}.`);
+      }
+      if (record.status === "error") {
+        failedSteps.push(record);
+      } else if (completedSteps.has(record.key)) {
+        if (completedFingerprints.get(record.key) !== fingerprint) {
+          throw new Error(`Checkpoint corrompido: registros conflitantes para a mesma etapa ${record.key}.`);
+        }
+        recovery.duplicateStepKeysIgnored++;
+        if (record.eventId) seenEvents.set(record.eventId, fingerprint);
+        return false;
+      } else {
+        completedSteps.set(record.key, record);
+        completedFingerprints.set(record.key, fingerprint);
+      }
+      if (!record.callTelemetryRecorded) telemetryEvents.push(record);
+    } else {
+      throw new Error(`Registro de checkpoint inválido em ${path}.`);
+    }
+    if (record.eventId) seenEvents.set(record.eventId, fingerprint);
+    return true;
+  }
+
+  function checkpointHandle(header) {
+    return {
+      path, header, completedSteps, failedSteps, telemetryEvents, recovery,
+      append(record) {
+        if (appendError) throw appendError;
+        if (!registerRecord(record)) return;
+        try {
+          appendJsonLineSync(path, record);
+        } catch (error) {
+          appendError = error;
+          throw error;
+        }
+      },
+      close() {
+        lock.release();
+      },
+    };
+  }
 
   try {
     const fileExists = existsSync(path);
@@ -197,29 +259,7 @@ export function openCheckpoint({
       };
       writeFileSync(path, "", "utf8");
       appendJsonLineSync(path, header);
-      return {
-        path,
-        header,
-        completedSteps,
-        failedSteps,
-        telemetryEvents,
-        recovery,
-        append(record) {
-          appendJsonLineSync(path, record);
-          if (record.type === "step") {
-            if (record.eventId) seenEventIds.add(record.eventId);
-            if (record.status === "ok" && !completedSteps.has(record.key)) {
-              completedSteps.set(record.key, record);
-              completedFingerprints.set(record.key, stepPayloadFingerprint(record));
-            } else if (record.status === "error") {
-              failedSteps.push(record);
-            }
-          }
-        },
-        close() {
-          lock.release();
-        },
-      };
+      return checkpointHandle(header);
     }
 
     if (!fileExists || fileSize === 0) {
@@ -276,7 +316,15 @@ export function openCheckpoint({
       throw new Error(`Checkpoint incompatível com a configuração atual${detail}. Inicie um novo checkpoint ou restaure a configuração original.`);
     }
 
-    // Mutate file on disk only AFTER verifying header and compatibility.
+    for (const record of parsedRecords.slice(1)) {
+      if (record.type !== "resume") registerRecord(record);
+    }
+    for (const call of calls.values()) {
+      if (call.status === "started") recovery.uncertainCalls++;
+      telemetryEvents.push(call);
+    }
+
+    // Repair the tail only after verifying the header and all complete records.
     if (recovery.truncatedTrailingLine) {
       truncateSync(path, validPrefixBytes);
     } else if (!hasTrailingNewline) {
@@ -286,35 +334,6 @@ export function openCheckpoint({
         fsyncSync(fd);
       } finally {
         closeSync(fd);
-      }
-    }
-
-    for (let i = 1; i < parsedRecords.length; i++) {
-      const record = parsedRecords[i];
-      if (record.type === "resume") continue;
-      if (record.type !== "step" || typeof record.key !== "string" || !["ok", "error"].includes(record.status)) {
-        throw new Error(`Registro de checkpoint inválido no índice ${i + 1} de ${path}.`);
-      }
-      if (record.eventId && seenEventIds.has(record.eventId)) {
-        recovery.duplicateEventsIgnored++;
-        continue;
-      }
-      if (record.eventId) seenEventIds.add(record.eventId);
-
-      telemetryEvents.push(record);
-      if (record.status === "ok") {
-        const fingerprint = stepPayloadFingerprint(record);
-        if (completedSteps.has(record.key)) {
-          if (completedFingerprints.get(record.key) !== fingerprint) {
-            throw new Error(`Checkpoint corrompido: registros conflitantes para a mesma etapa ${record.key}.`);
-          }
-          recovery.duplicateStepKeysIgnored++;
-          continue;
-        }
-        completedSteps.set(record.key, record);
-        completedFingerprints.set(record.key, fingerprint);
-      } else {
-        failedSteps.push(record);
       }
     }
 
@@ -331,31 +350,10 @@ export function openCheckpoint({
       truncatedTrailingLine: recovery.truncatedTrailingLine,
       duplicateEventsIgnored: recovery.duplicateEventsIgnored,
       duplicateStepKeysIgnored: recovery.duplicateStepKeysIgnored,
+      uncertainCalls: recovery.uncertainCalls,
     });
 
-    return {
-      path,
-      header,
-      completedSteps,
-      failedSteps,
-      telemetryEvents,
-      recovery,
-      append(record) {
-        appendJsonLineSync(path, record);
-        if (record.type === "step") {
-          if (record.eventId) seenEventIds.add(record.eventId);
-          if (record.status === "ok" && !completedSteps.has(record.key)) {
-            completedSteps.set(record.key, record);
-            completedFingerprints.set(record.key, stepPayloadFingerprint(record));
-          } else if (record.status === "error") {
-            failedSteps.push(record);
-          }
-        }
-      },
-      close() {
-        lock.release();
-      },
-    };
+    return checkpointHandle(header);
   } catch (error) {
     lock.release();
     throw error;

@@ -536,6 +536,42 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
     }
   };
 
+  function createCallJournal(key) {
+    let started = false;
+    const costs = [];
+    function persistCall(callId, status, telemetry) {
+      const eventId = `${callId}:${status}`;
+      checkpoint?.append({ type: "call", key, callId, status, eventId, recordedAt: new Date().toISOString(), telemetry });
+      return eventId;
+    }
+    return {
+      get used() { return started; },
+      start(callId, telemetry) {
+        persistCall(callId, "started", telemetry);
+        started = true;
+      },
+      finish(callId, telemetry) {
+        const eventId = persistCall(callId, "settled", telemetry);
+        const cost = budget.recordStep({ eventId, ...telemetry });
+        if (telemetry.usageUnknown !== false) costs.push(cost);
+      },
+      finalize(eventId, telemetry) {
+        if (!started) {
+          return telemetry.callsStarted > 0 || telemetry.callsFailed > 0
+            ? budget.recordStep({ eventId, ...telemetry })
+            : null;
+        }
+        if (!costs.length || costs.some((cost) => cost.costStatus === "unknown")) {
+          return { effectiveKnownMicroUsd: null, costStatus: "unknown" };
+        }
+        return {
+          effectiveKnownMicroUsd: costs.reduce((sum, cost) => sum + cost.effectiveKnownMicroUsd, 0),
+          costStatus: costs.some((cost) => cost.costStatus === "estimated") ? "estimated" : "provider_reported",
+        };
+      },
+    };
+  }
+
   try {
     outer: for (const [index, row] of selected.entries()) {
       for (let repetition = 1; repetition <= repetitions; repetition++) {
@@ -548,6 +584,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
           const filesRead = new Set();
           const availableSkills = mode === "control" ? [] : skillCatalog;
           const start = performance.now();
+          const callJournal = createCallJournal(execKey);
 
           try {
             budget.assertCanStartCall({
@@ -563,6 +600,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
               prompt: row.input.prompt,
               availableSkills,
               budget,
+              callJournal,
               readSkill(name, file = "SKILL.md") {
                 if (mode === "control" || !skillIds.includes(name) || isAbsolute(file)
                   || !/^(?:SKILL\.md|(?:assets|references)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:json|md))$/.test(file)) {
@@ -584,7 +622,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
 
             const eventId = randomUUID();
             const telemetry = normalizeStepTelemetry(result, { role: "execution", requestedModel: values.model });
-            const costRecord = budget.recordStep({ eventId, ...telemetry });
+            const costRecord = callJournal.finalize(eventId, telemetry);
             const runRecord = buildRunRecord(
               row,
               mode,
@@ -608,6 +646,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
               status: "ok",
               run: runRecord,
               telemetry,
+              ...(callJournal.used && { callTelemetryRecorded: true }),
             });
           } catch (error) {
             const eventId = randomUUID();
@@ -620,9 +659,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
               fallbackCompleted: 0,
               fallbackFailed: isBudget ? 0 : 1,
             });
-            if (telemetry.callsStarted > 0 || telemetry.callsFailed > 0) {
-              budget.recordStep({ eventId, ...telemetry });
-            }
+            callJournal.finalize(eventId, telemetry);
             persistStep({
               type: "step",
               eventId,
@@ -636,6 +673,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
               status: "error",
               error: sanitizeError(error),
               telemetry,
+              ...(callJournal.used && { callTelemetryRecorded: true }),
             });
             if (isBudget) {
               stoppedByBudget = error;
@@ -654,6 +692,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
             if (!execStep) continue;
 
             const start = performance.now();
+            const callJournal = createCallJournal(judgeKey);
             try {
               budget.assertCanStartCall({
                 role: "judge",
@@ -666,6 +705,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
                 scenario: row,
                 answer: execStep.run.result.answer,
                 budget,
+                callJournal,
               });
               const { telemetry: rawJudgeTelemetry, ...rawFields } = rawAssessment ?? {};
               const assessment = {
@@ -677,7 +717,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
                 role: "judge",
                 requestedModel: requestedJudgeModel,
               });
-              budget.recordStep({ eventId, ...judgeTelemetry });
+              callJournal.finalize(eventId, judgeTelemetry);
               persistStep({
                 type: "step",
                 eventId,
@@ -693,6 +733,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
                 latencyMs: rawJudgeTelemetry?.latencyMs ?? Math.round(performance.now() - start),
                 assessment,
                 telemetry: judgeTelemetry,
+                ...(callJournal.used && { callTelemetryRecorded: true }),
               });
             } catch (error) {
               const eventId = randomUUID();
@@ -705,9 +746,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
                 fallbackCompleted: 0,
                 fallbackFailed: isBudget ? 0 : 1,
               });
-              if (judgeTelemetry.callsStarted > 0 || judgeTelemetry.callsFailed > 0) {
-                budget.recordStep({ eventId, ...judgeTelemetry });
-              }
+              callJournal.finalize(eventId, judgeTelemetry);
               persistStep({
                 type: "step",
                 eventId,
@@ -722,6 +761,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
                 status: "error",
                 error: sanitizeError(error),
                 telemetry: judgeTelemetry,
+                ...(callJournal.used && { callTelemetryRecorded: true }),
               });
               if (isBudget) {
                 stoppedByBudget = error;
@@ -827,7 +867,7 @@ export async function runComparisonCli(argv = process.argv.slice(2)) {
         enabled: true,
         path: values.checkpoint,
         semantics: "at-least-once",
-        duplicateChargeWarning: "Se o provedor processar uma requisição e o processo for interrompido antes da gravação durável no checkpoint, --resume poderá reexecutar essa etapa.",
+        duplicateChargeWarning: "Uma etapa interrompida pode ser reexecutada. Chamadas sem conclusão persistida têm cobrança incerta e exigem conciliação com o provedor.",
         recovery: checkpoint.recovery,
         failedStepsCount: failedSteps.length,
       }

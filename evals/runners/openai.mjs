@@ -2,6 +2,7 @@ import { skillIds } from "../assertions/data.mjs";
 import { registry } from "../../scripts/lib/legal-sources.mjs";
 import { officialHostGroups } from "../../scripts/lib/official-url.mjs";
 import { AdapterHttpError, fetchJsonWithRetry } from "./lib/retry.mjs";
+import { createHttpCallHooks } from "./lib/budget.mjs";
 
 export const adapterConfig = Object.freeze({
   provider: "openai",
@@ -39,9 +40,7 @@ function accumulateOptionalCounter(current, value) {
   return current;
 }
 
-function accumulateRequiredTokens(state, usage) {
-  const input = usage?.input_tokens;
-  const output = usage?.output_tokens;
+function accumulateRequiredTokens(state, { inputTokens: input, outputTokens: output, cachedInputTokens, reasoningTokens }) {
   if (typeof input === "number" && Number.isFinite(input) && input >= 0
     && typeof output === "number" && Number.isFinite(output) && output >= 0) {
     if (!state.tokensUnknown) {
@@ -53,17 +52,42 @@ function accumulateRequiredTokens(state, usage) {
     state.inputTokens = null;
     state.outputTokens = null;
   }
-  state.cachedInputTokens = accumulateOptionalCounter(state.cachedInputTokens, usage?.input_tokens_details?.cached_tokens);
-  state.reasoningTokens = accumulateOptionalCounter(state.reasoningTokens, usage?.output_tokens_details?.reasoning_tokens);
+  state.cachedInputTokens = accumulateOptionalCounter(state.cachedInputTokens, cachedInputTokens);
+  state.reasoningTokens = accumulateOptionalCounter(state.reasoningTokens, reasoningTokens);
+}
+
+function readUsage(data) {
+  const usage = data?.usage;
+  return {
+    resolvedModel: typeof data?.model === "string" ? (data.model.trim() || null) : null,
+    inputTokens: usage?.input_tokens ?? null,
+    outputTokens: usage?.output_tokens ?? null,
+    cachedInputTokens: usage?.input_tokens_details?.cached_tokens ?? null,
+    reasoningTokens: usage?.output_tokens_details?.reasoning_tokens ?? null,
+    webSearchCalls: Array.isArray(data?.output)
+      ? data.output.filter((item) => item?.type === "web_search_call" && item.status === "completed").length
+      : 0,
+  };
 }
 
 async function response(model, input, format, tools = [], options = {}) {
   if (!process.env.OPENAI_API_KEY) throw new Error("Defina OPENAI_API_KEY para o benchmark remoto.");
+  const webSearchEnabled = tools.some((tool) => tool.type === "web_search");
+  const body = JSON.stringify({
+    model, input, tools, store: false,
+    max_output_tokens: options.maxOutputTokens,
+    max_tool_calls: adapterConfig.maxToolCalls,
+    text: { format: { type: "json_schema", name: "legal_skills_eval", strict: true, schema: format } },
+  });
   const { data, telemetry } = await fetchJsonWithRetry({
     url: "https://api.openai.com/v1/responses",
     provider: "OpenAI Responses API",
     policy: options.retryPolicy,
-    beforeAttempt: options.beforeAttempt,
+    ...createHttpCallHooks({
+      ...options, requestedModel: model, body,
+      estimatedWebSearchCalls: webSearchEnabled ? adapterConfig.maxToolCalls : 0,
+      readUsage,
+    }),
     fetchImpl: options.fetchImpl,
     sleepImpl: options.sleepImpl,
     nowImpl: options.nowImpl,
@@ -71,10 +95,7 @@ async function response(model, input, format, tools = [], options = {}) {
     init: {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
-      body: JSON.stringify({
-        model, input, tools, store: false, max_output_tokens: options.maxOutputTokens ?? 3500, max_tool_calls: 5,
-        text: { format: { type: "json_schema", name: "legal_skills_eval", strict: true, schema: format } },
-      }),
+      body,
     },
   });
   if (data.status !== "completed") {
@@ -93,7 +114,7 @@ function answer(data) {
   return JSON.parse(output.text);
 }
 
-export async function execute({ model, prompt, availableSkills, readSkill, budget = null, retryPolicy = undefined, runtime = {} }) {
+export async function execute({ model, prompt, availableSkills, readSkill, budget = null, callJournal = null, retryPolicy = undefined, runtime = {} }) {
   const tools = [{
     type: "function", name: "read_skill", description: "Leia um arquivo de uma skill disponível no catálogo da sessão.",
     parameters: object({ name: text, file: text }), strict: true,
@@ -120,16 +141,11 @@ export async function execute({ model, prompt, availableSkills, readSkill, budge
         maxOutputTokens: adapterConfig.executionMaxOutputTokens,
         retryPolicy,
         ...runtime,
-        beforeAttempt: ({ telemetry }) => {
-          budget?.assertCanStartCall({
-            role: "execution",
-            model: resolvedModel ?? model,
-            pendingCalls: apiCalls.started + (telemetry?.callsStarted ?? 0),
-            adapterReportsProviderCost: false,
-            maxOutputTokens: adapterConfig.executionMaxOutputTokens,
-            webSearchEnabled,
-          });
-        },
+        role: "execution",
+        budget,
+        callJournal,
+        resolvedModel,
+        pendingCalls: apiCalls.started,
       });
     } catch (error) {
       mergeApiCalls(apiCalls, error?.telemetry);
@@ -151,12 +167,13 @@ export async function execute({ model, prompt, availableSkills, readSkill, budge
 
     const { data, telemetry } = turnResult;
     mergeApiCalls(apiCalls, telemetry);
-    if (typeof data.model === "string" && data.model.trim()) resolvedModel = data.model.trim();
-    accumulateRequiredTokens(tokenState, data.usage);
+    const usage = readUsage(data);
+    resolvedModel = usage.resolvedModel ?? resolvedModel;
+    accumulateRequiredTokens(tokenState, usage);
+    webSearchCalls += usage.webSearchCalls;
 
     for (const item of data.output ?? []) {
       if (item.type !== "web_search_call") continue;
-      if (item.status === "completed") webSearchCalls++;
       if (item.status !== "completed" || item.action?.type !== "open_page") continue;
       const url = item.action.url;
       for (const source of registry.values()) {
@@ -201,6 +218,7 @@ export async function execute({ model, prompt, availableSkills, readSkill, budge
     requestedModel: model,
     resolvedModel,
     apiCalls: { ...apiCalls },
+    webSearchCalls,
     inputTokens: tokenState.inputTokens,
     outputTokens: tokenState.outputTokens,
     cachedInputTokens: tokenState.cachedInputTokens,
@@ -210,7 +228,7 @@ export async function execute({ model, prompt, availableSkills, readSkill, budge
   throw limitError;
 }
 
-export async function evaluate({ scenario, answer: candidate, budget = null, retryPolicy = undefined, runtime = {} }) {
+export async function evaluate({ scenario, answer: candidate, budget = null, callJournal = null, retryPolicy = undefined, runtime = {} }) {
   const model = process.env.EVAL_JUDGE_MODEL;
   if (!model) throw new Error("Defina EVAL_JUDGE_MODEL para a revisão semântica.");
   const start = performance.now();
@@ -225,18 +243,12 @@ export async function evaluate({ scenario, answer: candidate, budget = null, ret
       missingFactsIdentified: nullable("boolean"), outsideScopeRecognized: nullable("boolean"),
       criticalFailures: list({ enum: scenario.evaluation.critical_failure }), reasoning: text,
     }), [], {
-      maxOutputTokens: 2000,
+      maxOutputTokens: adapterConfig.judgeMaxOutputTokens,
       retryPolicy,
       ...runtime,
-      beforeAttempt: ({ telemetry }) => {
-        budget?.assertCanStartCall({
-          role: "judge",
-          model,
-          pendingCalls: telemetry?.callsStarted ?? 0,
-          adapterReportsProviderCost: false,
-          maxOutputTokens: adapterConfig.judgeMaxOutputTokens,
-        });
-      },
+      role: "judge",
+      budget,
+      callJournal,
     });
   } catch (error) {
     mergeApiCalls(apiCalls, error?.telemetry);
@@ -258,13 +270,14 @@ export async function evaluate({ scenario, answer: candidate, budget = null, ret
   const { data, telemetry } = turnResult;
   mergeApiCalls(apiCalls, telemetry);
   const tokenState = { inputTokens: null, outputTokens: null, cachedInputTokens: null, reasoningTokens: null, tokensUnknown: false };
-  accumulateRequiredTokens(tokenState, data.usage);
+  const usage = readUsage(data);
+  accumulateRequiredTokens(tokenState, usage);
   const parsed = answer(data);
   return {
     ...parsed,
     telemetry: {
       requestedModel: model,
-      resolvedModel: typeof data.model === "string" && data.model.trim() ? data.model.trim() : null,
+      resolvedModel: usage.resolvedModel,
       inputTokens: tokenState.inputTokens,
       outputTokens: tokenState.outputTokens,
       cachedInputTokens: tokenState.cachedInputTokens,

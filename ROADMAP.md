@@ -1,6 +1,6 @@
 # Roadmap
 
-## Base implementada (`v2.3.0`)
+## Base implementada (`v2.3.1`)
 
 - Catálogo com 34 fontes oficiais, políticas compartilhadas (`shared/`) e pacotes autônomos com manifestos SHA-256 e alvo Agensi.
 - Monitor de conteúdo com relatório JSON, cadências semanal/mensal, comparação de artigos alterados e cobertura por fonte registrada.

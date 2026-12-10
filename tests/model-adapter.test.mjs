@@ -359,6 +359,78 @@ test("retry policy stops before next attempt when global call budget is exhauste
   assert.equal(calls, 1);
 });
 
+test("HTTP adapters enforce token and cost budgets between turns, with usage priced per response", async (t) => {
+  setEnvTemp(t, { OPENAI_API_KEY: "test-only", GEMINI_API_KEY: "test-only", EVAL_WEB_SEARCH: undefined });
+  const scenarios = [
+    {
+      execute,
+      model: "openai",
+      usage: { status: "completed", model: "openai-snapshot", usage: { input_tokens: 7000, output_tokens: 3000 },
+        output: [{ type: "function_call", name: "read_skill", call_id: "read", arguments: "{}" }] },
+      unknownUsage: { usage: {} },
+    },
+    {
+      execute: executeGemini,
+      model: "gemini",
+      usage: { modelVersion: "gemini-snapshot",
+        usageMetadata: { promptTokenCount: 6000, toolUsePromptTokenCount: 1000, candidatesTokenCount: 2000, thoughtsTokenCount: 1000 },
+        candidates: [{ content: { parts: [{ functionCall: { name: "read_skill", args: {} } }] } }] },
+      unknownUsage: { usageMetadata: {} },
+    },
+  ];
+  for (const adapter of scenarios) {
+    const pricingPolicy = { models: {
+      [adapter.model]: { inputPer1M: 1, outputPer1M: 1 },
+      [`${adapter.model}-snapshot`]: { inputPer1M: 2, outputPer1M: 2 },
+    } };
+    for (const [limits, limitType, reply] of [
+      [{ maxTokens: 10_000 }, "max-tokens", adapter.usage],
+      [{ maxBudgetUsd: 0.015 }, "max-budget-usd", adapter.usage],
+      [{ maxTokens: 1000 }, "unknown-tokens", { ...adapter.usage, ...adapter.unknownUsage }],
+    ]) {
+      const budget = createBudgetTracker({ ...limits, pricingPolicy });
+      let calls = 0;
+      await assert.rejects(adapter.execute({
+        model: adapter.model, prompt: "Caso", availableSkills: [], readSkill: () => "Trecho",
+        budget, runtime: { fetchImpl: async () => {
+          calls++;
+          return Response.json(reply);
+        } },
+      }), (error) => error.limitType === limitType);
+      assert.equal(calls, 1);
+      const telemetry = budget.snapshot();
+      assert.equal(telemetry.calls.started, 1);
+      assert.equal(telemetry.tokens.total, limitType === "unknown-tokens" ? 0 : 10_000);
+      assert.equal(telemetry.costMicroUsd.effectiveKnown, limitType === "unknown-tokens" ? 0 : 20_000);
+    }
+  }
+});
+
+test("HTTP reserves cover request content, multiple searches and reasoning before fetch", async (t) => {
+  setEnvTemp(t, { OPENAI_API_KEY: "test-only", GEMINI_API_KEY: "test-only", EVAL_WEB_SEARCH: "1", EVAL_JUDGE_MODEL: "judge" });
+  const pricingPolicy = { webSearchPerCallUsd: 0.01, models: {
+    model: { inputPer1M: 1, outputPer1M: 1 },
+    judge: { inputPer1M: 1, outputPer1M: 1, reasoningPer1M: 10 },
+  } };
+  let calls = 0;
+  const runtime = { fetchImpl: async () => { calls++; throw new Error("Unexpected provider request"); } };
+  for (const run of [execute, executeGemini]) {
+    await assert.rejects(run({
+      model: "model", prompt: "Caso", availableSkills: [], readSkill: () => "",
+      budget: createBudgetTracker({ maxBudgetUsd: 0.02, pricingPolicy }), runtime,
+    }), (error) => error.limitType === "max-budget-usd");
+  }
+  for (const judge of [evaluateOpenAi, evaluateGemini]) {
+    const scenario = { input: { prompt: "Caso" }, expected: {}, evaluation: { critical_failure: ["x"] } };
+    for (const [answer, maxBudgetUsd] of [["Curta", 0.01], ["Longa ".repeat(10_000), 0.04]]) {
+      await assert.rejects(judge({
+        scenario, answer, budget: createBudgetTracker({ maxBudgetUsd, pricingPolicy }), runtime,
+      }), (error) => error.limitType === "max-budget-usd");
+    }
+  }
+  assert.equal(calls, 0);
+});
+
 test("compare runner produces v2 report separating routing from effectiveness and passes JSON Schema", (t) => {
   const temp = mkdtempSync(join(tmpdir(), "legal-eval-filter-"));
   t.after(() => rmSync(temp, { recursive: true, force: true }));

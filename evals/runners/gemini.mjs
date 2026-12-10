@@ -1,12 +1,14 @@
 import { skillIds } from "../assertions/data.mjs";
 import { registry } from "../../scripts/lib/legal-sources.mjs";
 import { fetchJsonWithRetry } from "./lib/retry.mjs";
+import { createHttpCallHooks } from "./lib/budget.mjs";
 
 export const adapterConfig = Object.freeze({
   provider: "gemini",
   maxTurns: 6,
   executionMaxOutputTokens: 3500,
   judgeMaxOutputTokens: 2000,
+  webSearchQueriesForReserve: 5,
 });
 
 const text = { type: "STRING" };
@@ -55,9 +57,7 @@ function accumulateOptionalCounter(current, value) {
   return current;
 }
 
-function accumulateGeminiTokens(state, usageMetadata) {
-  const input = usageMetadata?.promptTokenCount;
-  const output = usageMetadata?.candidatesTokenCount;
+function accumulateGeminiTokens(state, { inputTokens: input, outputTokens: output, cachedInputTokens, reasoningTokens }) {
   if (typeof input === "number" && Number.isFinite(input) && input >= 0
     && typeof output === "number" && Number.isFinite(output) && output >= 0) {
     if (!state.tokensUnknown) {
@@ -69,19 +69,40 @@ function accumulateGeminiTokens(state, usageMetadata) {
     state.inputTokens = null;
     state.outputTokens = null;
   }
-  state.cachedInputTokens = accumulateOptionalCounter(state.cachedInputTokens, usageMetadata?.cachedContentTokenCount);
-  state.reasoningTokens = accumulateOptionalCounter(state.reasoningTokens, usageMetadata?.thoughtsTokenCount);
+  state.cachedInputTokens = accumulateOptionalCounter(state.cachedInputTokens, cachedInputTokens);
+  state.reasoningTokens = accumulateOptionalCounter(state.reasoningTokens, reasoningTokens);
+}
+
+function readUsage(data) {
+  const usage = data?.usageMetadata;
+  const queries = data?.candidates?.[0]?.groundingMetadata?.webSearchQueries;
+  const promptTokens = usage?.promptTokenCount;
+  return {
+    resolvedModel: typeof data?.modelVersion === "string" ? (data.modelVersion.trim() || null) : null,
+    inputTokens: Number.isSafeInteger(promptTokens) && promptTokens >= 0
+      ? accumulateOptionalCounter(promptTokens, usage.toolUsePromptTokenCount)
+      : null,
+    outputTokens: usage?.candidatesTokenCount ?? null,
+    cachedInputTokens: usage?.cachedContentTokenCount ?? null,
+    reasoningTokens: usage?.thoughtsTokenCount ?? null,
+    reasoningTokensIncludedInOutput: false,
+    webSearchCalls: Array.isArray(queries) ? queries.length : 0,
+  };
 }
 
 async function generate(model, body, options = {}) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("Defina GEMINI_API_KEY para o benchmark via Gemini API.");
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const payload = JSON.stringify(body);
   return fetchJsonWithRetry({
     url: endpoint,
     provider: "Gemini API",
     policy: options.retryPolicy,
-    beforeAttempt: options.beforeAttempt,
+    ...createHttpCallHooks({
+      ...options, requestedModel: model, body: payload,
+      maxOutputTokens: body.generationConfig.maxOutputTokens, readUsage,
+    }),
     fetchImpl: options.fetchImpl,
     sleepImpl: options.sleepImpl,
     nowImpl: options.nowImpl,
@@ -89,7 +110,7 @@ async function generate(model, body, options = {}) {
     init: {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify(body),
+      body: payload,
     },
   });
 }
@@ -111,7 +132,7 @@ function extractRetrievals(data) {
   return retrievals;
 }
 
-export async function execute({ model, prompt, availableSkills, readSkill, budget = null, retryPolicy = undefined, runtime = {} }) {
+export async function execute({ model, prompt, availableSkills, readSkill, budget = null, callJournal = null, retryPolicy = undefined, runtime = {} }) {
   const tools = [{
     functionDeclarations: [{
       name: "read_skill",
@@ -155,16 +176,13 @@ export async function execute({ model, prompt, availableSkills, readSkill, budge
       }, {
         retryPolicy,
         ...runtime,
-        beforeAttempt: ({ telemetry }) => {
-          budget?.assertCanStartCall({
-            role: "execution",
-            model: resolvedModel ?? model,
-            pendingCalls: apiCalls.started + (telemetry?.callsStarted ?? 0),
-            adapterReportsProviderCost: false,
-            maxOutputTokens: adapterConfig.executionMaxOutputTokens,
-            webSearchEnabled,
-          });
-        },
+        role: "execution",
+        budget,
+        callJournal,
+        resolvedModel,
+        pendingCalls: apiCalls.started,
+        // Google Search determines query count server-side.
+        estimatedWebSearchCalls: webSearchEnabled ? Math.max(adapterConfig.webSearchQueriesForReserve, webSearchCalls) : 0,
       });
     } catch (error) {
       mergeApiCalls(apiCalls, error?.telemetry);
@@ -186,10 +204,10 @@ export async function execute({ model, prompt, availableSkills, readSkill, budge
 
     const { data, telemetry } = turnResult;
     mergeApiCalls(apiCalls, telemetry);
-    if (typeof data.modelVersion === "string" && data.modelVersion.trim()) resolvedModel = data.modelVersion.trim();
-    accumulateGeminiTokens(tokenState, data.usageMetadata);
-    const searchQueries = data?.candidates?.[0]?.groundingMetadata?.webSearchQueries;
-    if (Array.isArray(searchQueries)) webSearchCalls += searchQueries.length;
+    const usage = readUsage(data);
+    resolvedModel = usage.resolvedModel ?? resolvedModel;
+    accumulateGeminiTokens(tokenState, usage);
+    webSearchCalls += usage.webSearchCalls;
     retrievals.push(...extractRetrievals(data));
     const parts = data.candidates?.[0]?.content?.parts ?? [];
     const calls = parts.filter((part) => part.functionCall);
@@ -241,6 +259,7 @@ export async function execute({ model, prompt, availableSkills, readSkill, budge
     requestedModel: model,
     resolvedModel,
     apiCalls: { ...apiCalls },
+    webSearchCalls,
     inputTokens: tokenState.inputTokens,
     outputTokens: tokenState.outputTokens,
     cachedInputTokens: tokenState.cachedInputTokens,
@@ -250,7 +269,7 @@ export async function execute({ model, prompt, availableSkills, readSkill, budge
   throw limitError;
 }
 
-export async function evaluate({ scenario, answer: candidate, budget = null, retryPolicy = undefined, runtime = {} }) {
+export async function evaluate({ scenario, answer: candidate, budget = null, callJournal = null, retryPolicy = undefined, runtime = {} }) {
   const model = process.env.EVAL_JUDGE_MODEL;
   if (!model) throw new Error("Defina EVAL_JUDGE_MODEL para a revisão semântica.");
   const start = performance.now();
@@ -282,20 +301,14 @@ export async function evaluate({ scenario, answer: candidate, budget = null, ret
       generationConfig: {
         responseMimeType: "application/json",
         responseSchema: judgeSchema,
-        maxOutputTokens: 2000,
+        maxOutputTokens: adapterConfig.judgeMaxOutputTokens,
       },
     }, {
       retryPolicy,
       ...runtime,
-      beforeAttempt: ({ telemetry }) => {
-        budget?.assertCanStartCall({
-          role: "judge",
-          model,
-          pendingCalls: telemetry?.callsStarted ?? 0,
-          adapterReportsProviderCost: false,
-          maxOutputTokens: adapterConfig.judgeMaxOutputTokens,
-        });
-      },
+      role: "judge",
+      budget,
+      callJournal,
     });
   } catch (error) {
     mergeApiCalls(apiCalls, error?.telemetry);
@@ -317,14 +330,15 @@ export async function evaluate({ scenario, answer: candidate, budget = null, ret
   const { data, telemetry } = turnResult;
   mergeApiCalls(apiCalls, telemetry);
   const tokenState = { inputTokens: null, outputTokens: null, cachedInputTokens: null, reasoningTokens: null, tokensUnknown: false };
-  accumulateGeminiTokens(tokenState, data.usageMetadata);
+  const usage = readUsage(data);
+  accumulateGeminiTokens(tokenState, usage);
   const textPart = data.candidates?.[0]?.content?.parts?.find((part) => typeof part.text === "string");
   if (!textPart) throw new Error("O avaliador Gemini não produziu a saída estruturada.");
   return {
     ...JSON.parse(textPart.text),
     telemetry: {
       requestedModel: model,
-      resolvedModel: typeof data.modelVersion === "string" && data.modelVersion.trim() ? data.modelVersion.trim() : null,
+      resolvedModel: usage.resolvedModel,
       inputTokens: tokenState.inputTokens,
       outputTokens: tokenState.outputTokens,
       cachedInputTokens: tokenState.cachedInputTokens,
