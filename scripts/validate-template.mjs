@@ -5,6 +5,7 @@ import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import { isEntryPoint } from "./lib/entry-point.mjs";
 import { registry } from "./lib/legal-sources.mjs";
+import { scanSensitiveData } from "./lib/sensitive-data.mjs";
 
 const ajv = new Ajv({ allErrors: true, strict: true });
 addFormats(ajv);
@@ -34,21 +35,6 @@ for (const skill of readdirSync(templates, { withFileTypes: true })) {
   }
 }
 
-function luhnValid(digits) {
-  let sum = 0;
-  let alt = false;
-  for (let i = digits.length - 1; i >= 0; i--) {
-    let n = Number(digits[i]);
-    if (alt) {
-      n *= 2;
-      if (n > 9) n -= 9;
-    }
-    sum += n;
-    alt = !alt;
-  }
-  return sum % 10 === 0;
-}
-
 export function auditDraft(text, { knownSourceIds = registry } = {}) {
   const issues = [];
   const withoutLinks = text.replace(/\[[^\]]+\]\([^)]+\)/g, "");
@@ -58,16 +44,20 @@ export function auditDraft(text, { knownSourceIds = registry } = {}) {
   if (placeholders.length > 0) {
     issues.push({ type: "unfilled_placeholder", count: placeholders.length, samples: placeholders.slice(0, 5) });
   }
-  if (/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/.test(text)) {
+  const sensitive = scanSensitiveData(text, {
+    includeCnpj: false,
+    includeEmail: false,
+    includePhone: false,
+    includePersonalFields: false,
+    includeRg: false,
+  });
+  if (sensitive.categories.includes("cpf")) {
     issues.push({ type: "unmasked_cpf", message: "CPF em texto claro encontrado na minuta." });
   }
-  const cardMatches = [...text.matchAll(/\b(?:\d[ -]?){13,19}\b/g)]
-    .map((m) => m[0].replace(/\D/g, ""))
-    .filter((digits) => digits.length >= 13 && digits.length <= 19 && luhnValid(digits));
-  if (cardMatches.length > 0) {
+  if (sensitive.categories.includes("payment_card")) {
     issues.push({ type: "unmasked_payment_card", message: "Possível número de cartão sem mascaramento encontrado." });
   }
-  if (/\b(?:sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|Bearer\s+[A-Za-z0-9._-]{20,})\b/.test(text)) {
+  if (sensitive.categories.includes("secret_or_credential")) {
     issues.push({ type: "exposed_secret", message: "Possível segredo ou token encontrado na minuta." });
   }
   const unknownSources = [...new Set([...text.matchAll(/\bBR-(?:LEI|DECRETO|STF|STJ|ANPD|CANAL)-[A-Z0-9-]+\b/g)].map((m) => m[0]))]
