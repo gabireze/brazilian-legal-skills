@@ -115,6 +115,16 @@ export async function fetchJsonWithRetry({
     totalLatencyMs: 0,
     attempts: [],
   };
+  let completionFailed = false;
+  const reportAttempt = async (record, data) => {
+    telemetry.attempts.push(record);
+    try {
+      await onAttemptComplete?.(record, data);
+    } catch (error) {
+      completionFailed = true;
+      throw error;
+    }
+  };
 
   for (let attempt = 1; attempt <= config.maxAttempts; attempt++) {
     if (beforeAttempt) {
@@ -145,8 +155,7 @@ export async function fetchJsonWithRetry({
         } catch (parseError) {
           telemetry.callsFailed++;
           const record = { attempt, status: res.status, ok: false, retryable: false, delayMs: 0, latencyMs, errorCode: "INVALID_JSON" };
-          telemetry.attempts.push(record);
-          await onAttemptComplete?.(record);
+          await reportAttempt(record);
           throw new AdapterHttpError(`${provider}: resposta JSON inválida (HTTP ${res.status}).`, {
             httpStatus: res.status,
             retryable: false,
@@ -158,8 +167,7 @@ export async function fetchJsonWithRetry({
         }
         telemetry.callsCompleted++;
         const record = { attempt, status: res.status, ok: true, retryable: false, delayMs: 0, latencyMs, errorCode: null };
-        telemetry.attempts.push(record);
-        await onAttemptComplete?.(record);
+        await reportAttempt(record, data);
         return { data, status: res.status, requestId, telemetry };
       }
 
@@ -171,8 +179,7 @@ export async function fetchJsonWithRetry({
 
       if (!canRetry) {
         const record = { attempt, status: res.status, ok: false, retryable, delayMs: 0, latencyMs, errorCode: `HTTP_${res.status}` };
-        telemetry.attempts.push(record);
-        await onAttemptComplete?.(record);
+        await reportAttempt(record);
         const suffix = requestId ? ` (request ${requestId})` : "";
         throw new AdapterHttpError(`${provider} HTTP ${res.status}${suffix}.`, {
           httpStatus: res.status,
@@ -185,8 +192,7 @@ export async function fetchJsonWithRetry({
 
       if (retryAfterMs != null && retryAfterMs > remainingMs) {
         const record = { attempt, status: res.status, ok: false, retryable: true, delayMs: 0, latencyMs, errorCode: "RETRY_DURATION_EXCEEDED" };
-        telemetry.attempts.push(record);
-        await onAttemptComplete?.(record);
+        await reportAttempt(record);
         throw new AdapterHttpError(`${provider} HTTP ${res.status}: Retry-After excede a duração máxima de retry.`, {
           httpStatus: res.status,
           retryable: true,
@@ -206,8 +212,7 @@ export async function fetchJsonWithRetry({
 
       if (delayMs > remainingMs) {
         const record = { attempt, status: res.status, ok: false, retryable: true, delayMs: 0, latencyMs, errorCode: "RETRY_DURATION_EXCEEDED" };
-        telemetry.attempts.push(record);
-        await onAttemptComplete?.(record);
+        await reportAttempt(record);
         throw new AdapterHttpError(`${provider} HTTP ${res.status}: limite de duração total de retry atingido.`, {
           httpStatus: res.status,
           retryable: true,
@@ -218,12 +223,11 @@ export async function fetchJsonWithRetry({
       }
 
       const record = { attempt, status: res.status, ok: false, retryable: true, delayMs, latencyMs, errorCode: `HTTP_${res.status}` };
-      telemetry.attempts.push(record);
-      await onAttemptComplete?.(record);
+      await reportAttempt(record);
       telemetry.retries++;
       if (delayMs > 0) await sleepImpl(delayMs);
     } catch (error) {
-      if (error instanceof AdapterHttpError || error?.code === "BUDGET_EXCEEDED") throw error;
+      if (completionFailed || error instanceof AdapterHttpError || error?.code === "BUDGET_EXCEEDED") throw error;
 
       const latencyMs = Math.max(0, Math.round(nowImpl() - attemptStart));
       telemetry.totalLatencyMs += latencyMs;
@@ -236,8 +240,7 @@ export async function fetchJsonWithRetry({
 
       if (!retryable || attempt >= config.maxAttempts) {
         const record = { attempt, status: null, ok: false, retryable, delayMs: 0, latencyMs, errorCode };
-        telemetry.attempts.push(record);
-        await onAttemptComplete?.(record);
+        await reportAttempt(record);
         throw new AdapterHttpError(`${provider}: falha de transporte (${errorCode}).`, {
           httpStatus: null,
           retryable,
@@ -256,8 +259,7 @@ export async function fetchJsonWithRetry({
 
       if (delayMs > remainingMs) {
         const record = { attempt, status: null, ok: false, retryable: true, delayMs: 0, latencyMs, errorCode: "RETRY_DURATION_EXCEEDED" };
-        telemetry.attempts.push(record);
-        await onAttemptComplete?.(record);
+        await reportAttempt(record);
         throw new AdapterHttpError(`${provider}: duração máxima de retry excedida após ${errorCode}.`, {
           httpStatus: null,
           retryable: true,
@@ -268,8 +270,7 @@ export async function fetchJsonWithRetry({
       }
 
       const record = { attempt, status: null, ok: false, retryable: true, delayMs, latencyMs, errorCode };
-      telemetry.attempts.push(record);
-      await onAttemptComplete?.(record);
+      await reportAttempt(record);
       telemetry.retries++;
       if (delayMs > 0) await sleepImpl(delayMs);
     }

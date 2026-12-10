@@ -29,7 +29,7 @@ Em vez de reunir prompts jurídicos soltos sem rastreabilidade, o repositório a
 - **Auditoria híbrida de código e UX B2C:** combina sinais técnicos determinísticos (**Semgrep** em JS/TS e Python, **Gitleaks** com omissão estrita de segredos e **axe-core**) com análise contextual por IA e exportação **JSON + SARIF 2.1.0**.
 - **Confiabilidade mensurável:** **150 cenários** estruturados (incluindo **16 casos adversariais**), comparação pareada (mesmo modelo com e sem skill) com cálculo de `delta` para **OpenAI, Gemini e Codex**, **20 modelos com JSON Schema** e calculadora determinística de prazos em dias corridos e úteis.
 
-| Dimensão | Estado atual (`v2.3.0`) |
+| Dimensão | Estado atual (`v2.3.1`) |
 |---|---|
 | Jurisdição e idioma | Brasil · português brasileiro (`pt-BR`) |
 | Pacotes distribuídos | **6 skills autônomas** · **18 ZIPs** por release (`claude-web`, `gemini-apps`, `agensi`) com manifestos SHA-256 |
@@ -277,6 +277,6 @@ Inclua os avisos e as licenças aplicáveis ao redistribuir o material.
 
 ### English summary
 
-**Brazilian Legal & Compliance Skills** (`v2.3.0`) is an open-source suite of six standalone Portuguese-language (`pt-BR`) **Agent Skills** for Brazilian digital and consumer law: Consumer Protection Code (**CDC**), Data Protection Law (**LGPD / ANPD**), Internet Civil Framework (**Marco Civil da Internet**), Child & Adolescent Digital Protection (**ECA Digital — Law 15.211/2025**), and **B2C Digital Product Code & UX Audits** (Semgrep JS/TS & Python, Gitleaks secret-redacted import, axe-core, SARIF 2.1.0). Includes 34 monitored official legal sources, 20 JSON Schema–validated templates, a Brazilian business-day deadline calculator, and a 150-scenario paired evaluation benchmark (OpenAI, Gemini, Codex). Install via `npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill` or read [README.en.md](README.en.md) and [llms.txt](llms.txt).
+**Brazilian Legal & Compliance Skills** (`v2.3.1`) is an open-source suite of six standalone Portuguese-language (`pt-BR`) **Agent Skills** for Brazilian digital and consumer law: Consumer Protection Code (**CDC**), Data Protection Law (**LGPD / ANPD**), Internet Civil Framework (**Marco Civil da Internet**), Child & Adolescent Digital Protection (**ECA Digital — Law 15.211/2025**), and **B2C Digital Product Code & UX Audits** (Semgrep JS/TS & Python, Gitleaks secret-redacted import, axe-core, SARIF 2.1.0). Includes 34 monitored official legal sources, 20 JSON Schema–validated templates, a Brazilian business-day deadline calculator, and a 150-scenario paired evaluation benchmark (OpenAI, Gemini, Codex). Install via `npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill` or read [README.en.md](README.en.md) and [llms.txt](llms.txt).
 
 <!-- GitAds-Verify: TF15EYG6NWID86UYPY9VR79V4SFUPJGD -->

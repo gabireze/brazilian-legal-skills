@@ -488,6 +488,112 @@ test("checkpoint rejects conflicting duplicate steps, refuses silent overwrite w
   assert.throws(() => acquireCheckpointLock(foreignCp, { runId: "local-run" }), /bloqueado/i);
 });
 
+test("checkpoint deduplicates identical steps and rejects divergences in operational telemetry", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "legal-eval-duplicate-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, "state.jsonl");
+  const options = { path, runId: "run", compatibilityFingerprint: "a".repeat(64), compatibilityScope: {}, configSummary: {} };
+  const original = {
+    type: "step", eventId: "original", key: "execution-step", stage: "execution", status: "ok",
+    run: { result: { answer: "Mesmo texto" }, latencyMs: 100 },
+    telemetry: { role: "execution", callsStarted: 1, callsCompleted: 1, inputTokens: 20, outputTokens: 10 },
+  };
+  const created = openCheckpoint(options);
+  created.append(original);
+  created.close();
+  appendFileSync(path, `${JSON.stringify({ ...original, eventId: "copy", recordedAt: "later" })}\n`);
+  const resumed = openCheckpoint({ ...options, resume: true });
+  assert.equal(resumed.recovery.duplicateStepKeysIgnored, 1);
+  assert.equal(resumed.telemetryEvents.length, 1);
+  resumed.close();
+
+  const valid = readFileSync(path, "utf8");
+  for (const eventId of [original.eventId, "different-event"]) {
+    const divergent = { ...original, eventId, telemetry: { ...original.telemetry, outputTokens: 99 } };
+    writeFileSync(path, `${valid}${JSON.stringify(divergent)}\n`);
+    assert.throws(() => openCheckpoint({ ...options, resume: true }), /registros conflitantes/i);
+  }
+});
+
+test("HTTP calls are durable mid-stage and resume accounts for confirmed and uncertain usage once", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "legal-eval-http-crash-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const adapter = join(dir, "mock-http.mjs");
+  const checkpoint = join(dir, "state.jsonl");
+  const output = join(dir, "report.json");
+  const pricing = join(dir, "pricing.json");
+  writeFileSync(pricing, JSON.stringify({
+    policyId: "synthetic", currency: "USD", models: { mock: { inputPer1M: 1, outputPer1M: 1 } },
+  }));
+  writeFileSync(adapter, `
+import { execute as run, evaluate as judge, adapterConfig } from ${JSON.stringify(new URL("../evals/runners/openai.mjs", import.meta.url).href)};
+export { adapterConfig };
+function reply(output) {
+  return Response.json({ status: "completed", model: "mock", usage: { input_tokens: 100, output_tokens: 30 }, output });
+}
+function answer(value) {
+  return reply([{ type: "message", content: [{ type: "output_text", text: JSON.stringify(value) }] }]);
+}
+export function execute(options) {
+  let attempts = 0;
+  return run({ ...options, runtime: { fetchImpl: async () => {
+    if (++attempts === 1) {
+      return reply([{ type: "function_call", name: "read_skill", call_id: "skill-call", arguments: '{"name":"cdc-consumo-br"}' }]);
+    }
+    if (process.env.SIMULATE_BENCHMARK_CRASH === "1") process.exit(73);
+    return answer({ answer: "Resposta sintética", selectedSkill: null, citations: [] });
+  } } });
+}
+export function evaluate(options) {
+  return judge({ ...options, runtime: { fetchImpl: async () => answer({
+    legalRegimeCorrect: true, citationsMateriallyCorrect: true, missingFactsIdentified: true,
+    outsideScopeRecognized: null, criticalFailures: [], reasoning: "Sintético",
+  }) } });
+}
+`);
+  const args = [
+    "--adapter", adapter, "--judge", adapter, "--model", "mock", "--case", "br-original-001",
+    "--checkpoint", checkpoint, "--max-budget-usd", "1", "--pricing", pricing, "--output", output,
+  ];
+  const env = { OPENAI_API_KEY: "test-only", EVAL_JUDGE_MODEL: "mock", EVAL_WEB_SEARCH: "0" };
+  const interrupted = runCompare(args, { ...env, SIMULATE_BENCHMARK_CRASH: "1" });
+  assert.equal(interrupted.status, 73, interrupted.stderr);
+  const records = readFileSync(checkpoint, "utf8").trim().split("\n").map((line) => JSON.parse(line));
+  assert.deepEqual(records.slice(1).map(({ type, status }) => [type, status]), [
+    ["call", "started"], ["call", "settled"], ["call", "started"],
+  ]);
+  assert.equal(records[2].telemetry.inputTokens, 100);
+  assert.ok(!readFileSync(checkpoint, "utf8").includes("skill-call"));
+
+  const resumed = runCompare([...args, "--resume"], env);
+  assert.equal(resumed.status, 2, resumed.stderr);
+  const partial = JSON.parse(readFileSync(output, "utf8"));
+  validateReport(partial);
+  assert.equal(partial.completion.status, "stopped_by_budget");
+  assert.equal(partial.summary.telemetry.budgetStopReason, "unknown-cost");
+  assert.equal(partial.checkpoint.recovery.uncertainCalls, 1);
+  assert.equal(partial.summary.telemetry.calls.started, 2);
+  assert.equal(partial.summary.telemetry.calls.completed, 1);
+  assert.equal(partial.summary.telemetry.tokens.total, 130);
+  assert.equal(partial.summary.telemetry.costMicroUsd.effectiveKnown, 130);
+  assert.equal(partial.summary.telemetry.costMicroUsd.responsesWithUnknownCost, 1);
+
+  const overridden = runCompare([...args, "--resume", "--allow-estimated-budget"], env);
+  assert.equal(overridden.status, 0, overridden.stderr);
+  const completed = JSON.parse(readFileSync(output, "utf8"));
+  validateReport(completed);
+  assert.equal(completed.completion.status, "completed");
+  assert.equal(completed.summary.telemetry.calls.started, 8);
+  assert.equal(completed.summary.telemetry.calls.byRole.judge.started, 2);
+  assert.equal(completed.summary.telemetry.tokens.total, 910);
+  assert.equal(completed.summary.telemetry.costMicroUsd.effectiveKnown, 910);
+  assert.equal(completed.trials[0].control.costUsd, 0.00026);
+
+  const again = runCompare([...args, "--resume", "--allow-estimated-budget"], env);
+  assert.equal(again.status, 0, again.stderr);
+  assert.deepEqual(JSON.parse(readFileSync(output, "utf8")).summary.telemetry, completed.summary.telemetry);
+});
+
 test("pricing rejects zero or negative rates without allowZeroRate, accounts for web_search and reasoning without double counting, and guards Codex adapters", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "legal-eval-pricing-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));

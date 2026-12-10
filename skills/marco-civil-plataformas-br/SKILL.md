@@ -3,7 +3,7 @@ name: marco-civil-plataformas-br
 description: "Analisa plataformas e provedores no Brasil sob o Marco Civil. Use para moderação, remoção de conteúdo, anúncio pago, conta suspensa, logs, IP, porta lógica e neutralidade."
 license: "Apache-2.0 AND CC-BY-4.0"
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
 ---
 
 # Marco Civil e plataformas no Brasil

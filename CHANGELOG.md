@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 2.3.1
+
+- OpenAI e Gemini contabilizam o consumo observado antes de cada nova tentativa. A reserva estima o custo do histórico e dos arquivos enviados, da saída com raciocínio e de múltiplas consultas de pesquisa.
+- O checkpoint deduplica registros equivalentes, rejeita divergências na telemetria e recupera o consumo por tentativa sem somá-lo novamente ao consolidar a etapa. Tentativas sem desfecho persistido sinalizam consumo incerto e bloqueiam novas chamadas sob limites de tokens ou custo, salvo `--allow-estimated-budget`. O limite de chamadas continua ativo.
+- A CLI e o schema do relatório `version: 2` preservam seus contratos. A retomada de checkpoints experimentais da v2.3.0 exige a versão que os criou. A v2.3.1 rejeita esses arquivos pela divergência de proveniência e preserva seu conteúdo. [Retomada de avaliações](EVALUATION.md#persistência-incremental-retomada-e-semântica-at-least-once)
+
 ## 2.3.0
 
 - **Contrato experimental e decisão SemVer:** o runner de avaliações (`evals/runners/compare.mjs`) e o formato do seu relatório JSON são contratos experimentais de pesquisa, sem garantia de estabilidade de API pública anterior à consolidação do primeiro benchmark real. A versão `2.3.0` incorpora novas capacidades retrocompatíveis na CLI, na calculadora e no contrato de pesquisa, preservando 100% de compatibilidade nas seis skills e nos 18 pacotes distribuídos, enquanto evolui o relatório experimental de `version: 1` para `version: 2` (guia de migração em [EVALUATION.md](EVALUATION.md#migração-do-relatório-v1-para-v2)).

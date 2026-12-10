@@ -1,6 +1,6 @@
 {
   "name": "consumidor-cdc-lgpd-marco-civil-skills",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Brazilian Legal & Compliance Skills (pt-BR): 6 Agent Skills para CDC, LGPD/ANPD, Marco Civil, ECA Digital e auditoria técnica de produtos digitais B2C.",
   "private": true,
   "type": "module",

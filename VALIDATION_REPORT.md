@@ -2,6 +2,47 @@
 
 Revisão de linha de base em **30/11/2026** (v2.0.0) e ampliação em **01/12/2026** para a versão **2.1.0**. O nome de invocação `$consumidor-cdc-br` foi preservado. O pacote reúne **seis pastas autônomas** sob [skills/](skills/), com referências por tema, modelos editáveis em todas as skills e zero dependência entre pastas irmãs. Os [cenários com critérios de resposta](evals/casos-teste.md) foram ampliados para **30 casos** (incluindo cenário negativo fora de escopo).
 
+## Validação da candidata v2.3.1 (10/12/2026)
+
+### Diff e compatibilidade
+
+A revisão comparou as alterações com a tag `v2.3.0`. O diff cobre os quatro achados de orçamento e checkpoint, seus testes e a preparação da versão. Os argumentos, tipos e valores padrão da CLI, a listagem dos 150 cenários e os JSON Schemas foram preservados. Os relatórios de ambas as versões passaram no schema `version: 2`. As seis skills receberam apenas a atualização de `metadata.version`.
+
+### Checkpoints da v2.3.0
+
+Os arquivos gerados pelo runner da tag para OpenAI e Gemini foram recusados pela candidata com divergência de fingerprint. Os arquivos permaneceram idênticos byte a byte e puderam ser retomados na v2.3.0. A restrição de retomada faz parte do runner experimental. A preservação dos contratos públicos sustenta a versão corretiva `2.3.1`. [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
+
+### Telemetria por tentativa
+
+Na consolidação e após nova retomada, os totais continuaram iguais ao consumo registrado por tentativa. Cópias equivalentes foram deduplicadas, e divergências de telemetria foram rejeitadas.
+
+### Consumo incerto
+
+Uma interrupção deixou uma tentativa sem desfecho. Para cada adaptador, o relatório preservou os 130 tokens e 130 microdólares previamente observados, registrou uma tentativa com custo desconhecido e bloqueou o envio seguinte sob o limite financeiro.
+
+### Limite de chamadas com `--allow-estimated-budget`
+
+Com consumo incerto recuperado, `--max-api-calls` bloqueou o primeiro envio quando o teto já havia sido atingido. Com uma vaga adicional, uma resposta HTTP 429 consumiu essa vaga e o retry foi bloqueado.
+
+### Ensaio sintético de OpenAI e Gemini
+
+O transporte HTTP simulado exercitou os adaptadores reais do repositório, o controle e o tratamento, a chamada de ferramenta, o juiz simulado, os limites e o checkpoint. Os cinco casos foram `br-original-001`, `br-original-003`, `br-original-009`, `br-original-013` e `br-original-030`.
+
+| Adaptador | Pares completos | Tentativas de execução simuladas | Tentativas do juiz simuladas | Tokens simulados | Custo estimado pela tabela fictícia | Chamadas reais |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| OpenAI | 5 | 15 | 10 | 3.250 | US$ 0,00325 | 0 |
+| Gemini | 5 | 15 | 10 | 3.250 | US$ 0,00325 | 0 |
+
+Em ambos os adaptadores, o ensaio parou na 13ª tentativa pelo limite configurado e chegou a 25 tentativas após a retomada com o teto ampliado. Uma nova retomada preservou os mesmos totais. Os relatórios e checkpoints ficaram em `dist/`, ignorado pelo Git. Faturamento real, qualidade do juiz e eficácia jurídica ainda dependem das validações externas. [Protocolo de avaliação](EVALUATION.md)
+
+### Testes, validação estrutural e empacotamento
+
+No Windows, `npm test` passou com **39/39 testes** em Node.js 22.14.0 e **39/39** em Node.js 24.14.1. A validação cobriu dados gerados, seis skills, 351 referências locais, 17 âncoras, 20 modelos editáveis e o catálogo de auditoria. Os **2/2 testes** de empacotamento passaram em Python 3.13.3. Os 18 ZIPs da candidata preservaram o layout da v2.3.0 e diferiram apenas em `metadata.version`. Foram conferidos os hashes dos ZIPs e de cada entrada contra os 36 manifestos das duas versões. `git diff --check v2.3.0` passou. A matriz multiplataforma e o job dedicado de Semgrep aguardam CI da candidata.
+
+### Arquivos locais e credenciais
+
+Relatórios, checkpoints, logs de teste e ZIPs ficaram fora dos arquivos rastreados. Os ensaios usaram credenciais fictícias em variáveis de ambiente locais. A conferência do diff procurou formatos comuns de chaves da OpenAI, Google, GitHub e PEM e não encontrou correspondências.
+
 ## Evolução v2.1.0 (01/12/2026)
 
 - **Novas skills focadas:** criação de [`eca-digital-br`](skills/eca-digital-br/SKILL.md) (Lei 15.211/2025, Decreto 12.880/2026 e LGPD art. 14) e [`auditoria-produto-digital-br`](skills/auditoria-produto-digital-br/SKILL.md) (auditoria de código, dark patterns, checkout, cookies/SDKs e logs com PII).

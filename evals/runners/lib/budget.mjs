@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 const MICRO_PER_USD = 1_000_000;
@@ -179,16 +179,64 @@ export function estimateCostMicroUsd(pricingPolicy, {
 
 export function estimatePreventiveReserveMicroUsd(pricingPolicy, {
   model,
+  requestedModel = model,
   maxOutputTokens = null,
   estimatedInputTokens = 0,
   webSearchEnabled = false,
+  estimatedWebSearchCalls = 1,
 }) {
-  const matched = resolveModelRates(pricingPolicy, model);
+  const matched = resolveModelRates(pricingPolicy, model, requestedModel);
   if (!matched || !validNonNegativeNumber(maxOutputTokens) || maxOutputTokens <= 0) return 0;
-  const inputUsd = (Math.max(0, Number(estimatedInputTokens) || 0) * matched.rates.inputPer1M) / 1_000_000;
-  const outputUsd = (maxOutputTokens * matched.rates.outputPer1M) / 1_000_000;
-  const searchRate = webSearchEnabled ? (resolveWebSearchRateUsd(pricingPolicy, model) ?? 0) : 0;
-  return Math.round((inputUsd + outputUsd + searchRate) * MICRO_PER_USD);
+  const inputMicroUsd = (validNonNegativeNumber(estimatedInputTokens) ? estimatedInputTokens : 0) * matched.rates.inputPer1M;
+  const outputRate = Math.max(matched.rates.outputPer1M, matched.rates.reasoningPer1M ?? 0);
+  const outputMicroUsd = maxOutputTokens * outputRate;
+  const searchMicroUsd = webSearchEnabled
+    ? (resolveWebSearchRateUsd(pricingPolicy, model, requestedModel) ?? 0) * MICRO_PER_USD * estimatedWebSearchCalls
+    : 0;
+  return Math.ceil(inputMicroUsd + outputMicroUsd + searchMicroUsd);
+}
+
+// Reserve for the serialized prompt, schemas and history without a paid token count request.
+export function createHttpCallHooks({
+  budget, callJournal, role, requestedModel, resolvedModel, body, maxOutputTokens, pendingCalls = 0,
+  estimatedWebSearchCalls = 0, readUsage,
+}) {
+  const estimatedInputTokens = Buffer.byteLength(body, "utf8");
+  let callId;
+  return {
+    beforeAttempt({ isRetry, telemetry }) {
+      budget?.assertCanStartCall({
+        role,
+        model: resolvedModel ?? requestedModel,
+        requestedModel,
+        pendingCalls: !callJournal && !budget?.recordStep ? pendingCalls + telemetry.callsStarted : 0,
+        maxOutputTokens,
+        estimatedInputTokens,
+        webSearchEnabled: estimatedWebSearchCalls > 0,
+        estimatedWebSearchCalls,
+      });
+      if (!callJournal) return;
+      callId = randomUUID();
+      callJournal.start(callId, { role, requestedModel, callsStarted: 1, retries: Number(isRetry), usageUnknown: true });
+    },
+    onAttemptComplete(attempt, data) {
+      if (!callJournal && !budget?.recordStep) return;
+      const usage = attempt.ok ? readUsage(data) : {
+        usageUnknown: attempt.status == null || attempt.status === 408 || attempt.status >= 500 || attempt.errorCode === "INVALID_JSON",
+      };
+      const completion = {
+        role,
+        requestedModel,
+        callsStarted: 1,
+        callsCompleted: Number(attempt.ok),
+        callsFailed: Number(!attempt.ok),
+        retries: Number(attempt.attempt > 1),
+        ...usage,
+      };
+      if (callJournal) callJournal.finish(callId, completion);
+      else budget.recordStep(completion);
+    },
+  };
 }
 
 function emptyRoleStats() {
@@ -325,12 +373,14 @@ export function createBudgetTracker({
   function assertCanStartCall({
     role = "execution",
     model = null,
+    requestedModel = model,
     pendingCalls = 0,
     adapterReportsProviderCost = false,
     estimatedReserveMicroUsd = 0,
     maxOutputTokens = null,
     estimatedInputTokens = 0,
     webSearchEnabled = false,
+    estimatedWebSearchCalls = 1,
   } = {}) {
     if (maxApiCalls != null && (state.calls.started + pendingCalls) >= maxApiCalls) {
       stopWith("max-api-calls", `Limite global de chamadas atingido (--max-api-calls=${maxApiCalls}).`);
@@ -344,11 +394,11 @@ export function createBudgetTracker({
       }
     }
     if (maxBudgetMicroUsd != null) {
-      const hasPricing = resolveModelRates(pricingPolicy, model) !== null;
+      const hasPricing = resolveModelRates(pricingPolicy, model, requestedModel) !== null;
       if (!adapterReportsProviderCost && !hasPricing && !allowEstimatedBudget) {
         stopWith("unknown-cost", `Sem tabela de preços (--pricing) nem custo reportado pelo provedor para ${model ?? role}; interrompido preventivamente para proteger --max-budget-usd (use --pricing ou --allow-estimated-budget).`);
       }
-      if (webSearchEnabled && !adapterReportsProviderCost && resolveWebSearchRateUsd(pricingPolicy, model) == null && !allowEstimatedBudget) {
+      if (webSearchEnabled && !adapterReportsProviderCost && resolveWebSearchRateUsd(pricingPolicy, model, requestedModel) == null && !allowEstimatedBudget) {
         stopWith("unknown-tool-cost", `EVAL_WEB_SEARCH=1 gera cobranças de pesquisa externa não cobertas por --pricing para ${model ?? role}; informe webSearchPerCallUsd em --pricing ou use --allow-estimated-budget.`);
       }
       if (state.costMicroUsd.responsesWithUnknownCost > 0 && !allowEstimatedBudget) {
@@ -358,9 +408,11 @@ export function createBudgetTracker({
         ? estimatedReserveMicroUsd
         : estimatePreventiveReserveMicroUsd(pricingPolicy, {
           model,
+          requestedModel,
           maxOutputTokens,
           estimatedInputTokens,
           webSearchEnabled,
+          estimatedWebSearchCalls,
         });
       const projected = state.costMicroUsd.effectiveKnown + state.costMicroUsd.reserved + Math.max(0, computedReserve);
       if (projected > maxBudgetMicroUsd || (computedReserve === 0 && projected >= maxBudgetMicroUsd)) {
@@ -386,6 +438,7 @@ export function createBudgetTracker({
     reasoningTokensIncludedInOutput = true,
     providerCostUsd = null,
     reservedMicroUsd = 0,
+    usageUnknown = null,
   } = {}) {
     if (eventId != null) {
       if (seenEvents.has(eventId)) return null;
@@ -425,7 +478,7 @@ export function createBudgetTracker({
       state.tokens.reasoning += reasoning;
       state.tokens.total += inputTokens + outputTokens + extraReasoning;
       state.tokens.knownResponses++;
-    } else if (completed > 0) {
+    } else if (completed > 0 || usageUnknown === true) {
       state.tokens.unknownResponses++;
     }
 
@@ -453,7 +506,7 @@ export function createBudgetTracker({
       state.costMicroUsd.estimated += estimatedMicro;
       state.costMicroUsd.effectiveKnown += estimatedMicro;
       state.costMicroUsd.responsesWithEstimatedCost++;
-    } else if (started > 0) {
+    } else if (started > 0 && usageUnknown !== false) {
       state.costMicroUsd.responsesWithUnknownCost++;
     }
 
