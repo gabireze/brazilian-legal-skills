@@ -1,6 +1,6 @@
 # Brazilian Legal & Compliance Skills
 
-[![Release v2.2.0](https://img.shields.io/badge/release-v2.2.0-2563eb)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/releases/tag/v2.2.0)
+[![GitHub Release](https://img.shields.io/github/v/release/gabireze/consumidor-cdc-lgpd-marco-civil-skill?color=2563eb)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/releases/latest)
 [![Validate Skills](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml)
 [![Agent Skills](https://img.shields.io/badge/spec-Agent%20Skills-7c3aed)](https://agentskills.io/specification)
 [![Language pt-BR](https://img.shields.io/badge/language-pt--BR-047857)](README.md)
@@ -23,7 +23,7 @@
 | [`eca-digital-br`](skills/eca-digital-br/SKILL.md) | Child & adolescent protection (Law 15.211/2025, Decree 12.880/2026, LGPD Art. 14) |
 | [`auditoria-produto-digital-br`](skills/auditoria-produto-digital-br/SKILL.md) | Authorized B2C codebase, UX, dark patterns, tracking SDKs and PII-in-logs audits |
 
-## Highlights (`v2.2.0`)
+## Highlights (`v2.2.1`)
 
 - **34 monitored official legal sources** ([`knowledge/sources/`](knowledge/sources/)) with weekly/monthly content & article-heading change tracking.
 - **20 editable templates with 100% JSON Schema coverage** plus automated draft auditing (`--check-draft`) against unfilled placeholders, exposed PII/secrets, and unknown source IDs.
@@ -38,3 +38,5 @@ npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill
 ```
 
 Or download deterministic ZIPs with SHA-256 manifests and GitHub build provenance attestations from [Releases](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/releases/latest) (Claude web, Gemini Apps, and Agensi targets). See the [full Portuguese installation guide](README.md#instalação-rápida) and [legal scope](LEGAL_SCOPE.md).
+
+Each ZIP contains one skill with its instructions, references, safety policies, templates, schemas, and licenses. Run the calculator, validators, audit tools, source monitor, and evaluation runner from a repository checkout. Managed Agensi tools require configuration and testing in the target client. [Distribution capabilities](integrations/agensi/README.md#capacidades-por-distribuição)

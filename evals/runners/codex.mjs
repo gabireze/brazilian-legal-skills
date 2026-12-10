@@ -23,16 +23,17 @@ export async function runCodex(model, task, outputSchema, availableSkills = []) 
     if (!completed) throw new Error("Codex CLI não completou a execução.");
     const result = JSON.parse(await readFile(output, "utf8"));
     const observedFilesRead = new Set();
+    let failedSkillReads = 0;
     for (const event of events) {
       const item = event.item;
-      if (event.type !== "item.completed" || item?.type !== "command_execution" || item.exit_code !== 0) continue;
+      if (event.type !== "item.completed" || item?.type !== "command_execution") continue;
       const command = item.command.replace(/\\+/g, "/");
       if (!/\b(read|cat|type|Get-Content|sed|head)\b/i.test(command)) continue;
-      for (const match of command.matchAll(/\.agents\/skills\/([a-z0-9-]+\/(?:SKILL\.md|(?:assets|references)\/[a-z0-9./-]+))/g)) {
-        observedFilesRead.add(match[1]);
-      }
+      const matches = [...command.matchAll(/\.agents\/skills\/([a-z0-9-]+\/(?:SKILL\.md|(?:assets|references)\/[a-z0-9./-]+))/g)];
+      if (item.exit_code === 0) for (const match of matches) observedFilesRead.add(match[1]);
+      else if (matches.length) failedSkillReads++;
     }
-    return { result, observedFilesRead: [...observedFilesRead], usage: completed.usage };
+    return { result, observedFilesRead: [...observedFilesRead], failedSkillReads, usage: completed.usage };
   } finally {
     await rm(workspace, { recursive: true, force: true });
   }
@@ -44,16 +45,17 @@ export async function execute({ model, prompt, availableSkills }) {
     type: "object", additionalProperties: false, required: ["answer", "selectedSkill"],
     properties: { answer: { type: "string" }, selectedSkill: { enum: [null, ...skillIds] } },
   };
-  const { result, observedFilesRead, usage } = await runCodex(model, task, outputSchema, availableSkills);
+  const { result, observedFilesRead, failedSkillReads, usage } = await runCodex(model, task, outputSchema, availableSkills);
   return {
-    ...result, observedFilesRead, retrievals: [], citations: [], actions: [], sourceConsultationObserved: false,
+    ...result, observedFilesRead, failedSkillReads, retrievals: [], citations: [], actions: [], sourceConsultationObserved: false,
     inputTokens: usage?.input_tokens, outputTokens: usage?.output_tokens,
   };
 }
 
 function run(workspace, schema, output, model, task) {
+  const sandbox = process.platform === "win32" ? ["-c", "features.prefer_mxc=true"] : [];
   return new Promise((resolve, reject) => {
-    const child = spawn("codex", ["-a", "never", "-c", 'web_search="disabled"', "exec", "--ignore-user-config",
+    const child = spawn("codex", ["-a", "never", "-c", 'web_search="disabled"', ...sandbox, "exec", "--ignore-user-config",
       "--ignore-rules", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only", "--model", model,
       "--json", "--output-schema", schema, "--output-last-message", output, "-"], {
       cwd: workspace, windowsHide: true, signal: AbortSignal.timeout(180_000),

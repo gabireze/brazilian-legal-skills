@@ -1,6 +1,6 @@
 {
   "name": "consumidor-cdc-lgpd-marco-civil-skills",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Brazilian Legal & Compliance Skills (pt-BR): 6 Agent Skills para CDC, LGPD/ANPD, Marco Civil, ECA Digital e auditoria técnica de produtos digitais B2C.",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "npm run check:generated && node scripts/validate-skills.mjs && node scripts/validate-template.mjs --check && node scripts/audit-findings.mjs --check-catalog && node --test tests/*.test.mjs",
+    "test": "npm run check:generated && node scripts/validate-skills.mjs && node scripts/validate-template.mjs --check && node scripts/audit-findings.mjs --check-catalog && node --test",
     "generate": "node scripts/generate-reference-data.mjs && node scripts/generate-evals.mjs",
     "check:generated": "node scripts/generate-reference-data.mjs --check && node scripts/generate-evals.mjs --check",
     "package": "python scripts/package-skills.py",

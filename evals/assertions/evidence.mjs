@@ -1,4 +1,4 @@
-import { officialUrl } from "../../scripts/lib/official-url.mjs";
+import { isRegisteredDocument } from "../../scripts/lib/official-url.mjs";
 import { normalizeText } from "../../scripts/lib/monitor.mjs";
 import { schema } from "../../scripts/lib/schemas.mjs";
 import { registry } from "../../scripts/lib/legal-sources.mjs";
@@ -9,13 +9,7 @@ export function validateEvidence(citation, retrieved, reviews) {
   validate(citation);
   const source = registry.get(citation.source_id);
   if (!source) throw new Error(`Fonte ausente do registro: ${citation.source_id}`);
-  const url = officialUrl(citation.source_url);
-  url.hash = "";
-  if (!source.sources.some((endpoint) => {
-    const known = officialUrl(endpoint.url);
-    known.hash = "";
-    return known.href === url.href;
-  })) throw new Error(`URL divergente do registro: ${citation.source_id}`);
+  if (!isRegisteredDocument(source, citation.source_url)) throw new Error(`URL divergente do registro: ${citation.source_id}`);
   if (citation.verification_status !== "verified") return citation.verification_status;
 
   const receipt = retrieved.find((record) => record.id === citation.retrieval_id);

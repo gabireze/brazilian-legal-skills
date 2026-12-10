@@ -12,12 +12,23 @@ export const officialHostGroups = [
   ["in.gov.br", "www.in.gov.br"],
 ];
 
+// Validates the URL allowlist only. Fetchers must enforce DNS and redirect policy.
 export function officialUrl(value) {
   const url = new URL(value);
   if (url.protocol !== "https:" || url.username || url.password || url.port || !officialHostGroups.flat().includes(url.hostname)) {
     throw new Error(`URL oficial não permitida: ${url.origin}`);
   }
   return url;
+}
+
+export function isRegisteredDocument(source, value) {
+  const url = officialUrl(value);
+  url.hash = "";
+  return source.sources.some(({ url: endpoint }) => {
+    const known = officialUrl(endpoint);
+    known.hash = "";
+    return known.href === url.href;
+  });
 }
 
 export function authorityScope(url) {

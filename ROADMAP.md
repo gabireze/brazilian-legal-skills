@@ -11,7 +11,7 @@
 ## Marcos externos pendentes
 
 - Revisar juridicamente o registro de 34 fontes (`status: pending`) e os critérios de avaliação com profissional habilitado, registrando escopo, data e responsável.
-- Executar a rodada completa de benchmark com modelos e juiz semântico (via `OPENAI_API_KEY` ou `GEMINI_API_KEY`) e publicar os resultados revisados em [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
+- Executar a [rodada de 30 cenários](EVALUATION.md#rodada-inicial-com-30-cenários) com dois modelos e juiz semântico, publicar os resultados revisados em [VALIDATION_REPORT.md](VALIDATION_REPORT.md) e usar a evidência para ampliar a execução aos 150 cenários.
 - Revalidar descoberta, carregamento progressivo e importação real dos 18 ZIPs em cada cliente (Claude web, Gemini Apps, Cursor, Copilot, Codex, Gemini CLI) e publicar o piloto comercial na Agensi.
 - Avaliar servidor MCP jurídico opcional somente após comprovar demanda prática e capacidade de manutenção contínua.
 

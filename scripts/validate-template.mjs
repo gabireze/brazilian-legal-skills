@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
+import { isEntryPoint } from "./lib/entry-point.mjs";
 import { registry } from "./lib/legal-sources.mjs";
 
 const ajv = new Ajv({ allErrors: true, strict: true });
@@ -77,7 +78,7 @@ export function auditDraft(text, { knownSourceIds = registry } = {}) {
   return { ok: issues.length === 0, issues };
 }
 
-if (process.argv[1] && import.meta.main) {
+if (isEntryPoint(import.meta)) {
   const [id, input] = process.argv.slice(2);
   if (id === "--list") {
     console.log([...validators.keys()].sort().join("\n"));
