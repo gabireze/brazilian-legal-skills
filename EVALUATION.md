@@ -4,6 +4,8 @@ O [dataset](evals/datasets/) tem 150 cenários em JSON. A versão em [Markdown](
 
 ## Execução
 
+Use a tag `v2.3.1` (commit `484295d3e3ef0371e64dd73c29c0a2d4d8c6a709`) para reproduzir a referência experimental anterior à mudança de nome para Brazilian Legal Skills.
+
 ```bash
 npm run eval -- --list
 npm run eval -- --list --difficulty adversarial

@@ -1,6 +1,6 @@
 # Segurança
 
-Use a [página de avisos de segurança](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/security) para relatar uma vulnerabilidade de forma privada. Se o canal privado estiver indisponível, solicite um contato reservado ao mantenedor sem publicar os detalhes. Inclua versão, impacto, componente e evidência redigida. Remova credenciais e dados de terceiros.
+Use a [página de avisos de segurança](https://github.com/gabireze/brazilian-legal-skills/security) para relatar uma vulnerabilidade de forma privada. Se o canal privado estiver indisponível, solicite um contato reservado ao mantenedor sem publicar os detalhes. Inclua versão, impacto, componente e evidência redigida. Remova credenciais e dados de terceiros.
 
 | Ameaça | Controle |
 | --- | --- |

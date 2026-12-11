@@ -134,7 +134,7 @@ export function buildSarif(findings) {
     runs: [{
       tool: {
         driver: {
-          name: "Brazilian Legal & Compliance Skills",
+          name: "Brazilian Legal Skills",
           rules: catalog.map(({ id, title }) => ({ id, shortDescription: { text: title } })),
         },
       },

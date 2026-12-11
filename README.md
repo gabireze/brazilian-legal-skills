@@ -1,10 +1,10 @@
-# Brazilian Legal & Compliance Skills
+# Brazilian Legal Skills
 
 [![Sponsored by GitAds](https://gitads.dev/v1/ad-serve?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)](https://gitads.dev/v1/ad-track?source=gabireze/consumidor-cdc-lgpd-marco-civil-skill@github)
 
-[![GitHub Release](https://img.shields.io/github/v/release/gabireze/consumidor-cdc-lgpd-marco-civil-skill?color=2563eb)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/releases/latest)
-[![Validação das skills](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/validate.yml)
-[![Monitoramento de fontes](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/check-links.yml/badge.svg?branch=main)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/actions/workflows/check-links.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/gabireze/brazilian-legal-skills?color=2563eb)](https://github.com/gabireze/brazilian-legal-skills/releases/latest)
+[![Validação das skills](https://github.com/gabireze/brazilian-legal-skills/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/gabireze/brazilian-legal-skills/actions/workflows/validate.yml)
+[![Monitoramento de fontes](https://github.com/gabireze/brazilian-legal-skills/actions/workflows/check-links.yml/badge.svg?branch=main)](https://github.com/gabireze/brazilian-legal-skills/actions/workflows/check-links.yml)
 [![Agent Skills](https://img.shields.io/badge/padr%C3%A3o-Agent%20Skills-7c3aed)](https://agentskills.io/specification)
 [![Idioma pt-BR](https://img.shields.io/badge/idioma-pt--BR-047857)](#qual-skill-usar)
 [![6 Skills](https://img.shields.io/badge/skills-6%20aut%C3%B4nomas-0f766e)](#qual-skill-usar)
@@ -13,7 +13,7 @@
 [![Apache 2.0](https://img.shields.io/badge/licen%C3%A7a%20t%C3%A9cnica-Apache%202.0-1d4ed8)](LICENSE)
 [![CC BY 4.0](https://img.shields.io/badge/licen%C3%A7a%20do%20conte%C3%BAdo-CC%20BY%204.0-1d4ed8)](LICENSE-docs)
 
-**Engenharia verificável de Agent Skills jurídicas e técnicas para o Brasil (`pt-BR`).** Seis skills autônomas para agentes de IA (**Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Claude web, Gemini Apps e Agensi**) cobrindo **CDC**, **LGPD/ANPD**, **Marco Civil da Internet**, **ECA Digital** e **auditoria técnica de produtos digitais B2C** — com catálogo monitorado de fontes oficiais, validação de evidências, auditoria híbrida (**Semgrep, Gitleaks, axe-core e SARIF**), **20 modelos com JSON Schema**, cálculo determinístico de prazos e suíte de **150 cenários de avaliação**.
+**Seis Agent Skills em português para direito do consumidor, privacidade e conformidade de produtos digitais no Brasil.** As skills são autônomas e funcionam em agentes de IA (**Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Claude web, Gemini Apps e Agensi**) cobrindo **CDC**, **LGPD/ANPD**, **Marco Civil da Internet**, **ECA Digital** e **auditoria técnica de produtos digitais B2C** — com catálogo monitorado de fontes oficiais, validação de evidências, auditoria híbrida (**Semgrep, Gitleaks, axe-core e SARIF**), **20 modelos com JSON Schema**, cálculo determinístico de prazos e suíte de **150 cenários de avaliação**.
 
 [Diferenciais](#por-que-este-projeto) · [Qual skill usar](#qual-skill-usar) · [Buscar por problema](#qual-problema-você-quer-resolver) · [Instalação](#instalação-rápida) · [Ferramentas](#ferramentas-incluídas) · [Modelos (20)](#modelos-para-adaptar) · [Fontes oficiais](#fontes-oficiais) · [English](README.en.md) · [`llms.txt`](llms.txt) · [TelonLabs](https://telonlabs.com/skills-directory/#publisher-gabireze)
 
@@ -79,18 +79,18 @@ Em vez de reunir prompts jurídicos soltos sem rastreabilidade, o repositório a
 Instale todas as 6 skills no projeto (compatível com Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot e outros clientes Agent Skills):
 
 ```sh
-npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill
+npx skills add gabireze/brazilian-legal-skills
 ```
 
 Para instalar apenas uma especialidade (adicione `-g` para instalação global):
 
 ```sh
-npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill --skill auditoria-produto-digital-br
+npx skills add gabireze/brazilian-legal-skills --skill auditoria-produto-digital-br
 ```
 
 ### Opção 2 — Download pronto na GitHub Release
 
-Para clientes web ou marketplaces, baixe o ZIP pronto, o manifesto `.manifest.json` e o `SHA256SUMS.txt` direto em [Releases](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/releases/latest) (com atestação de procedência gerada no GitHub Actions):
+Para clientes web ou marketplaces, baixe o ZIP pronto, o manifesto `.manifest.json` e o `SHA256SUMS.txt` direto em [Releases](https://github.com/gabireze/brazilian-legal-skills/releases/latest) (com atestação de procedência gerada no GitHub Actions):
 
 - `*-claude-web.zip` — upload em **Claude web** (`Customize → Skills`)
 - `*-gemini-apps.zip` — upload em **Gemini Apps** (`Skills → Create → Upload`)
@@ -277,6 +277,6 @@ Inclua os avisos e as licenças aplicáveis ao redistribuir o material.
 
 ### English summary
 
-**Brazilian Legal & Compliance Skills** (`v2.3.1`) is an open-source suite of six standalone Portuguese-language (`pt-BR`) **Agent Skills** for Brazilian digital and consumer law: Consumer Protection Code (**CDC**), Data Protection Law (**LGPD / ANPD**), Internet Civil Framework (**Marco Civil da Internet**), Child & Adolescent Digital Protection (**ECA Digital — Law 15.211/2025**), and **B2C Digital Product Code & UX Audits** (Semgrep JS/TS & Python, Gitleaks secret-redacted import, axe-core, SARIF 2.1.0). Includes 34 monitored official legal sources, 20 JSON Schema–validated templates, a Brazilian business-day deadline calculator, and a 150-scenario paired evaluation benchmark (OpenAI, Gemini, Codex). Install via `npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill` or read [README.en.md](README.en.md) and [llms.txt](llms.txt).
+**Brazilian Legal Skills** (`v2.3.1`) is an open-source suite of six standalone Portuguese-language (`pt-BR`) **Agent Skills** for Brazilian digital and consumer law: Consumer Protection Code (**CDC**), Data Protection Law (**LGPD / ANPD**), Internet Civil Framework (**Marco Civil da Internet**), Child & Adolescent Digital Protection (**ECA Digital — Law 15.211/2025**), and **B2C Digital Product Code & UX Audits** (Semgrep JS/TS & Python, Gitleaks secret-redacted import, axe-core, SARIF 2.1.0). Includes 34 monitored official legal sources, 20 JSON Schema–validated templates, a Brazilian business-day deadline calculator, and a 150-scenario paired evaluation benchmark (OpenAI, Gemini, Codex). Install via `npx skills add gabireze/brazilian-legal-skills` or read [README.en.md](README.en.md) and [llms.txt](llms.txt).
 
 <!-- GitAds-Verify: TF15EYG6NWID86UYPY9VR79V4SFUPJGD -->
