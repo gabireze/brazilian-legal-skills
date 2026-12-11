@@ -40,4 +40,10 @@ npx skills add gabireze/brazilian-legal-skills
 
 Or download deterministic ZIPs with SHA-256 manifests and GitHub build provenance attestations from [Releases](https://github.com/gabireze/brazilian-legal-skills/releases/latest) (Claude web, Gemini Apps, and Agensi targets). See the [full Portuguese installation guide](README.md#instalação-rápida) and [legal scope](LEGAL_SCOPE.md).
 
+To verify provenance for a `v2.3.1` ZIP, use the workflow that signed it under the original repository name. Replace the ZIP name with the file you downloaded.
+
+```sh
+gh attestation verify consumidor-cdc-br-agensi.zip --owner gabireze --signer-workflow gabireze/consumidor-cdc-lgpd-marco-civil-skill/.github/workflows/release-skills.yml --source-ref refs/tags/v2.3.1
+```
+
 Each ZIP contains one skill with its instructions, references, safety policies, templates, schemas, and licenses. Run the calculator, validators, audit tools, source monitor, and evaluation runner from a repository checkout. Managed Agensi tools require configuration and testing in the target client. [Distribution capabilities](integrations/agensi/README.md#capacidades-por-distribuição)

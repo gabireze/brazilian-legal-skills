@@ -98,6 +98,12 @@ Para clientes web ou marketplaces, baixe o ZIP pronto, o manifesto `.manifest.js
 
 Cada ZIP contém a skill correspondente, referências, políticas, modelos, schemas e licenças. Use um checkout do repositório para executar a calculadora, os validadores, a auditoria técnica, o monitor e o benchmark. A integração com ferramentas gerenciadas depende de configuração e teste no cliente. [Capacidades por distribuição](integrations/agensi/README.md#capacidades-por-distribuição)
 
+Para verificar a procedência de um ZIP da `v2.3.1`, use o workflow que o assinou sob o nome original do repositório. Substitua o nome do ZIP pelo arquivo baixado.
+
+```sh
+gh attestation verify consumidor-cdc-br-agensi.zip --owner gabireze --signer-workflow gabireze/consumidor-cdc-lgpd-marco-civil-skill/.github/workflows/release-skills.yml --source-ref refs/tags/v2.3.1
+```
+
 ### Opção 3 — Cópia manual por plataforma
 
 Clone o repositório e copie cada pasta desejada de [`skills/`](skills/) (preservando o nome original) para o destino do cliente:
