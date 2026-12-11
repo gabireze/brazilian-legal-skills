@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## Não publicado
+
+- O projeto passou a se chamar **Brazilian Legal Skills**. O repositório `gabireze/consumidor-cdc-lgpd-marco-civil-skill` foi renomeado para [`gabireze/brazilian-legal-skills`](https://github.com/gabireze/brazilian-legal-skills). Os seis identificadores de instalação continuam válidos. A tag `v2.3.1` segue como referência experimental.
+
 ## 2.3.1
 
 - OpenAI e Gemini contabilizam o consumo observado antes de cada nova tentativa. A reserva estima o custo do histórico e dos arquivos enviados, da saída com raciocínio e de múltiplas consultas de pesquisa.

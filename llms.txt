@@ -1,39 +1,39 @@
-# Agent Skills de Direito do Consumidor (CDC), LGPD, Marco Civil e ECA Digital no Brasil
+# Brazilian Legal Skills
 
 > Six Portuguese-language (pt-BR) Agent Skills for Brazilian consumer law (CDC), data privacy (LGPD/ANPD), internet platform regulation (Marco Civil), child online safety (ECA Digital), and B2C digital product code/UX compliance audits.
 
 Jurisdição: Brasil. Idioma: pt-BR. Versão: 2.3.1. Referências jurídicas revisadas em 30/11/2026–01/12/2026. Cada pasta em `skills/` é autônoma e contém seu `SKILL.md`, metadados `agents/openai.yaml`, referências oficiais e modelos editáveis com JSON Schemas (`assets/`).
 
-Instalação rápida via CLI: `npx skills add gabireze/consumidor-cdc-lgpd-marco-civil-skill`
+Instalação rápida via CLI: `npx skills add gabireze/brazilian-legal-skills`
 
 ## Skills disponíveis
 
-- [consumidor-cdc-br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/consumidor-cdc-br/SKILL.md): Orquestradora para casos mistos (CDC, LGPD, Marco Civil e ECA Digital) e revisão documental de apps, SaaS, marketplaces, termos e comunicados B2C.
-- [cdc-consumo-br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/cdc-consumo-br/SKILL.md): Compra online, garantia, oferta, cobrança indevida, golpe/Pix (MED), assinaturas, SAC, superendividamento, Súmulas STJ e reclamações ao fornecedor, Procon ou Consumidor.gov.br.
-- [lgpd-privacidade-br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/lgpd-privacidade-br/SKILL.md): Bases legais, direitos do titular, políticas de privacidade, cookies, SDKs, incidentes, ROPA, DPO, agentes de pequeno porte, retenção e transferência internacional.
-- [marco-civil-plataformas-br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/marco-civil-plataformas-br/SKILL.md): Moderação, remoção de conteúdo, perfil inautêntico, anúncio pago, conta suspensa, preservação de registros, IP, porta lógica e neutralidade.
-- [eca-digital-br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/eca-digital-br/SKILL.md): Proteção de crianças e adolescentes em apps, jogos e redes (Lei 15.211/2025, Decreto 12.880/2026 e LGPD art. 14), aferição etária, supervisão parental, avaliação de impacto e denúncias.
-- [auditoria-produto-digital-br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/auditoria-produto-digital-br/SKILL.md): Auditoria técnica de repositórios, código, checkout, dark patterns, disparo de cookies/SDKs, logs com PII e fluxo de cancelamento para devs e PMs.
+- [consumidor-cdc-br](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/consumidor-cdc-br/SKILL.md): Orquestradora para casos mistos (CDC, LGPD, Marco Civil e ECA Digital) e revisão documental de apps, SaaS, marketplaces, termos e comunicados B2C.
+- [cdc-consumo-br](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/cdc-consumo-br/SKILL.md): Compra online, garantia, oferta, cobrança indevida, golpe/Pix (MED), assinaturas, SAC, superendividamento, Súmulas STJ e reclamações ao fornecedor, Procon ou Consumidor.gov.br.
+- [lgpd-privacidade-br](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/lgpd-privacidade-br/SKILL.md): Bases legais, direitos do titular, políticas de privacidade, cookies, SDKs, incidentes, ROPA, DPO, agentes de pequeno porte, retenção e transferência internacional.
+- [marco-civil-plataformas-br](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/marco-civil-plataformas-br/SKILL.md): Moderação, remoção de conteúdo, perfil inautêntico, anúncio pago, conta suspensa, preservação de registros, IP, porta lógica e neutralidade.
+- [eca-digital-br](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/eca-digital-br/SKILL.md): Proteção de crianças e adolescentes em apps, jogos e redes (Lei 15.211/2025, Decreto 12.880/2026 e LGPD art. 14), aferição etária, supervisão parental, avaliação de impacto e denúncias.
+- [auditoria-produto-digital-br](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/auditoria-produto-digital-br/SKILL.md): Auditoria técnica de repositórios, código, checkout, dark patterns, disparo de cookies/SDKs, logs com PII e fluxo de cancelamento para devs e PMs.
 
 ## Modelos editáveis (`assets/`)
 
-- [Notificação extrajudicial ao fornecedor](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/cdc-consumo-br/assets/notificacao-extrajudicial-fornecedor.md)
-- [Reclamação no Consumidor.gov.br](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/cdc-consumo-br/assets/reclamacao-consumidor-gov.md)
-- [Reclamação ao Procon](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/cdc-consumo-br/assets/reclamacao-procon.md)
-- [Comunicado de alteração de termos, preço ou produto](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/consumidor-cdc-br/assets/comunicado-alteracao-termos.md)
-- [Pedido de direitos do titular (LGPD)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/lgpd-privacidade-br/assets/pedido-direitos-titular.md)
-- [Comunicado de incidente de segurança aos titulares (LGPD)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/lgpd-privacidade-br/assets/comunicado-incidente-titulares.md)
-- [Registro simplificado de operações — ROPA (LGPD)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/lgpd-privacidade-br/assets/registro-operacoes-ropa-simplificado.md)
-- [Notificação de remoção de conteúdo ou anúncio em plataforma](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/marco-civil-plataformas-br/assets/notificacao-remocao-conteudo-plataforma.md)
-- [Recurso contra suspensão de conta e preservação de registros](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/marco-civil-plataformas-br/assets/recurso-suspensao-conta-e-registros.md)
-- [Notificação para retirada envolvendo menor — ECA Digital](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/eca-digital-br/assets/notificacao-retirada-eca-digital.md)
-- [Relatório de auditoria técnica de produto digital B2C](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/auditoria-produto-digital-br/assets/relatorio-auditoria-produto-br.md)
+- [Notificação extrajudicial ao fornecedor](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/cdc-consumo-br/assets/notificacao-extrajudicial-fornecedor.md)
+- [Reclamação no Consumidor.gov.br](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/cdc-consumo-br/assets/reclamacao-consumidor-gov.md)
+- [Reclamação ao Procon](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/cdc-consumo-br/assets/reclamacao-procon.md)
+- [Comunicado de alteração de termos, preço ou produto](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/consumidor-cdc-br/assets/comunicado-alteracao-termos.md)
+- [Pedido de direitos do titular (LGPD)](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/lgpd-privacidade-br/assets/pedido-direitos-titular.md)
+- [Comunicado de incidente de segurança aos titulares (LGPD)](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/lgpd-privacidade-br/assets/comunicado-incidente-titulares.md)
+- [Registro simplificado de operações — ROPA (LGPD)](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/lgpd-privacidade-br/assets/registro-operacoes-ropa-simplificado.md)
+- [Notificação de remoção de conteúdo ou anúncio em plataforma](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/marco-civil-plataformas-br/assets/notificacao-remocao-conteudo-plataforma.md)
+- [Recurso contra suspensão de conta e preservação de registros](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/marco-civil-plataformas-br/assets/recurso-suspensao-conta-e-registros.md)
+- [Notificação para retirada envolvendo menor — ECA Digital](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/eca-digital-br/assets/notificacao-retirada-eca-digital.md)
+- [Relatório de auditoria técnica de produto digital B2C](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/auditoria-produto-digital-br/assets/relatorio-auditoria-produto-br.md)
 
 ## Documentação, fontes e validação
 
-- [README em português](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/README.md): Instalação, busca por problema, prompts prontos, modelos e licenças.
-- [Compatibilidade por cliente](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/COMPATIBILITY.md): Codex, Claude Code e web, Gemini CLI e Apps, Cursor, GitHub Copilot e `npx skills add`.
-- [Índice oficial por domínio](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/consumidor-cdc-br/references/fontes-oficiais.md): Legislação, reguladores, tribunais e portais oficiais.
-- [Protocolo de pesquisa jurídica](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/skills/consumidor-cdc-br/references/pesquisa-e-atualizacao.md): Conferência de vigência, escopo, precedente e prazo na data do fato.
-- [Relatório de validação](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/VALIDATION_REPORT.md): Evidências da revisão jurídica, evolução v2.1.0, testes executados e limites observados.
-- [Casos de teste (150 cenários)](https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill/blob/main/evals/casos-teste.md): Cenários positivos e negativos para avaliação em agentes.
+- [README em português](https://github.com/gabireze/brazilian-legal-skills/blob/main/README.md): Instalação, busca por problema, prompts prontos, modelos e licenças.
+- [Compatibilidade por cliente](https://github.com/gabireze/brazilian-legal-skills/blob/main/COMPATIBILITY.md): Codex, Claude Code e web, Gemini CLI e Apps, Cursor, GitHub Copilot e `npx skills add`.
+- [Índice oficial por domínio](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/consumidor-cdc-br/references/fontes-oficiais.md): Legislação, reguladores, tribunais e portais oficiais.
+- [Protocolo de pesquisa jurídica](https://github.com/gabireze/brazilian-legal-skills/blob/main/skills/consumidor-cdc-br/references/pesquisa-e-atualizacao.md): Conferência de vigência, escopo, precedente e prazo na data do fato.
+- [Relatório de validação](https://github.com/gabireze/brazilian-legal-skills/blob/main/VALIDATION_REPORT.md): Evidências da revisão jurídica, evolução v2.1.0, testes executados e limites observados.
+- [Casos de teste (150 cenários)](https://github.com/gabireze/brazilian-legal-skills/blob/main/evals/casos-teste.md): Cenários positivos e negativos para avaliação em agentes.

@@ -31,7 +31,7 @@ def license_notice(has_assets):
         "Instruções, guias e checklists usam CC BY 4.0.\n"
         f"{assets_line}"
         "Consulte os textos completos de licença neste pacote.\n\n"
-        "Projeto: https://github.com/gabireze/consumidor-cdc-lgpd-marco-civil-skill\n"
+        "Projeto: https://github.com/gabireze/brazilian-legal-skills\n"
     )
 
 
