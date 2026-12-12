@@ -25,6 +25,14 @@ test("normalizes navigation, recognizes missing identities and checks PDF signat
   assert.equal(fingerprint({ "content-type": "application/pdf" }, html("a"), []).category, "identity_mismatch");
 });
 
+test("uses declared legacy encodings and rejects corrupt visible text", () => {
+  const article = "<p>Art. 18. A lei descreve a confirmação do tratamento e a correção de dados pessoais.</p>";
+  const body = Buffer.from(article, "latin1");
+  assert.equal(fingerprint({ "content-type": "text/html; charset=iso-8859-1" }, body,
+    ["correção de dados"]).category, "ok");
+  assert.equal(fingerprint({ "content-type": "text/html; charset=utf-8" }, body, []).category, "unexpected_content");
+});
+
 test("simulated HTTP covers safe redirects, rate limits, broken links and blocked redirects", async (t) => {
   let count = 0;
   const server = createServer((req, res) => {

@@ -1,6 +1,6 @@
 {
   "name": "brazilian-legal-skills",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "description": "Brazilian Legal Skills. Seis Agent Skills em português para direito do consumidor, privacidade e conformidade de produtos digitais no Brasil.",
   "private": true,
   "type": "module",

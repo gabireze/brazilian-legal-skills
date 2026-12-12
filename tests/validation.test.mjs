@@ -62,3 +62,20 @@ test("verified requires a matching retrieved excerpt and independent review", ()
   assert.throws(() => validateEvidence({ ...citation, source_url: "https://www.bcb.gov.br/" }, receipt, reviews), /URL divergente/);
   assert.equal(validateEvidence(citation, receipt, reviews), "verified");
 });
+
+test("accepts the official Câmara mirror and rejects a corrupt excerpt", () => {
+  const source = "BR-LEI-8078-1990";
+  const url = "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-normaatualizada-pl.html";
+  const citation = {
+    claim: "Conclusão sintética", source_id: source, provision: "Art. teste", source_url: url, accessed_at: "2026-12-12",
+    verification_status: "verified", applicable_on_fact_date: true, supporting_excerpt: "Redação sintética",
+    limitations: [], retrieval_id: "r1", reviewed_by: "revisão-sintética",
+  };
+  const receipt = { id: "r1", sourceId: source, url, status: "ok", accessedAt: citation.accessed_at, text: citation.supporting_excerpt };
+  const reviews = [{ claim: citation.claim, provision: citation.provision, sourceId: source, retrievalId: "r1",
+    reviewer: citation.reviewed_by, supportsClaim: true, applicableOnFactDate: true }];
+  assert.equal(validateEvidence(citation, [receipt], reviews), "verified");
+  const corrupt = "Reda\uFFFD\uFFFDo sintética";
+  assert.throws(() => validateEvidence({ ...citation, supporting_excerpt: corrupt },
+    [{ ...receipt, text: corrupt }], reviews), /caracteres ilegíveis/);
+});

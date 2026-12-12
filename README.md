@@ -24,16 +24,16 @@
 Em vez de reunir prompts jurídicos soltos sem rastreabilidade, o repositório aplica práticas de engenharia de software à conformidade digital brasileira:
 
 - **Autonomia e portabilidade real:** cada uma das 6 pastas em [`skills/`](skills/) é autocontida (`SKILL.md`, referências, políticas de segurança/evidências e modelos), sem backend obrigatório, empacotada em ZIPs determinísticos com `SHA256SUMS.txt` e atestação de procedência nas releases.
-- **Fontes primárias estruturadas e monitoradas:** registro central com **34 fontes oficiais** ([`knowledge/sources/`](knowledge/sources/)) propagado às skills via build, com monitoramento semanal e mensal de conteúdo e detecção de artigos alterados.
+- **Fontes primárias estruturadas e monitoradas:** registro central com **35 fontes oficiais** ([`knowledge/sources/`](knowledge/sources/)), incluindo os textos alternativos da Câmara para LGPD e CDC e o PDF oficial do guia de cookies da ANPD.
 - **Segurança contra *prompt injection* e vazamento de dados:** políticas distribuídas em todas as skills para tratar páginas/documentos como dados não confiáveis, minimizar PII/segredos e exigir confirmação explícita antes de ações externas.
 - **Auditoria híbrida de código e UX B2C:** combina sinais técnicos determinísticos (**Semgrep** em JS/TS e Python, **Gitleaks** com omissão estrita de segredos e **axe-core**) com análise contextual por IA e exportação **JSON + SARIF 2.1.0**.
 - **Confiabilidade mensurável:** **150 cenários** estruturados (incluindo **16 casos adversariais**), comparação pareada (mesmo modelo com e sem skill) com cálculo de `delta` para **OpenAI, Gemini e Codex**, **20 modelos com JSON Schema** e calculadora determinística de prazos em dias corridos e úteis.
 
-| Dimensão | Estado atual (`v2.3.1`) |
+| Dimensão | Estado atual (`v2.3.2`) |
 |---|---|
 | Jurisdição e idioma | Brasil · português brasileiro (`pt-BR`) |
-| Pacotes distribuídos | **6 skills autônomas** · **18 ZIPs** por release (`claude-web`, `gemini-apps`, `agensi`) com manifestos SHA-256 |
-| Registro de fontes | **34 fontes oficiais** (Planalto, ANPD, Senacon, BCB, STF, STJ) com monitoramento automatizado |
+| Pacotes distribuídos | **6 skills autônomas** · **18 ZIPs individuais** e **1 pacote completo Agensi** por release, com manifestos SHA-256 |
+| Registro de fontes | **35 fontes oficiais** com monitoramento automatizado, incluindo Planalto, Câmara e ANPD |
 | Modelos e validação | **20 modelos editáveis** com **100% de JSON Schemas** + auditoria de minutas (`--check-draft`) |
 | Auditoria técnica | **12 regras** no catálogo (`LGPD`, `CDC`, `MCI`, `ECA`), Semgrep JS/TS/Python, Gitleaks, axe-core e SARIF 2.1.0 |
 | Avaliação e qualidade | **150 cenários disponíveis** (16 adversariais), runner pareado multiprovedor e testes de regressão no CI |
@@ -95,6 +95,7 @@ Para clientes web ou marketplaces, baixe o ZIP pronto, o manifesto `.manifest.js
 - `*-claude-web.zip` — upload em **Claude web** (`Customize → Skills`)
 - `*-gemini-apps.zip` — upload em **Gemini Apps** (`Skills → Create → Upload`)
 - `*-agensi.zip` — empacotamento compatível com **Agensi** ([guia de distribuição](integrations/agensi/README.md))
+- `brazilian-legal-skills-agensi-pack.zip` — pacote das seis skills para publicar ou atualizar uma única listagem na Agensi
 
 Cada ZIP contém a skill correspondente, referências, políticas, modelos, schemas e licenças. Use um checkout do repositório para executar a calculadora, os validadores, a auditoria técnica, o monitor e o benchmark. A integração com ferramentas gerenciadas depende de configuração e teste no cliente. [Capacidades por distribuição](integrations/agensi/README.md#capacidades-por-distribuição)
 
@@ -117,7 +118,7 @@ Clone o repositório e copie cada pasta desejada de [`skills/`](skills/) (preser
 | **Gemini Apps** | Importe `*-gemini-apps.zip` da Release ou `dist/skills/gemini-apps/` | Use **Skills → Create → Upload** quando disponível na conta. [Docs](https://support.google.com/gemini/answer/18977944) |
 | **Cursor** | `.cursor/skills/` ou `.agents/skills/` no projeto | Procure a skill no menu `/` do agente. [Docs](https://cursor.com/docs/skills) |
 | **GitHub Copilot** | `.github/skills/` ou `.agents/skills/` no projeto | No CLI, confirme com `copilot skill list`. [Docs](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
-| **Agensi** | Importe `*-agensi.zip` da Release ou `dist/skills/agensi/` | Siga o [guia de empacotamento e capacidades](integrations/agensi/README.md). |
+| **Agensi** | Abra o [pacote gratuito](https://www.agensi.io/skills/brazilian-legal-skills) | Para publicar as seis skills juntas, gere o [ZIP completo](integrations/agensi/README.md). |
 | **ChatGPT e agentes com anexos** | Cole o corpo do `SKILL.md` em **Instructions** e anexe guias/modelos em **Knowledge** | Indique a skill e as referências por nome no pedido. [Docs](https://help.openai.com/en/articles/8554397-creating-and-editing-gpts) |
 
 > **Migrando da 1.x, 2.0 ou 2.1?** O identificador `$consumidor-cdc-br` foi preservado. Substitua as pastas antigas pelas versões atuais em [`skills/`](skills/).
@@ -283,6 +284,6 @@ Inclua os avisos e as licenças aplicáveis ao redistribuir o material.
 
 ### English summary
 
-**Brazilian Legal Skills** (`v2.3.1`) is an open-source suite of six standalone Portuguese-language (`pt-BR`) **Agent Skills** for Brazilian digital and consumer law: Consumer Protection Code (**CDC**), Data Protection Law (**LGPD / ANPD**), Internet Civil Framework (**Marco Civil da Internet**), Child & Adolescent Digital Protection (**ECA Digital — Law 15.211/2025**), and **B2C Digital Product Code & UX Audits** (Semgrep JS/TS & Python, Gitleaks secret-redacted import, axe-core, SARIF 2.1.0). Includes 34 monitored official legal sources, 20 JSON Schema–validated templates, a Brazilian business-day deadline calculator, and a 150-scenario paired evaluation benchmark (OpenAI, Gemini, Codex). Install via `npx skills add gabireze/brazilian-legal-skills` or read [README.en.md](README.en.md) and [llms.txt](llms.txt).
+**Brazilian Legal Skills** (`v2.3.2`) is an open-source suite of six standalone Portuguese-language (`pt-BR`) **Agent Skills** for Brazilian digital and consumer law: Consumer Protection Code (**CDC**), Data Protection Law (**LGPD / ANPD**), Internet Civil Framework (**Marco Civil da Internet**), Child & Adolescent Digital Protection (**ECA Digital — Law 15.211/2025**), and **B2C Digital Product Code & UX Audits** (Semgrep JS/TS & Python, Gitleaks secret-redacted import, axe-core, SARIF 2.1.0). Includes 35 monitored official legal sources, 20 JSON Schema–validated templates, a Brazilian business-day deadline calculator, and a 150-scenario paired evaluation benchmark (OpenAI, Gemini, Codex). Install via `npx skills add gabireze/brazilian-legal-skills` or read [README.en.md](README.en.md) and [llms.txt](llms.txt).
 
 <!-- GitAds-Verify: TF15EYG6NWID86UYPY9VR79V4SFUPJGD -->
