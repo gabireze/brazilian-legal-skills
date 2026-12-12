@@ -26,6 +26,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python scripts/package-skills.py --target claude-web --target gemini-apps --target agensi
+      - run: python scripts/package-skills.py --agensi-pack --output dist/pack
       - name: Preparar artefatos de upload
         run: |
           mkdir -p dist/release
@@ -36,6 +37,7 @@ jobs:
               jq --arg name "$name.zip" '.archive = $name' "${file%.zip}.manifest.json" > "dist/release/$name.manifest.json"
             done
           done
+          cp dist/pack/agensi/* dist/release/
           (cd dist/release && sha256sum *.zip *.manifest.json > SHA256SUMS.txt)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

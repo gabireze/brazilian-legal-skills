@@ -441,12 +441,44 @@
       {
         "role": "orientação oficial",
         "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais"
+      },
+      {
+        "role": "PDF oficial",
+        "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@download/file"
       }
     ],
     "monitor": {
       "frequency": "monthly",
       "markers": [
         "cookies"
+      ]
+    },
+    "verification": {
+      "status": "pending",
+      "last_reviewed_at": null,
+      "content_hash": null
+    }
+  },
+  {
+    "id": "BR-ANPD-GUIA-DIREITOS-TITULAR",
+    "type": "guidance",
+    "jurisdiction": "BR",
+    "authority": "ANPD",
+    "title": "Direito dos Titulares",
+    "topics": [
+      "lgpd"
+    ],
+    "sources": [
+      {
+        "role": "orientação oficial",
+        "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares"
+      }
+    ],
+    "monitor": {
+      "frequency": "monthly",
+      "markers": [
+        "direito dos titulares",
+        "correção de dados pessoais"
       ]
     },
     "verification": {

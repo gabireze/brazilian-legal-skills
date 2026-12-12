@@ -35,6 +35,23 @@ class PackageTest(unittest.TestCase):
                     for entry in manifest["files"]:
                         self.assertEqual(hashlib.sha256(archive.read(entry["path"])).hexdigest(), entry["sha256"])
 
+    def test_agensi_pack_has_all_skills_and_reuses_upload_files(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            out = Path(scratch)
+            subprocess.run(["python", str(ROOT / "scripts/package-skills.py"), "--output", str(out), "--agensi-pack"],
+                           check=True, capture_output=True)
+            pack = out / "agensi" / "brazilian-legal-skills-agensi-pack.zip"
+            manifest = json.loads(pack.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["sha256"], hashlib.sha256(pack.read_bytes()).hexdigest())
+            with ZipFile(pack) as archive:
+                expected = {f"skills/{skill.name}/{name}": data
+                            for skill in (ROOT / "skills").iterdir() if skill.is_dir()
+                            for name, data in PACKAGE.skill_files(skill).items()}
+                self.assertIn("README.md", archive.namelist())
+                self.assertEqual(set(archive.namelist()) - {"README.md"}, set(expected))
+                for name, content in expected.items():
+                    self.assertEqual(archive.read(name), content)
+
     def test_rejects_symlink(self):
         with tempfile.TemporaryDirectory() as scratch:
             skill = Path(scratch)

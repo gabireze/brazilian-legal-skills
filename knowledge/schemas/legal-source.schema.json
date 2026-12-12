@@ -71,10 +71,12 @@
           "role": {
             "enum": [
               "texto oficial",
+              "texto oficial alternativo",
               "andamento oficial",
               "redação oficial",
               "orientação oficial",
-              "canal oficial"
+              "canal oficial",
+              "PDF oficial"
             ]
           }
         }

@@ -98,6 +98,7 @@ export function fingerprint(headers, body, markers) {
   const lower = text.toLocaleLowerCase("pt-BR");
   if (/^(access denied|request blocked|just a moment|captcha|acesse para continuar)\b/i.test(text)) return { category: "waf" };
   if (/^(página não encontrada|erro 404|not found|page not found|serviço indisponível)\b/i.test(text)) return { category: "identity_mismatch" };
+  if (text.includes("\uFFFD")) return { category: "unexpected_content" };
   const missing = markers.filter((marker) => !lower.includes(normalizeText(marker).toLocaleLowerCase("pt-BR")));
   if (text.length < 60 && /<app-root\b|requires javascript|enable javascript|javascript é necessário/i.test(decoded)) {
     return { category: "client_rendered" };

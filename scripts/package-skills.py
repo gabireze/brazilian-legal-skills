@@ -1,4 +1,4 @@
-"""Build deterministic individual upload archives for Claude web, Gemini Apps and Agensi."""
+"""Build deterministic upload archives for Claude web, Gemini Apps and Agensi."""
 
 import argparse
 import hashlib
@@ -18,6 +18,10 @@ LICENSE_FILES = {
     "LICENSE-APACHE-2.0.txt": ROOT / "LICENSE",
     "LICENSE-CC-BY-4.0.txt": ROOT / "LICENSE-docs",
 }
+AGENSI_PACK_README = (
+    "# Brazilian Legal Skills\n\n"
+    "Seis Agent Skills em português para direito do consumidor, privacidade e conformidade de produtos digitais no Brasil.\n"
+)
 
 
 def license_notice(has_assets):
@@ -141,7 +145,9 @@ def build_zip(destination, files, prefix, platform, validate_links):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "dist" / "skills")
-    parser.add_argument("--target", choices=PLATFORMS, action="append")
+    distribution = parser.add_mutually_exclusive_group()
+    distribution.add_argument("--target", choices=PLATFORMS, action="append")
+    distribution.add_argument("--agensi-pack", action="store_true", help="ZIP com o pacote completo para a Agensi")
     parser.add_argument("--skill", action="append", help="ID de uma skill; pode repetir")
     args = parser.parse_args()
 
@@ -150,10 +156,22 @@ def main():
         parser.error("Nenhuma pasta de skill encontrada.")
 
     if args.skill:
+        if args.agensi_pack:
+            parser.error("--agensi-pack inclui todas as skills e não aceita --skill.")
         unknown = set(args.skill) - {skill.name for skill in skills}
         if unknown:
             parser.error(f"Skill desconhecida: {', '.join(sorted(unknown))}")
         skills = [skill for skill in skills if skill.name in args.skill]
+    if args.agensi_pack:
+        directory = args.output / "agensi"
+        directory.mkdir(parents=True, exist_ok=True)
+        destination = directory / "brazilian-legal-skills-agensi-pack.zip"
+        files = {"README.md": AGENSI_PACK_README.encode("utf-8")}
+        for skill in skills:
+            files.update({f"skills/{skill.name}/{name}": content for name, content in skill_files(skill).items()})
+        build_zip(destination, files, "", "agensi", validate_links=False)
+        print(f"agensi: {destination.name}")
+        return
     platforms = dict.fromkeys(args.target or PLATFORMS[:2])
     web_directories = {platform: args.output / platform for platform in platforms}
     for directory in web_directories.values():

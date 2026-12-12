@@ -42,7 +42,9 @@ for (const source of registry.values()) {
   for (const endpoint of source.sources) {
     const target = record(endpoint.url);
     if (!target.sourceIds.includes(source.id)) target.sourceIds.push(source.id);
-    if (endpoint === source.sources[0]) target.markers.push(...source.monitor.markers);
+    if (endpoint === source.sources[0] || endpoint.role === "texto oficial alternativo") {
+      target.markers.push(...source.monitor.markers);
+    }
     if (source.monitor.frequency === "weekly") target.frequency = "weekly";
   }
 }

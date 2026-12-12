@@ -12,6 +12,8 @@ Fontes revisadas em 30/11/2026. Abra a [LGPD compilada](https://www.planalto.gov
 
 ## Direitos do titular e retenção
 
+Use a [orientação da ANPD sobre direitos dos titulares](https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares) para localizar o tema e confira o dispositivo na LGPD. Se um pedido reunir acesso e correção, organize o acompanhamento por solicitação e verifique qual delas foi atendida pelo controlador.
+
 - Arts. 18 a 20: identifique pedido exato e aplique o procedimento correspondente. Acesso e confirmação do art. 19 têm formato simplificado imediato ou declaração clara e completa em até 15 dias, conforme a opção aplicável. Não estenda esse prazo indistintamente a todos os direitos. Confira regulamento e regime específico, inclusive de pequeno porte quando cabível.
 - Eliminação dos dados tratados com consentimento (art. 18, VI) admite exceções do art. 16. Anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade têm fundamento distinto (art. 18, IV). Encerrar conta, cessar recorrência, apagar registros ativos e expurgar backups são operações diferentes.
 - Art. 20: verifique decisão tomada unicamente por tratamento automatizado que afete interesses, informação sobre critérios e pedido de revisão. Não prometa revisão por pessoa natural com base apenas no texto do artigo.
@@ -20,7 +22,7 @@ Fontes revisadas em 30/11/2026. Abra a [LGPD compilada](https://www.planalto.gov
 
 ## Cookies, SDKs e publicidade
 
-Inventarie tags, cookies, chamadas de rede, sinais do sistema operacional, finalidade, destinatário, duração, identificabilidade e transferência. Compare uma sessão limpa, recusa, escolha granular, aceite e revogação. Verifique se categorias não necessárias que dependem de consentimento ficam inativas até a escolha. Reavalie quando o fornecedor muda tags ou finalidade. Para cada categoria, justifique a base e diferencie recomendação de interface da obrigação legal. [Guia oficial de cookies](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais)
+Inventarie tags, cookies, chamadas de rede, sinais do sistema operacional, finalidade, destinatário, duração, identificabilidade e transferência. Compare uma sessão limpa, recusa, escolha granular, aceite e revogação. Verifique se categorias não necessárias que dependem de consentimento ficam inativas até a escolha. Reavalie quando o fornecedor muda tags ou finalidade. Para cada categoria, justifique a base e diferencie recomendação de interface da obrigação legal. [Guia oficial de cookies (PDF)](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@download/file)
 
 ## Incidente de segurança
 

@@ -11,6 +11,9 @@ export function validateEvidence(citation, retrieved, reviews) {
   if (!source) throw new Error(`Fonte ausente do registro: ${citation.source_id}`);
   if (!isRegisteredDocument(source, citation.source_url)) throw new Error(`URL divergente do registro: ${citation.source_id}`);
   if (citation.verification_status !== "verified") return citation.verification_status;
+  if (citation.supporting_excerpt.includes("\uFFFD")) {
+    throw new Error("O trecho de evidência contém caracteres ilegíveis. Consulte outra versão da fonte.");
+  }
 
   const receipt = retrieved.find((record) => record.id === citation.retrieval_id);
   if (!receipt || receipt.sourceId !== source.id || receipt.url !== citation.source_url || receipt.status !== "ok"

@@ -1,8 +1,11 @@
 # Histórico de versões
 
-## Não publicado
+## 2.3.2
 
 - O projeto passou a se chamar **Brazilian Legal Skills**. O repositório `gabireze/consumidor-cdc-lgpd-marco-civil-skill` foi renomeado para [`gabireze/brazilian-legal-skills`](https://github.com/gabireze/brazilian-legal-skills). Os seis identificadores de instalação continuam válidos. A tag `v2.3.1` segue como referência experimental.
+- O registro oferece as versões oficiais da Câmara para a LGPD e o CDC, o PDF direto do guia de cookies e a orientação da ANPD sobre direitos dos titulares. As seis skills aplicam o mesmo procedimento de consulta, leitura e citação.
+- O monitor sinaliza texto com caracteres de substituição e confere a identidade das versões alternativas. O validador impede que um trecho ilegível seja marcado como evidência verificada.
+- A release inclui o ZIP completo das seis skills para atualização da listagem gratuita na Agensi, com manifesto SHA-256.
 
 ## 2.3.1
 

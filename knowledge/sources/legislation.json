@@ -14,6 +14,10 @@
       {
         "role": "texto oficial",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+      },
+      {
+        "role": "texto oficial alternativo",
+        "url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-normaatualizada-pl.html"
       }
     ],
     "monitor": {
@@ -130,6 +134,10 @@
       {
         "role": "texto oficial",
         "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+        "role": "texto oficial alternativo",
+        "url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html"
       }
     ],
     "monitor": {
