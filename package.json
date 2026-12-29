@@ -16,7 +16,7 @@
     "eval": "node evals/runners/compare.mjs"
   },
   "devDependencies": {
-    "ajv": "^8.20.0",
+    "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1",
     "ipaddr.js": "^2.5.0",
     "markdown-it": "^15.1.1",
